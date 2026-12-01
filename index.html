@@ -1,1488 +1,1946 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>宜蘭四天三夜旅行手帖</title>
-    <!-- 載入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 載入 Google Fonts: Noto Serif TC 與 Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 宜蘭四天三夜旅行手帖｜行程總覽</title>
+  <style>
+    :root {
+      --bg-paper: #faf6ef;
+      --bg-card: #ffffff;
+      --bg-warm: #f3ece0;
+      --bg-accent-soft: #eef5f0;
+      --text-main: #2d2a26;
+      --text-sub: #6b645b;
+      --text-muted: #938b80;
+      --accent-green: #2f6f55;
+      --accent-green-hover: #255944;
+      --accent-amber: #c97a2b;
+      --accent-amber-soft: #fdf3e7;
+      --accent-blue: #2f5d8a;
+      --accent-blue-soft: #edf4fb;
+      --border-soft: #e5ddd0;
+      --shadow-sm: 0 2px 10px rgba(45, 42, 38, 0.05);
+      --shadow-md: 0 8px 24px rgba(45, 42, 38, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
 
-    <!-- 自訂日系文青手帳色票與字體設定 -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        paper: '#FAF7F2',
-                        card: '#FFFDF9',
-                        sand: '#EAE2D3',
-                        ink: '#2F2A24',
-                        'ink-muted': '#6E655B',
-                        'ink-light': '#9A8F82',
-                        sage: '#7A927A',
-                        'sage-dark': '#586E58',
-                        'sage-light': '#EBF0EB',
-                        terracotta: '#C87D55',
-                        'terracotta-dark': '#A35E39',
-                        'terracotta-light': '#F9ECE4',
-                        brown: '#8C6D53',
-                        mustard: '#D4A038',
-                        'mustard-light': '#FDF5E2'
-                    },
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                        serif: ['"Noto Serif TC"', 'serif']
-                    },
-                    boxShadow: {
-                        'xs': '0 1px 2px rgba(47, 42, 36, 0.04)',
-                        'card': '0 6px 20px -4px rgba(47, 42, 36, 0.06), 0 2px 6px -1px rgba(47, 42, 36, 0.04)',
-                        'sticky': '0 8px 18px -6px rgba(140, 109, 83, 0.18)'
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <style>
-        /* 手帳紙張微紋理與自訂樣式 */
-        body {
-            background-color: #FAF7F2;
-            background-image: radial-gradient(#E3DAC9 0.75px, transparent 0.75px);
-            background-size: 20px 20px;
-            color: #2F2A24;
-            padding-bottom: 6.5rem;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #f5efe4 0%, var(--bg-paper) 280px, var(--bg-paper) 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* 虛線分隔線 */
-        .dashed-divider {
-            border-top: 1.5px dashed #DED4C3;
-        }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
 
-        /* 便利貼上方紙膠帶裝飾 */
-        .washi-tape {
-            position: relative;
-        }
-        .washi-tape::before {
-            content: "";
-            position: absolute;
-            top: -9px;
-            left: 50%;
-            transform: translateX(-50%) rotate(-1.5deg);
-            width: 76px;
-            height: 18px;
-            background-color: rgba(200, 125, 85, 0.32);
-            border-left: 2px dotted rgba(255, 253, 249, 0.7);
-            border-right: 2px dotted rgba(255, 253, 249, 0.7);
-            border-radius: 3px;
-        }
+    /* 頂部手帖主視覺 */
+    .hero {
+      background: linear-gradient(135deg, #244e3d 0%, #2f6f55 58%, #3c8266 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
 
-        /* 成員高亮卡片樣式 */
-        .highlight-card {
-            background-color: #FFF9F2 !important;
-            border-color: #C87D55 !important;
-            box-shadow: 0 0 0 2px rgba(200, 125, 85, 0.22), 0 8px 20px -6px rgba(200, 125, 85, 0.25);
-        }
-    </style>
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 12 人高亮篩選列 */
+    .member-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .member-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .member-bar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clear-btn {
+      background: var(--bg-warm);
+      color: var(--text-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .clear-btn:hover {
+      background: #e6dccb;
+      color: var(--text-main);
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .member-chip {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-paper);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .member-chip:hover {
+      border-color: var(--accent-green);
+      background: var(--bg-accent-soft);
+    }
+
+    .member-chip.active {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+      box-shadow: 0 3px 10px rgba(47, 111, 85, 0.25);
+    }
+
+    .highlight-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-accent-soft);
+      border-left: 4px solid var(--accent-green);
+      font-size: 13.5px;
+      color: #1e4b39;
+      display: none;
+    }
+
+    .highlight-banner.show {
+      display: block;
+    }
+
+    /* 頂部主分頁列 */
+    .top-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-sub);
+      padding: 11px 10px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(47, 111, 85, 0.25);
+    }
+
+    /* 區塊容器 */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-outline {
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-warm);
+    }
+
+    /* 抽籤大亂鬥醒目提示 */
+    .chaos-alert {
+      background: linear-gradient(135deg, #fff5e6 0%, #ffebd1 100%);
+      border: 1.5px solid #f0b66d;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chaos-alert-text strong {
+      display: block;
+      font-size: 15px;
+      color: #8f4908;
+      margin-bottom: 2px;
+    }
+
+    .chaos-alert-text span {
+      font-size: 13px;
+      color: #7a4916;
+    }
+
+    .lottery-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #8f4908;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* 分車與分房卡片 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      transition: all 0.15s ease;
+    }
+
+    .info-card.has-member {
+      border-color: var(--accent-green);
+      background: #f4faf6;
+      box-shadow: 0 4px 14px rgba(47, 111, 85, 0.14);
+    }
+
+    .info-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .info-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-green {
+      background: var(--bg-accent-soft);
+      color: var(--accent-green);
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-soft);
+      color: #9b5612;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .passenger-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .person-tag {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .person-tag.highlighted {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .pair-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* 民宿卡片與編輯表單 */
+    .minsu-box {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .minsu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .minsu-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .minsu-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .edit-form {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d6cbb9;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .edit-form.show {
+      display: grid;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cfc4b2;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* 行程總覽：日期切換與時間軸 */
+    .day-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .day-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-paper);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-pill.active {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .day-block {
+      margin-bottom: 22px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      padding: 16px;
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .day-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .day-route {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stop-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .stop-card.is-meal {
+      border-left: 4px solid var(--accent-amber);
+      background: #fffdf9;
+    }
+
+    .stop-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stop-time-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stop-time {
+      background: var(--bg-warm);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .stop-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stop-note {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .chef-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chef-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chef-chip.highlighted {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #c7ddf2;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .map-link:hover {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .drive-connector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 8px 0 8px 18px;
+      padding: 8px 12px;
+      border-left: 2.5px dashed #b9ae9e;
+      background: #f8f4ec;
+      border-radius: 0 10px 10px 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .drive-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    /* 行前清單與穿搭建議 */
+    .outfit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .outfit-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+
+    .outfit-day {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 4px;
+    }
+
+    .outfit-temp {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+    }
+
+    .outfit-desc {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .checklist-group {
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      overflow: hidden;
+    }
+
+    .checklist-group-header {
+      width: 100%;
+      background: var(--bg-warm);
+      border: none;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .checklist-items {
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .checklist-items.collapsed {
+      display: none;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* 底部固定導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bottom-btn.active {
+      color: var(--accent-green);
+      background: var(--bg-accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #23201d;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
-<body class="font-sans text-ink antialiased selection:bg-terracotta/20 selection:text-terracotta-dark">
+<body>
+  <div class="container">
+    <!-- 封面主視覺 -->
+    <header class="hero">
+      <div class="hero-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
 
-    <!-- 頂部浮動提示 Toast -->
-    <div id="toast-banner" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-ink text-paper text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 max-w-[92vw]">
-        <svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <span id="toast-message">已複製到剪貼簿</span>
-    </div>
+      <h1>2026 宜蘭海中失憶團手帖</h1>
+      <p class="hero-sub">2026/12/25（五）— 12/28（一）｜4 天 3 夜 · 3 台車 · 12 位夥伴</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-num">4 天 3 夜</span>
+          <span class="stat-label">12/25 – 12/28</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3 台車</span>
+          <span class="stat-label">每車 4 位夥伴</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">6 組 / 5 間房</span>
+          <span class="stat-label">雙人房 4 間 + 四人房 1 間</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">12 位夥伴</span>
+          <span class="stat-label">點擊下方名字快速定位</span>
+        </div>
+      </div>
+    </header>
 
-    <!-- 主容器 -->
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8">
+    <!-- 12 位成員快速篩選高亮列 -->
+    <section class="member-bar" aria-label="成員篩選">
+      <div class="member-bar-top">
+        <div class="member-bar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          12 位旅伴快速定位（點選名字同步高亮車輛、房型）
+        </div>
+        <button type="button" class="clear-btn" data-action="clear-member">清除高亮</button>
+      </div>
+      <div class="member-chips" id="memberChips"></div>
+      <div class="highlight-banner" id="highlightBanner"></div>
+    </section>
 
-        <!-- 1. 手帳封面 Header 卡片 -->
-        <header class="bg-card rounded-3xl p-5 sm:p-7 shadow-card border border-sand mb-4 relative overflow-hidden">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-bold tracking-wide">
-                    <span>🍃</span>
-                    <span>YILAN TRAVEL JOURNAL</span>
-                </span>
-                <button type="button" data-action="open-header-modal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-paper hover:bg-sand/70 text-ink-muted hover:text-ink border border-sand text-xs font-medium transition-colors">
-                    <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-                    <span>編輯封面</span>
-                </button>
-            </div>
-
-            <!-- 標題與日期 -->
-            <div>
-                <h1 id="trip-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-wide leading-snug">
-                    宜蘭四天三夜旅行手帖
-                </h1>
-                <p id="trip-date-text" class="text-brown text-xs sm:text-sm mt-1.5 flex flex-wrap items-center gap-1.5 font-medium">
-                    <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <span>12/25 FRI — 12/28 MON · 4 天 3 夜 · 12 位夥伴同行</span>
-                </p>
-            </div>
-
-            <div class="dashed-divider my-4 sm:my-5"></div>
-
-            <!-- 數據總覽 4 格 -->
-            <div class="grid grid-cols-4 gap-2 sm:gap-3">
-                <div class="bg-paper rounded-2xl p-2.5 sm:p-3.5 text-center border border-sand/80">
-                    <div class="text-[11px] sm:text-xs text-brown font-medium mb-0.5">旅行天數</div>
-                    <div class="font-serif text-lg sm:text-2xl font-bold text-ink">04 <span class="text-[11px] sm:text-xs font-sans font-normal text-ink-muted">天</span></div>
-                </div>
-                <div class="bg-paper rounded-2xl p-2.5 sm:p-3.5 text-center border border-sand/80">
-                    <div class="text-[11px] sm:text-xs text-brown font-medium mb-0.5">住宿晚數</div>
-                    <div class="font-serif text-lg sm:text-2xl font-bold text-terracotta">03 <span class="text-[11px] sm:text-xs font-sans font-normal text-ink-muted">晚</span></div>
-                </div>
-                <div class="bg-paper rounded-2xl p-2.5 sm:p-3.5 text-center border border-sand/80">
-                    <div class="text-[11px] sm:text-xs text-brown font-medium mb-0.5">出發車輛</div>
-                    <div class="font-serif text-lg sm:text-2xl font-bold text-sage-dark">03 <span class="text-[11px] sm:text-xs font-sans font-normal text-ink-muted">台</span></div>
-                </div>
-                <div class="bg-paper rounded-2xl p-2.5 sm:p-3.5 text-center border border-sand/80">
-                    <div class="text-[11px] sm:text-xs text-brown font-medium mb-0.5">同行夥伴</div>
-                    <div class="font-serif text-lg sm:text-2xl font-bold text-ink">12 <span class="text-[11px] sm:text-xs font-sans font-normal text-ink-muted">位</span></div>
-                </div>
-            </div>
-        </header>
-
-        <!-- 2. 成員高亮快速篩選器 (12 位夥伴) -->
-        <section aria-label="成員快速篩選" class="bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-sand mb-4">
-            <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                    <span class="w-2 h-4 rounded-full bg-sage inline-block"></span>
-                    <h2 class="text-xs sm:text-sm font-bold text-ink tracking-wide">成員快速篩選（點擊名字高亮車位、房間）</h2>
-                </div>
-                <button id="clear-member-btn" type="button" data-action="clear-member" class="hidden text-xs font-bold text-terracotta hover:text-terracotta-dark px-2.5 py-1 rounded-full bg-terracotta-light transition-colors">
-                    重設篩選 ×
-                </button>
-            </div>
-
-            <!-- 12 位成員膠囊按鈕 -->
-            <div id="member-chips" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
-
-            <!-- 選中成員狀態提示列 -->
-            <div id="member-status-banner" class="hidden mt-3 p-3 rounded-2xl bg-terracotta-light/80 border border-terracotta/30 text-xs sm:text-sm text-ink flex flex-wrap items-center justify-between gap-2">
-                <span id="member-status-text" class="font-medium"></span>
-                <button type="button" data-action="clear-member" class="text-xs font-bold underline text-terracotta-dark">取消高亮</button>
-            </div>
-        </section>
-
-        <!-- 3. 頂部快捷分頁切換列 -->
-        <nav aria-label="主要分頁切換" class="grid grid-cols-4 gap-1.5 bg-card p-1.5 rounded-2xl border border-sand shadow-xs mb-5">
-            <button type="button" data-action="switch-tab" data-tab="cars" class="top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sage text-white shadow-xs">
-                分車名單
-            </button>
-            <button type="button" data-action="switch-tab" data-tab="rooms" class="top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-medium transition-all text-ink-muted hover:text-ink">
-                住宿分房
-            </button>
-            <button type="button" data-action="switch-tab" data-tab="meals" class="top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-medium transition-all text-ink-muted hover:text-ink">
-                餐食安排
-            </button>
-            <button type="button" data-action="switch-tab" data-tab="checklist" class="top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-medium transition-all text-ink-muted hover:text-ink">
-                行前清單
-            </button>
-        </nav>
-
-        <!-- 4. 分頁內容區 -->
-        <main id="main-content">
-
-            <!-- ================= 分頁一：分車名單 ================= -->
-            <section id="tab-cars" class="tab-content space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div>
-                        <span class="text-[10px] font-bold tracking-widest text-sage-dark uppercase block">CAR ASSIGNMENT</span>
-                        <h2 class="font-serif text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
-                            <span class="w-2 h-5 rounded-full bg-sage inline-block"></span>
-                            宜蘭車位分配（共 3 車 · 12 人）
-                        </h2>
-                    </div>
-                    <button type="button" data-action="copy-list" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95">
-                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        <span>複製分車名單</span>
-                    </button>
-                </div>
-
-                <!-- 3 台車卡片容器 -->
-                <div id="cars-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-
-            </section>
-
-            <!-- ================= 分頁二：住宿分房 ================= -->
-            <section id="tab-rooms" class="tab-content hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div>
-                        <span class="text-[10px] font-bold tracking-widest text-terracotta uppercase block">ROOM ALLOCATION</span>
-                        <h2 class="font-serif text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
-                            <span class="w-2 h-5 rounded-full bg-terracotta inline-block"></span>
-                            宜蘭住宿分房（4 雙人房 + 1 四人房）
-                        </h2>
-                    </div>
-                    <button type="button" data-action="copy-list" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-paper hover:bg-sand/60 text-ink border border-sand text-xs font-medium transition-all active:scale-95">
-                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        <span>複製完整名單</span>
-                    </button>
-                </div>
-
-                <!-- 置頂便利貼提示：🎲 溫馨提醒：有機會抽籤大亂鬥！ -->
-                <div class="washi-tape bg-mustard-light rounded-3xl p-4 sm:p-5 border-2 border-dashed border-mustard shadow-sticky">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">
-                                <span>🎲 溫馨提醒：有機會抽籤大亂鬥！</span>
-                            </div>
-                            <p id="lottery-status-note" class="text-xs sm:text-sm text-brown">
-                                目前顯示為「預設分房名單」。入住現場若啟動抽籤大亂鬥，歡迎隨時按下右側按鈕試算手氣！
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" data-action="shuffle-rooms" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
-                                <span>🎲 模擬抽籤大亂鬥</span>
-                            </button>
-                            <button type="button" data-action="reset-rooms" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-card hover:bg-paper text-ink border border-sand text-xs sm:text-sm font-medium transition-all active:scale-95">
-                                <span>還原預設名單</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 住宿資訊卡 (支援原地編輯與儲存) -->
-                <div class="bg-card rounded-3xl p-5 shadow-card border border-sand">
-                    <div id="hotel-view-mode">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <span class="text-[10px] font-bold tracking-widest text-sage-dark uppercase block mb-0.5">ACCOMMODATION INFO</span>
-                                <h3 id="hotel-name-display" class="font-serif text-base sm:text-lg font-bold text-ink"></h3>
-                                <p id="hotel-address-display" class="text-xs sm:text-sm text-ink-muted mt-1"></p>
-                            </div>
-                            <button type="button" data-action="toggle-hotel-edit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-paper hover:bg-sand/60 text-ink border border-sand text-xs font-medium transition-colors shrink-0">
-                                <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-                                <span>編輯民宿</span>
-                            </button>
-                        </div>
-                        <div class="mt-3 pt-3 border-t border-dashed border-sand flex flex-wrap items-center justify-between gap-2 text-xs text-brown">
-                            <div class="flex flex-wrap items-center gap-3">
-                                <span>🕒 入住：<strong id="hotel-checkin-display" class="text-ink"></strong></span>
-                                <span>🧳 退房：<strong id="hotel-checkout-display" class="text-ink"></strong></span>
-                            </div>
-                            <a id="hotel-map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sage-light hover:bg-sage text-sage-dark hover:text-white font-medium transition-colors">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span>Google 地圖搜尋 ↗</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- 編輯模式表單 -->
-                    <div id="hotel-edit-mode" class="hidden space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-serif font-bold text-sm sm:text-base text-ink">編輯宜蘭住宿資訊</h3>
-                            <button type="button" data-action="cancel-hotel-edit" class="text-xs text-ink-muted hover:text-ink">取消</button>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">民宿 / 飯店名稱</label>
-                            <input id="input-hotel-name" type="text" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">地址（選填，將用於地圖搜尋）</label>
-                            <input id="input-hotel-address" type="text" placeholder="例如：宜蘭縣礁溪鄉健康二街..." class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
-                                <label class="block text-xs font-bold text-brown mb-1">入住時間</label>
-                                <input id="input-hotel-checkin" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-brown mb-1">退房時間</label>
-                                <input id="input-hotel-checkout" type="text" class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between pt-1">
-                            <button type="button" data-action="reset-hotel-info" class="text-xs text-ink-muted hover:text-terracotta underline">恢復預設內容</button>
-                            <div class="flex gap-2">
-                                <button type="button" data-action="cancel-hotel-edit" class="px-3.5 py-2 rounded-xl bg-paper text-ink-muted text-xs font-medium border border-sand">取消</button>
-                                <button type="button" data-action="save-hotel-info" class="px-4 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold">儲存資訊</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 房間卡片列表容器 -->
-                <div id="rooms-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- ================= 分頁三：餐食安排 ================= -->
-            <section id="tab-meals" class="tab-content hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div>
-                        <span class="text-[10px] font-bold tracking-widest text-terracotta uppercase block">MEAL SCHEDULE</span>
-                        <h2 class="font-serif text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
-                            <span class="w-2 h-5 rounded-full bg-terracotta inline-block"></span>
-                            🍽️ 宜蘭四天三夜
-                        </h2>
-                        <p class="text-xs text-ink-muted mt-0.5">含訂位標記、主廚負責分工與一鍵地圖導航</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-action="copy-meals" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-medium shadow-sm transition-all active:scale-95">
-                            <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                            <span>複製餐食</span>
-                        </button>
-                        <button type="button" data-action="toggle-add-meal" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-medium shadow-sm transition-all active:scale-95">
-                            <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            <span>新增餐食</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 檢視切換：全部四天總覽與 D1–D4 單日分頁 -->
-                <div class="grid grid-cols-5 gap-1 bg-card p-1.5 rounded-2xl border border-sand">
-                    <button type="button" data-action="switch-meal-day" data-day="all" class="meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-sage text-white shadow-xs">
-                        全部四天總覽
-                    </button>
-                    <button type="button" data-action="switch-meal-day" data-day="12/25 (五)" class="meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition-all text-ink-muted hover:text-ink">
-                        D1 · 12/25
-                    </button>
-                    <button type="button" data-action="switch-meal-day" data-day="12/26 (六)" class="meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition-all text-ink-muted hover:text-ink">
-                        D2 · 12/26
-                    </button>
-                    <button type="button" data-action="switch-meal-day" data-day="12/27 (日)" class="meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition-all text-ink-muted hover:text-ink">
-                        D3 · 12/27
-                    </button>
-                    <button type="button" data-action="switch-meal-day" data-day="12/28 (一)" class="meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition-all text-ink-muted hover:text-ink">
-                        D4 · 12/28
-                    </button>
-                </div>
-
-                <!-- 新增餐食 / 備註表單 -->
-                <div id="add-meal-form" class="hidden bg-card rounded-3xl p-5 shadow-card border-2 border-terracotta/40 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-serif font-bold text-base text-ink">新增餐食或自訂備註</h3>
-                        <button type="button" data-action="close-add-meal" class="text-xs text-ink-muted hover:text-ink">關閉</button>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">日期</label>
-                            <select id="input-meal-day" class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                                <option value="12/25 (五)">D1｜12/25（五）</option>
-                                <option value="12/26 (六)">D2｜12/26（六）</option>
-                                <option value="12/27 (日)">D3｜12/27（日）</option>
-                                <option value="12/28 (一)">D4｜12/28（一）</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">餐別</label>
-                            <select id="input-meal-type" class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                                <option value="🥣 早餐">🥣 早餐</option>
-                                <option value="🥗 早午餐">🥗 早午餐</option>
-                                <option value="🍜 中餐">🍜 中餐</option>
-                                <option value="☕ 下午茶">☕ 下午茶</option>
-                                <option value="🍲 晚餐">🍲 晚餐</option>
-                                <option value="🍢 餐食備註">🍢 餐食備註</option>
-                            </select>
-                        </div>
-                        <div class="col-span-2 sm:col-span-1">
-                            <label class="block text-xs font-bold text-brown mb-1">時間（選填）</label>
-                            <input id="input-meal-time" type="text" placeholder="例如：15:30" class="w-full px-3 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-brown mb-1">餐廳名稱、餐食或備註內容</label>
-                        <input id="input-meal-title" type="text" placeholder="例如：礁溪蔥油餅 / 帶保溫袋與餐具" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">補充備註（選填）</label>
-                            <input id="input-meal-note" type="text" placeholder="例如：外帶或自備提醒" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-brown mb-1">Google 地圖搜尋關鍵字（選填）</label>
-                            <input id="input-meal-map" type="text" placeholder="例如：礁溪蔥油餅" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <label class="inline-flex items-center gap-2 text-xs font-bold text-terracotta-dark cursor-pointer">
-                            <input id="input-meal-reserved" type="checkbox" class="rounded border-sand text-terracotta focus:ring-terracotta">
-                            <span>📌 標記為「訂位」</span>
-                        </label>
-                        <div class="flex gap-2">
-                            <button type="button" data-action="close-add-meal" class="px-4 py-2 rounded-xl bg-paper text-ink-muted text-xs font-medium border border-sand">取消</button>
-                            <button type="button" data-action="submit-add-meal" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold">確認新增</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 餐食卡片列表容器 -->
-                <div id="meals-container" class="space-y-4"></div>
-            </section>
-
-            <!-- ================= 分頁四：行前清單 ================= -->
-            <section id="tab-checklist" class="tab-content hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div>
-                        <span class="text-[10px] font-bold tracking-widest text-sage-dark uppercase block">PRE-TRIP CHECKLIST</span>
-                        <h2 class="font-serif text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
-                            <span class="w-2 h-5 rounded-full bg-sage inline-block"></span>
-                            行前打包與準備清單
-                        </h2>
-                    </div>
-                    <button type="button" data-action="reset-checklist" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-paper hover:bg-sand/60 text-ink-muted hover:text-ink border border-sand text-xs font-medium transition-colors">
-                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                        <span>重設勾選進度</span>
-                    </button>
-                </div>
-
-                <!-- 進度條卡片 -->
-                <div class="bg-card rounded-3xl p-5 shadow-card border border-sand">
-                    <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
-                        <span class="font-bold text-ink">目前準備完成度</span>
-                        <span id="checklist-progress-text" class="font-bold text-sage-dark">0 / 0 項 (0%)</span>
-                    </div>
-                    <div class="w-full h-3 rounded-full bg-paper border border-sand overflow-hidden">
-                        <div id="checklist-progress-bar" class="h-full bg-sage transition-all duration-300 rounded-full" style="width: 0%;"></div>
-                    </div>
-                </div>
-
-                <!-- 新增行前項目表單 -->
-                <div class="bg-card rounded-3xl p-4 sm:p-5 shadow-card border border-sand">
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <select id="input-check-cat" class="px-3 py-2.5 rounded-xl bg-paper border border-sand text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-sage shrink-0">
-                            <option value="0">🪪 重要證件與物品</option>
-                            <option value="1">🧥 衣物與保暖裝備</option>
-                            <option value="2">🍽️ 餐食與野餐裝備</option>
-                        </select>
-                        <input id="input-check-label" type="text" placeholder="輸入想新增的行前準備項目（例如：泡麵、保溫瓶）..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-sage">
-                        <button type="button" data-action="add-checklist-item" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-bold transition-all active:scale-95 shrink-0">
-                            + 新增項目
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 可折疊清單分類容器 -->
-                <div id="checklist-container" class="space-y-4"></div>
-            </section>
-
-        </main>
-    </div>
-
-    <!-- 5. 底部固定導覽列 -->
-    <nav aria-label="底部導覽列" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94vw] max-w-md bg-card/95 backdrop-blur-md rounded-full p-1.5 shadow-xl border border-sand grid grid-cols-4 gap-1">
-        <button type="button" data-action="switch-tab" data-tab="cars" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all bg-sage text-white font-bold">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-            <span class="text-[11px] pointer-events-none">分車名單</span>
-        </button>
-        <button type="button" data-action="switch-tab" data-tab="rooms" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all text-ink-muted hover:text-ink font-medium">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
-            <span class="text-[11px] pointer-events-none">住宿分房</span>
-        </button>
-        <button type="button" data-action="switch-tab" data-tab="meals" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all text-ink-muted hover:text-ink font-medium">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-            <span class="text-[11px] pointer-events-none">餐食安排</span>
-        </button>
-        <button type="button" data-action="switch-tab" data-tab="checklist" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all text-ink-muted hover:text-ink font-medium">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 mb-0.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span class="text-[11px] pointer-events-none">行前清單</span>
-        </button>
+    <!-- 頂部主分頁切換 -->
+    <nav class="top-tabs" aria-label="主功能分頁">
+      <button type="button" class="tab-btn" data-tab="cars">🚗 分車名單</button>
+      <button type="button" class="tab-btn" data-tab="rooms">🛏️ 住宿分房</button>
+      <button type="button" class="tab-btn active" data-tab="itinerary">🗺️ 行程總覽</button>
+      <button type="button" class="tab-btn" data-tab="checklist">🎒 行前清單</button>
     </nav>
 
-    <!-- 6. 編輯封面資訊 Modal -->
-    <div id="modal-header" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs p-4">
-        <div class="bg-card rounded-3xl p-6 w-full max-w-md shadow-xl border border-sand space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-serif text-lg font-bold text-ink">編輯手帖封面</h3>
-                <button type="button" data-action="close-header-modal" class="text-xs text-ink-muted hover:text-ink">關閉</button>
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-brown mb-1">手帖主標題</label>
-                <input id="input-trip-title" type="text" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-brown mb-1">日期與副標資訊</label>
-                <input id="input-trip-date" type="text" class="w-full px-3.5 py-2 rounded-xl bg-paper border border-sand text-sm focus:outline-none focus:border-terracotta">
-            </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button type="button" data-action="close-header-modal" class="px-4 py-2 rounded-xl bg-paper text-ink-muted text-xs font-medium border border-sand">取消</button>
-                <button type="button" data-action="save-header-info" class="px-4 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold">儲存變更</button>
-            </div>
+    <!-- 分頁 1：分車名單 -->
+    <section class="panel" id="panel-cars">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🚗 三台車分車安排（每車 4 人）</h2>
+          <button type="button" class="btn-outline" data-action="copy-cars">📋 複製分車名單</button>
         </div>
-    </div>
+        <div class="cards-grid" id="carsGrid"></div>
+      </div>
+    </section>
 
-    <script>
-        try {
-            // ================= 1. 基礎資料定義 =================
-            const ALL_MEMBERS = [
-                "宗瑾", "萍恩", "文瑾", "仲彥",
-                "宏爵", "瓊云", "宸熏", "怡瑾",
-                "良峻", "冠瑩", "品筑", "廷樺"
-            ];
+    <!-- 分頁 2：住宿分房（抽籤大亂鬥） -->
+    <section class="panel" id="panel-rooms">
+      <div class="section-card">
+        <div class="chaos-alert">
+          <div class="chaos-alert-text">
+            <strong>🎲 溫馨提醒：有機會抽籤大亂鬥！</strong>
+            <span>預設以 6 組兩人名單配置（雙人房 4 間 + 四人房 1 間容納兩對）；按下抽籤會將 6 組兩人組合隨機打亂重新分配房型！</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-amber" data-action="shuffle-lottery">🎲 抽籤大亂鬥（兩人一組）</button>
+            <button type="button" class="btn-outline" data-action="reset-lottery">↺ 還原預設分房</button>
+          </div>
+        </div>
 
-            const CARS_DATA = [
-                {
-                    id: "car-1",
-                    name: "第一車",
-                    subtitle: "宜蘭出發車組 · 01",
-                    badgeClass: "bg-sage-light text-sage-dark",
-                    members: ["宗瑾", "萍恩", "文瑾", "仲彥"]
-                },
-                {
-                    id: "car-2",
-                    name: "第二車",
-                    subtitle: "宜蘭出發車組 · 02",
-                    badgeClass: "bg-terracotta-light text-terracotta-dark",
-                    members: ["宏爵", "瓊云", "宸熏", "怡瑾"]
-                },
-                {
-                    id: "car-3",
-                    name: "第三車",
-                    subtitle: "宜蘭出發車組 · 03",
-                    badgeClass: "bg-mustard-light text-brown",
-                    members: ["良峻", "冠瑩", "品筑", "廷樺"]
-                }
-            ];
+        <div class="minsu-box">
+          <div class="minsu-row">
+            <div>
+              <div class="minsu-name" id="minsuNameDisplay">🏠 玖佇民宿</div>
+              <div class="minsu-meta" id="minsuMetaDisplay">入住 12/25（五）16:30 後 · 退房 12/28（一）上午 · 宜蘭縣冬山鄉</div>
+            </div>
+            <div class="btn-row">
+              <a class="map-link" id="minsuMapLink" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%96%E4%BD%87%E6%B0%91%E5%AE%BF+%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89" target="_blank" rel="noopener noreferrer">
+                📍 Google 地圖導航 ↗
+              </a>
+              <button type="button" class="btn-outline" data-action="toggle-minsu-edit">✏️ 編輯民宿資訊</button>
+            </div>
+          </div>
+          <div class="edit-form" id="minsuEditForm">
+            <div class="field-group">
+              <label for="inputMinsuName">民宿名稱</label>
+              <input type="text" id="inputMinsuName" value="玖佇民宿" />
+            </div>
+            <div class="field-group">
+              <label for="inputMinsuAddr">地址 / 地圖搜尋關鍵字</label>
+              <input type="text" id="inputMinsuAddr" value="玖佇民宿 宜蘭縣冬山鄉" />
+            </div>
+            <div class="field-group">
+              <label for="inputMinsuTime">入住／退房時間備註</label>
+              <input type="text" id="inputMinsuTime" value="入住 12/25（五）16:30 後 · 退房 12/28（一）上午" />
+            </div>
+            <div class="field-group" style="display:flex;align-items:flex-end;gap:8px;">
+              <button type="button" class="btn-primary" data-action="save-minsu">💾 儲存民宿資訊</button>
+            </div>
+          </div>
+        </div>
 
-            const DEFAULT_ROOMS_DATA = [
-                { id: "room-d1", title: "雙人房 01", typeLabel: "2 人房", capacity: 2, members: ["宗瑾", "萍恩"] },
-                { id: "room-d2", title: "雙人房 02", typeLabel: "2 人房", capacity: 2, members: ["品筑", "廷樺"] },
-                { id: "room-d3", title: "雙人房 03", typeLabel: "2 人房", capacity: 2, members: ["宏爵", "瓊云"] },
-                { id: "room-d4", title: "雙人房 04", typeLabel: "2 人房", capacity: 2, members: ["宸熏", "怡瑾"] },
-                { id: "room-q1", title: "四人房 01", typeLabel: "4 人房", capacity: 4, members: ["文瑾", "仲彥", "良峻", "冠瑩"] }
-            ];
+        <div class="section-header">
+          <h2 class="section-title">🛏️ 住宿分房配置（雙人房 4 間 + 四人房 1 間）</h2>
+          <button type="button" class="btn-outline" data-action="copy-rooms">📋 複製分房名單</button>
+        </div>
 
-            const DEFAULT_HOTEL_INFO = {
-                name: "宜蘭住宿安排（12/25 — 12/28 · 共 3 晚）",
-                address: "",
-                checkIn: "15:00 後",
-                checkOut: "11:00 前"
-            };
+        <div class="lottery-status" id="lotteryStatusBadge">目前狀態：預設 6 組兩人組合配置</div>
+        <div class="cards-grid" id="roomsGrid"></div>
+      </div>
+    </section>
 
-            const DEFAULT_HEADER_INFO = {
-                title: "宜蘭四天三夜旅行手帖",
-                dateText: "12/25 FRI — 12/28 MON · 4 天 3 夜 · 12 位夥伴同行"
-            };
+    <!-- 分頁 3：行程總覽（整合 PDF 景點車程 + 優先餐食安排 + Google 地圖導航） -->
+    <section class="panel active" id="panel-itinerary">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🗺️ 宜蘭四天三夜行程總覽（含餐食優先安排與車程導航）</h2>
+            <p style="font-size:12.5px;color:var(--text-sub);margin-top:3px;">
+              ※ 餐食時間、餐廳與主廚分工以原定餐食安排為主；每個景點／餐廳與每段車程皆附 Google 地圖連結可直接導航。
+            </p>
+          </div>
+          <button type="button" class="btn-outline" data-action="copy-itinerary">📋 複製行程總覽</button>
+        </div>
 
-            const DEFAULT_MEALS_DATA = [
-                {
-                    day: "12/25 (五)",
-                    dayTitle: "📅 第一天｜12/25（五）",
-                    tag: "DAY 01 · FRI",
-                    items: [
-                        {
-                            id: "meal-1-1",
-                            mealTimeLabel: "🥣 早餐",
-                            time: "",
-                            title: "自理",
-                            note: "",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: ""
-                        },
-                        {
-                            id: "meal-1-2",
-                            mealTimeLabel: "🍜 中餐",
-                            time: "12:00",
-                            title: "禾安素食坊（越南素食料理）",
-                            note: "",
-                            reserved: true,
-                            chefs: [],
-                            mapQuery: "禾安素食坊 宜蘭"
-                        },
-                        {
-                            id: "meal-1-3",
-                            mealTimeLabel: "🍲 晚餐",
-                            time: "",
-                            title: "煮火鍋 ♨️",
-                            note: "",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: "宜蘭 火鍋"
-                        }
-                    ]
-                },
-                {
-                    day: "12/26 (六)",
-                    dayTitle: "📅 第二天｜12/26（六）",
-                    tag: "DAY 02 · SAT",
-                    items: [
-                        {
-                            id: "meal-2-1",
-                            mealTimeLabel: "🥪 早餐",
-                            time: "",
-                            title: "萬蓮卐蔬食早餐",
-                            note: "外帶至三層坪停車場享用",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: "萬蓮蔬食早餐 宜蘭"
-                        },
-                        {
-                            id: "meal-2-2",
-                            mealTimeLabel: "🍱 中餐",
-                            time: "12:00",
-                            title: "蝸牛慢慢走蔬食料理",
-                            note: "",
-                            reserved: true,
-                            chefs: [],
-                            mapQuery: "蝸牛慢慢走蔬食料理 宜蘭"
-                        },
-                        {
-                            id: "meal-2-3",
-                            mealTimeLabel: "🍛 晚餐",
-                            time: "",
-                            title: "主廚料理之夜",
-                            note: "",
-                            reserved: false,
-                            chefs: [
-                                { dish: "紅燒牛肉麵", person: "仲彥" },
-                                { dish: "咖哩飯", person: "宸熏" }
-                            ],
-                            mapQuery: ""
-                        }
-                    ]
-                },
-                {
-                    day: "12/27 (日)",
-                    dayTitle: "📅 第三天｜12/27（日）",
-                    tag: "DAY 03 · SUN",
-                    items: [
-                        {
-                            id: "meal-3-1",
-                            mealTimeLabel: "🍔 早餐",
-                            time: "",
-                            title: "布拉格林蔬食堡",
-                            note: "前往太平山途中享用",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: "布拉格林蔬食堡 宜蘭"
-                        },
-                        {
-                            id: "meal-3-2",
-                            mealTimeLabel: "🍜 中餐",
-                            time: "",
-                            title: "太平山現場購買，或自備泡麵上山吃",
-                            note: "",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: "太平山國家森林遊樂區"
-                        },
-                        {
-                            id: "meal-3-3",
-                            mealTimeLabel: "🌙 晚餐",
-                            time: "",
-                            title: "羅東夜市自由覓食",
-                            note: "",
-                            reserved: false,
-                            chefs: [],
-                            mapQuery: "羅東夜市"
-                        }
-                    ]
-                },
-                {
-                    day: "12/28 (一)",
-                    dayTitle: "📅 第四天｜12/28（一）",
-                    tag: "DAY 04 · MON",
-                    items: [
-                        {
-                            id: "meal-4-1",
-                            mealTimeLabel: "🥗 早午餐",
-                            time: "09:00",
-                            title: "藝素蔬食早午餐",
-                            note: "",
-                            reserved: true,
-                            chefs: [],
-                            mapQuery: "藝素蔬食早午餐"
-                        },
-                        {
-                            id: "meal-4-2",
-                            mealTimeLabel: "☕ 下午茶",
-                            time: "15:30",
-                            title: "台中空也龍門店",
-                            note: "",
-                            reserved: true,
-                            chefs: [],
-                            mapQuery: "空也龍門店 台中"
-                        }
-                    ]
-                }
-            ];
+        <div class="day-filter-bar" id="dayFilterBar">
+          <button type="button" class="day-pill active" data-day="all">全部四天總覽</button>
+          <button type="button" class="day-pill" data-day="1">D1 · 12/25（五）</button>
+          <button type="button" class="day-pill" data-day="2">D2 · 12/26（六）</button>
+          <button type="button" class="day-pill" data-day="3">D3 · 12/27（日）</button>
+          <button type="button" class="day-pill" data-day="4">D4 · 12/28（一）</button>
+        </div>
 
-            const DEFAULT_CHECKLIST = [
-                {
-                    category: "🪪 重要證件與物品",
-                    collapsed: false,
-                    items: [
-                        { id: "chk-1", label: "身分證 / 健保卡 / 駕照", checked: false },
-                        { id: "chk-2", label: "現金與行動支付工具", checked: false },
-                        { id: "chk-3", label: "手機充電線與行動電源", checked: false }
-                    ]
-                },
-                {
-                    category: "🧥 衣物與保暖裝備",
-                    collapsed: false,
-                    items: [
-                        { id: "chk-4", label: "12月下旬換洗衣物與防風保暖外套", checked: false },
-                        { id: "chk-5", label: "太平山禦寒衣物、帽子與雨具", checked: false },
-                        { id: "chk-6", label: "好走的休閒鞋與個人盥洗用品", checked: false }
-                    ]
-                },
-                {
-                    category: "🍽️ 餐食與野餐裝備",
-                    collapsed: false,
-                    items: [
-                        { id: "chk-7", label: "自備泡麵與保溫瓶（太平山中餐備案）", checked: false },
-                        { id: "chk-8", label: "環保餐具、環保袋與水壺", checked: false },
-                        { id: "chk-9", label: "個人常備藥品 / 暈車藥", checked: false }
-                    ]
-                }
-            ];
+        <div id="itineraryContent"></div>
+      </div>
+    </section>
 
-            // ================= 2. 安全儲存與狀態初始化 =================
-            function safeLoad(key, fallback) {
-                try {
-                    const raw = localStorage.getItem(key);
-                    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-                } catch (err) {
-                    return JSON.parse(JSON.stringify(fallback));
-                }
+    <!-- 分頁 4：行前清單（含每日天氣穿搭建議 + 可折疊打包清單） -->
+    <section class="panel" id="panel-checklist">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🧥 12/25–12/28 行程天氣與建議穿搭</h2>
+          <span class="badge badge-blue">洋蔥式穿搭 + 防風防水</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;">
+          12 月下旬宜蘭沿海與平地受東北季風影響偏濕涼（約 14°C～20°C），太平山區海拔高、氣溫較低且水氣重（常低於 10°C，清晨或山區體感可能更冷），回程往台中白天則較溫和乾燥（約 17°C～24°C）。建議採<strong>內層排汗／發熱衣 + 中層保暖針織或刷毛 + 外層防風防水外套</strong>。
+        </p>
+        <div class="outfit-grid" id="outfitGrid"></div>
+
+        <div class="section-header" style="margin-top:16px;">
+          <h2 class="section-title">🎒 行前打包與準備清單（自動儲存於本機瀏覽器）</h2>
+          <button type="button" class="btn-outline" data-action="reset-checklist">↺ 重置勾選</button>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部固定導覽列 -->
+  <nav class="bottom-nav" aria-label="底部快速導覽">
+    <button type="button" class="bottom-btn" data-tab="cars">🚗<span>分車</span></button>
+    <button type="button" class="bottom-btn" data-tab="rooms">🛏️<span>分房</span></button>
+    <button type="button" class="bottom-btn active" data-tab="itinerary">🗺️<span>行程總覽</span></button>
+    <button type="button" class="bottom-btn" data-tab="checklist">🎒<span>行前清單</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const MEMBERS = [
+        "宗瑾", "萍恩", "文瑾", "仲彥",
+        "宏爵", "瓊云", "宸熏", "怡瑾",
+        "良峻", "冠瑩", "品筑", "廷樺"
+      ];
+
+      const CARS = [
+        { id: "car1", name: "第一台車", note: "4 人座配置", members: ["宗瑾", "萍恩", "文瑾", "仲彥"] },
+        { id: "car2", name: "第二台車", note: "4 人座配置", members: ["宏爵", "瓊云", "宸熏", "怡瑾"] },
+        { id: "car3", name: "第三台車", note: "4 人座配置", members: ["良峻", "冠瑩", "品筑", "廷樺"] }
+      ];
+
+      const DEFAULT_PAIRS = [
+        { id: "p1", label: "第 1 組", members: ["宗瑾", "萍恩"] },
+        { id: "p2", label: "第 2 組", members: ["品筑", "廷樺"] },
+        { id: "p3", label: "第 3 組", members: ["宏爵", "瓊云"] },
+        { id: "p4", label: "第 4 組", members: ["宸熏", "怡瑾"] },
+        { id: "p5", label: "第 5 組", members: ["仲彥", "良峻"] },
+        { id: "p6", label: "第 6 組", members: ["文瑾", "冠瑩"] }
+      ];
+
+      const ROOM_SPECS = [
+        { id: "r1", name: "雙人房 A", type: "雙人房", pairCount: 1 },
+        { id: "r2", name: "雙人房 B", type: "雙人房", pairCount: 1 },
+        { id: "r3", name: "雙人房 C", type: "雙人房", pairCount: 1 },
+        { id: "r4", name: "雙人房 D", type: "雙人房", pairCount: 1 },
+        { id: "r5", name: "四人房（兩對組合）", type: "四人房 · 2對", pairCount: 2 }
+      ];
+
+      const CHEF_ASSIGNMENTS = {
+        "仲彥": "D2 晚餐｜紅燒牛肉麵負責",
+        "宸熏": "D2 晚餐｜咖哩飯負責"
+      };
+
+      const ITINERARY_DAYS = [
+        {
+          day: 1,
+          dateLabel: "第 1 天 · 2026/12/25（五）",
+          routeBadge: "大雅區 → 頭城鎮 → 冬山鄉",
+          stops: [
+            {
+              time: "早餐自理",
+              name: "早餐：自理",
+              type: "meal",
+              badge: "原定餐食",
+              note: "出發前自行享用早餐，準備北上前往宜蘭。",
+              mapQuery: ""
+            },
+            {
+              time: "09:00",
+              name: "勝興 A+",
+              type: "spot",
+              badge: "停留 0 分鐘",
+              note: "出發集合／途經點",
+              mapQuery: "勝興 A+"
+            },
+            {
+              time: "12:00",
+              name: "禾安素食坊（越南素食料理）📌訂位",
+              type: "meal",
+              badge: "📌 訂位",
+              note: "停留約 2 小時享用越南素食料理",
+              mapQuery: "禾安素食坊 越南素食料理"
+            },
+            {
+              time: "13:36",
+              name: "北關海潮公園",
+              type: "spot",
+              badge: "停留 1 小時",
+              note: "沿海自然景觀與海潮步道，海風較強請注意保暖與防滑。",
+              mapQuery: "北關海潮公園"
+            },
+            {
+              time: "14:48",
+              name: "烏石港藍色走廊（前往日出的堤點）",
+              type: "spot",
+              badge: "停留 1 小時",
+              note: "海堤散步拍照，留意堤邊風勢與濕滑路面。",
+              mapQuery: "烏石港藍色走廊"
+            },
+            {
+              time: "16:30",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "入住登記",
+              note: "抵達民宿辦理入住並休息整理。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "晚餐 ♨️",
+              name: "晚餐：煮火鍋 ♨️",
+              type: "meal",
+              badge: "原定餐食",
+              note: "晚上在民宿／安排地點熱騰騰煮火鍋暖身。",
+              mapQuery: ""
             }
-
-            function safeSave(key, value) {
-                try {
-                    localStorage.setItem(key, JSON.stringify(value));
-                } catch (err) {
-                    // 忽略無痕模式或儲存空間限制
-                }
+          ],
+          drives: [
+            { afterIndex: 1, duration: "約 2 小時 21 分鐘（PDF 2小時21分鐘30秒）", from: "勝興 A+", to: "禾安素食坊 越南素食料理" },
+            { afterIndex: 2, duration: "約 14 分鐘（PDF 14分鐘36秒）", from: "禾安素食坊 越南素食料理", to: "北關海潮公園" },
+            { afterIndex: 3, duration: "約 12 分鐘（PDF 12分鐘40秒）", from: "北關海潮公園", to: "烏石港藍色走廊" },
+            { afterIndex: 4, duration: "約 42 分鐘（PDF 42分鐘3秒）", from: "烏石港藍色走廊", to: "玖佇民宿 宜蘭" }
+          ]
+        },
+        {
+          day: 2,
+          dateLabel: "第 2 天 · 2026/12/26（六）",
+          routeBadge: "冬山鄉 → 羅東鎮 → 宜蘭市",
+          stops: [
+            {
+              time: "09:00",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "停留 0 分鐘",
+              note: "從民宿出發展開第二天行程。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "早餐時段",
+              name: "萬蓮卐蔬食早餐（外帶至三層坪停車場享用）",
+              type: "meal",
+              badge: 
+              note: 
+              mapQuery: "萬蓮蔬食早餐"
+            },
+            {
+              time: "09:44",
+              name: "三層坪落羽松",
+              type: "spot",
+              badge: "停留 2 小時",
+              note: "冬季落羽松與階梯景觀，建議穿著防滑好走的鞋子。",
+              mapQuery: "三層坪落羽松"
+            },
+            {
+              time: "12:00",
+              name: "蝸牛慢慢走蔬食料理 📌訂位",
+              type: "meal",
+              badge: "📌 訂位",
+              note: "停留約 2 小時享用蔬食料理。",
+              mapQuery: "蝸牛慢慢走 蔬食料理"
+            },
+            {
+              time: "14:17",
+              name: "北后寺・聽水",
+              type: "spot",
+              badge: "停留 1 小時 30 分鐘",
+              note: "靜謐寺院與水景空間，放慢步調感受氛圍。",
+              mapQuery: "北后寺 聽水"
+            },
+            {
+              time: "15:57",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "停留 0 分鐘",
+              note: "返回民宿休息、備料或準備晚餐。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "晚餐",
+              name: "晚餐：紅燒牛肉麵－仲彥負責、咖哩飯－宸熏負責",
+              type: "meal",
+              badge: "主廚分工，大家一起幫忙",
+              note: "紅燒牛肉麵由「仲彥」負責、咖哩飯由「宸熏」負責（點擊下方主廚標籤可同步高亮）。",
+              chefs: [
+                { dish: "紅燒牛肉麵", person: "仲彥" },
+                { dish: "咖哩飯", person: "宸熏" }
+              ],
+              mapQuery: ""
             }
-
-            let activeTab = "cars";
-            let activeMealDay = "all";
-            let selectedMember = null;
-            let isLotteryShuffled = false;
-
-            let headerInfo = safeLoad("yilan_meal_header_v1", DEFAULT_HEADER_INFO);
-            let roomsData = JSON.parse(JSON.stringify(DEFAULT_ROOMS_DATA));
-            let hotelInfo = safeLoad("yilan_meal_hotel_v1", DEFAULT_HOTEL_INFO);
-            let mealsData = safeLoad("yilan_meal_schedule_v3", DEFAULT_MEALS_DATA);
-            let checklistData = safeLoad("yilan_meal_checklist_v2", DEFAULT_CHECKLIST);
-
-            // ================= 3. 提示訊息與剪貼簿工具 =================
-            let toastTimer = null;
-            function showToast(msg) {
-                const banner = document.getElementById("toast-banner");
-                const textEl = document.getElementById("toast-message");
-                if (!banner || !textEl) return;
-
-                textEl.textContent = msg;
-                banner.classList.remove("opacity-0", "-translate-y-3");
-                banner.classList.add("opacity-100", "translate-y-0");
-
-                if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    banner.classList.remove("opacity-100", "translate-y-0");
-                    banner.classList.add("opacity-0", "-translate-y-3");
-                }, 2500);
+          ],
+          drives: [
+            { afterIndex: 0, duration: "約 9 分鐘（PDF 8分鐘56秒）", from: "玖佇民宿 宜蘭", to: "三層坪落羽松" },
+            { afterIndex: 2, duration: "約 22 分鐘（PDF 22分鐘11秒）", from: "三層坪落羽松", to: "蝸牛慢慢走 蔬食料理" },
+            { afterIndex: 3, duration: "約 11 分鐘（PDF 10分鐘52秒）", from: "蝸牛慢慢走 蔬食料理", to: "北后寺 聽水" },
+            { afterIndex: 4, duration: "約 10 分鐘（PDF 10分鐘13秒）", from: "北后寺 聽水", to: "玖佇民宿 宜蘭" }
+          ]
+        },
+        {
+          day: 3,
+          dateLabel: "第 3 天 · 2026/12/27（日）",
+          routeBadge: "冬山鄉 → 大同鄉 → 羅東鎮",
+          stops: [
+            {
+              time: "08:00",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "停留 0 分鐘",
+              note: "一早出發前往太平山方向，山區氣溫低請務必做好保暖。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "早餐途中",
+              name: "布拉格林蔬食堡（前往太平山途中享用）",
+              type: "meal",
+              badge: "途中享用",
+              note: 
+              mapQuery: "布拉格林蔬食堡"
+            },
+            {
+              time: "08:50",
+              name: "太平山國家森林遊樂區-售票口",
+              type: "spot",
+              badge: "停留 10 分鐘",
+              note: "入園購票／查驗，山路彎道多請留意行車安全。",
+              mapQuery: "太平山國家森林遊樂區 售票口"
+            },
+            {
+              time: "10:10",
+              name: "翠峰湖環山步道西口",
+              type: "spot",
+              badge: "停留 2 小時 30 分鐘",
+              note: "高山湖泊步道，海拔高且易起霧，建議洋蔥式穿搭與防風外套。",
+              mapQuery: "翠峰湖環山步道西口"
+            },
+            {
+              time: "13:10",
+              name: "太平山國家森林遊樂區（中餐：現場購買，或自備泡麵上山吃）",
+              type: "meal",
+              badge: "停留 2 小時 30 分鐘",
+              note: "中餐以原定安排為主：太平山現場購買，或自備泡麵上山吃。",
+              mapQuery: "太平山國家森林遊樂區"
+            },
+            {
+              time: "17:01",
+              name: "見晴懷古步道",
+              type: "spot",
+              badge: "停留 1 小時",
+              note: "舊鐵道懷古步道，傍晚山區降溫快，注意腳步與保暖。",
+              mapQuery: "見晴懷古步道"
+            },
+            {
+              time: "18:37",
+              name: "鳩之澤溫泉",
+              type: "spot",
+              badge: "停留 2 小時",
+              note: "泡湯舒緩爬山疲勞，請自備泳衣、泳帽與毛巾。",
+              mapQuery: "鳩之澤溫泉"
+            },
+            {
+              time: "21:40",
+              name: "羅東夜市（中山公園）｜晚餐：羅東夜市自由覓食",
+              type: "meal",
+              badge: "停留 2 小時 · 優先餐食",
+              note: "晚餐以原定安排為主：羅東夜市自由覓食。",
+              mapQuery: "羅東夜市"
+            },
+            {
+              time: "23:51",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "返回住宿",
+              note: "結束充實的太平山與夜市行程，返回民宿休息。",
+              mapQuery: "玖佇民宿 宜蘭"
             }
-
-            function copyToClipboard(text, successMsg) {
-                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-                    navigator.clipboard.writeText(text)
-                        .then(() => showToast(successMsg))
-                        .catch(() => {
-                            fallbackCopy(text);
-                            showToast(successMsg);
-                        });
-                } else {
-                    fallbackCopy(text);
-                    showToast(successMsg);
-                }
+          ],
+          drives: [
+            { afterIndex: 0, duration: "約 51 分鐘（PDF 50分鐘43秒）", from: "玖佇民宿 宜蘭", to: "太平山國家森林遊樂區 售票口" },
+            { afterIndex: 2, duration: "約 1 小時 9 分鐘（PDF 1小時9分鐘27秒）", from: "太平山國家森林遊樂區 售票口", to: "翠峰湖環山步道西口" },
+            { afterIndex: 3, duration: "約 30 分鐘（PDF 30分鐘7秒）", from: "翠峰湖環山步道西口", to: "太平山國家森林遊樂區" },
+            { afterIndex: 4, duration: "約 1 小時 21 分鐘（PDF 1小時21分鐘16秒）", from: "太平山國家森林遊樂區", to: "見晴懷古步道" },
+            { afterIndex: 5, duration: "約 36 分鐘（PDF 36 分鐘）", from: "見晴懷古步道", to: "鳩之澤溫泉" },
+            { afterIndex: 6, duration: "約 1 小時 3 分鐘（PDF 1小時3分鐘25秒）", from: "鳩之澤溫泉", to: "羅東夜市" },
+            { afterIndex: 7, duration: "約 10 分鐘（PDF 10分鐘17秒）", from: "羅東夜市", to: "玖佇民宿 宜蘭" }
+          ]
+        },
+        {
+          day: 4,
+          dateLabel: "第 4 天 · 2026/12/28（一）",
+          routeBadge: "冬山鄉 → 羅東鎮 → 西屯區",
+          stops: [
+            {
+              time: "08:45",
+              name: "玖佇民宿（退房出發）",
+              type: "stay",
+              badge: "退房出發",
+              note: "整理行李退房，準備前往早午餐。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "09:00",
+              name: "藝素蔬食早午餐 📌訂位",
+              type: "meal",
+              badge: "📌 訂位",
+              note: 
+              mapQuery: "藝素蔬食早午餐"
+            },
+            {
+              time: "10:44",
+              name: "奕順軒 羅東民權店",
+              type: "spot",
+              badge: "停留 30 分鐘",
+              note: "採買伴手禮、奶凍捲或餅乾點心。",
+              mapQuery: "奕順軒 羅東民權店"
+            },
+            {
+              time: "11:42",
+              name: "等日初",
+              type: "spot",
+              badge: "停留 1 小時",
+              note: "回程前最後一站停留休憩與拍照。",
+              mapQuery: "等日初 宜蘭"
+            },
+            {
+              time: "15:30",
+              name: "下午茶：台中空也龍門店（空也素麵食-龍門店）📌訂位",
+              type: "meal",
+              badge: "📌 訂位",
+              note: "以原定下午茶 15:30 為主（注意跨區車程時間）。",
+              mapQuery: "空也素麵食 龍門店 台中"
             }
-
-            function fallbackCopy(text) {
-                const textarea = document.createElement("textarea");
-                textarea.value = text;
-                textarea.setAttribute("readonly", "");
-                textarea.style.position = "fixed";
-                textarea.style.opacity = "0";
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    document.execCommand("copy");
-                } catch (err) {
-                    // 忽略無法複製例外
-                }
-                document.body.removeChild(textarea);
-            }
-
-            // ================= 4. 查詢輔助與複製文字產生 =================
-            function findMemberCar(name) {
-                const found = CARS_DATA.find(c => c.members.includes(name));
-                return found ? found.name : "未分配";
-            }
-
-            function findMemberRoom(name) {
-                const found = roomsData.find(r => r.members.includes(name));
-                return found ? found.title : "未分配";
-            }
-
-            function buildCarAndRoomCopyText() {
-                const lines = [
-                    "🚗 宜蘭車位分配",
-                    "🎲 備註：有機會抽籤大亂鬥！",
-                    ""
-                ];
-                CARS_DATA.forEach(car => {
-                    lines.push(`・${car.name}：${car.members.join("、")}`);
-                });
-
-                lines.push("", "🛏️ 宜蘭住宿分房", "🎲 備註：有機會抽籤大亂鬥！", "");
-                roomsData.forEach(room => {
-                    lines.push(`・${room.title}：${room.members.join("、")}`);
-                });
-
-                return lines.join("\n").trim();
-            }
-
-            function buildMealsCopyText() {
-                const lines = ["🍽️ 宜蘭四天三夜｜飯桶餐食安排", ""];
-                mealsData.forEach(dayObj => {
-                    lines.push(dayObj.dayTitle);
-                    dayObj.items.forEach(item => {
-                        const timeStr = item.time ? ` ${item.time}` : "";
-                        const resStr = item.reserved ? " 📌訂位" : "";
-
-                        if (Array.isArray(item.chefs) && item.chefs.length > 0) {
-                            lines.push(`${item.mealTimeLabel}${timeStr}：`);
-                            item.chefs.forEach(c => {
-                                lines.push(`・${c.dish}－${c.person}負責`);
-                            });
-                        } else {
-                            lines.push(`${item.mealTimeLabel}${timeStr}：${item.title}${resStr}`);
-                        }
-
-                        if (item.note) {
-                            lines.push(`（${item.note}）`);
-                        }
-                    });
-                    lines.push("");
-                });
-                return lines.join("\n").trim();
-            }
-
-            // ================= 5. 抽籤大亂鬥邏輯 =================
-            function shuffleRooms() {
-                const pool = [...ALL_MEMBERS];
-                for (let i = pool.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    const temp = pool[i];
-                    pool[i] = pool[j];
-                    pool[j] = temp;
-                }
-
-                let cursor = 0;
-                roomsData = DEFAULT_ROOMS_DATA.map(room => {
-                    const picked = pool.slice(cursor, cursor + room.capacity);
-                    cursor += room.capacity;
-                    return {
-                        ...room,
-                        members: picked
-                    };
-                });
-
-                isLotteryShuffled = true;
-                renderRooms();
-                renderMemberFilter();
-                showToast("🎲 抽籤大亂鬥完成！已重新洗牌分房");
-            }
-
-            function resetRooms() {
-                roomsData = JSON.parse(JSON.stringify(DEFAULT_ROOMS_DATA));
-                isLotteryShuffled = false;
-                renderRooms();
-                renderMemberFilter();
-                showToast("已還原預設住宿分房名單");
-            }
-
-            // ================= 6. 畫面渲染函式 =================
-            function renderHeader() {
-                const titleEl = document.getElementById("trip-title");
-                const dateEl = document.getElementById("trip-date-text");
-                if (titleEl) titleEl.textContent = headerInfo.title;
-                if (dateEl) {
-                    dateEl.innerHTML = `
-                        <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        <span>${headerInfo.dateText}</span>
-                    `;
-                }
-            }
-
-            function renderMemberFilter() {
-                const chipsContainer = document.getElementById("member-chips");
-                const clearBtn = document.getElementById("clear-member-btn");
-                const statusBanner = document.getElementById("member-status-banner");
-                const statusText = document.getElementById("member-status-text");
-
-                if (!chipsContainer) return;
-
-                chipsContainer.innerHTML = ALL_MEMBERS.map(name => {
-                    const isSelected = selectedMember === name;
-                    return `
-                        <button type="button" data-action="select-member" data-member="${name}" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all active:scale-95 border ${
-                            isSelected
-                                ? "bg-terracotta text-white border-terracotta font-bold shadow-xs"
-                                : "bg-paper hover:bg-sand/70 text-ink border-sand"
-                        }">
-                            ${name}
-                        </button>
-                    `;
-                }).join("");
-
-                if (selectedMember) {
-                    if (clearBtn) clearBtn.classList.remove("hidden");
-                    if (statusBanner && statusText) {
-                        const carName = findMemberCar(selectedMember);
-                        const roomName = findMemberRoom(selectedMember);
-                        const chefNote = (selectedMember === "仲彥")
-                            ? " · 👨‍🍳 負責：紅燒牛肉麵"
-                            : (selectedMember === "宸熏")
-                                ? " · 👨‍🍳 負責：咖哩飯"
-                                : "";
-                        statusBanner.classList.remove("hidden");
-                        statusText.textContent = `✨ ${selectedMember}：分配在「${carName}」｜目前房間為「${roomName}」${chefNote}`;
-                    }
-                } else {
-                    if (clearBtn) clearBtn.classList.add("hidden");
-                    if (statusBanner) statusBanner.classList.add("hidden");
-                }
-            }
-
-            function renderCars() {
-                const container = document.getElementById("cars-container");
-                if (!container) return;
-
-                container.innerHTML = CARS_DATA.map(car => {
-                    const isHighlighted = selectedMember && car.members.includes(selectedMember);
-                    return `
-                        <div class="bg-card rounded-3xl p-5 shadow-card border transition-all ${isHighlighted ? "highlight-card border-2" : "border-sand"}">
-                            <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-sand">
-                                <div>
-                                    <span class="text-[10px] font-bold tracking-widest text-ink-light uppercase block">${car.subtitle}</span>
-                                    <h3 class="font-serif text-lg font-bold text-ink">${car.name}</h3>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${car.badgeClass}">
-                                    ${car.members.length} 人座
-                                </span>
-                            </div>
-
-                            <div class="space-y-2">
-                                ${car.members.map((member, mIdx) => {
-                                    const isMe = selectedMember === member;
-                                    return `
-                                        <button type="button" data-action="select-member" data-member="${member}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border text-left transition-all ${
-                                            isMe
-                                                ? "bg-terracotta text-white border-terracotta font-bold shadow-xs"
-                                                : "bg-paper hover:bg-sand/50 text-ink border-sand/80"
-                                        }">
-                                            <span class="flex items-center gap-2.5 text-sm">
-                                                <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${
-                                                    isMe ? "bg-white/25 text-white" : "bg-card text-brown border border-sand"
-                                                }">0${mIdx + 1}</span>
-                                                <span>${member}</span>
-                                            </span>
-                                            <span class="text-[11px] ${isMe ? "text-white/90" : "text-ink-muted"}">
-                                                ${isMe ? "已選取" : "點選高亮"}
-                                            </span>
-                                        </button>
-                                    `;
-                                }).join("")}
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            }
-
-            function renderHotel() {
-                const nameEl = document.getElementById("hotel-name-display");
-                const addrEl = document.getElementById("hotel-address-display");
-                const inEl = document.getElementById("hotel-checkin-display");
-                const outEl = document.getElementById("hotel-checkout-display");
-                const mapLink = document.getElementById("hotel-map-link");
-
-                if (nameEl) nameEl.textContent = hotelInfo.name || DEFAULT_HOTEL_INFO.name;
-                if (addrEl) {
-                    addrEl.textContent = hotelInfo.address
-                        ? `📍 地址：${hotelInfo.address}`
-                        : "📍 地址尚未填寫，可點擊右側「編輯民宿」補上地址與房型備註";
-                }
-                if (inEl) inEl.textContent = hotelInfo.checkIn || "15:00 後";
-                if (outEl) outEl.textContent = hotelInfo.checkOut || "11:00 前";
-                if (mapLink) {
-                    const query = hotelInfo.address
-                        ? `${hotelInfo.name} ${hotelInfo.address}`
-                        : `${hotelInfo.name} 宜蘭`;
-                    mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-                }
-            }
-
-            function renderRooms() {
-                const container = document.getElementById("rooms-container");
-                const statusNote = document.getElementById("lottery-status-note");
-                if (!container) return;
-
-                if (statusNote) {
-                    statusNote.textContent = isLotteryShuffled
-                        ? "🎲 目前為「抽籤大亂鬥模擬結果」！若想回到原本安排，請點擊「還原預設名單」。"
-                        : "目前顯示為「預設分房名單」。入住現場若啟動抽籤大亂鬥，歡迎隨時按下右側按鈕試算手氣！";
-                }
-
-                container.innerHTML = roomsData.map(room => {
-                    const isHighlighted = selectedMember && room.members.includes(selectedMember);
-                    const isQuad = room.capacity === 4;
-                    return `
-                        <div class="bg-card rounded-3xl p-5 shadow-card border transition-all ${
-                            isQuad ? "sm:col-span-2" : ""
-                        } ${isHighlighted ? "highlight-card border-2" : "border-sand"}">
-                            <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-dashed border-sand">
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${
-                                        isQuad ? "bg-terracotta-light text-terracotta-dark" : "bg-sage-light text-sage-dark"
-                                    }">${room.typeLabel}</span>
-                                    <h3 class="font-serif text-lg font-bold text-ink">${room.title}</h3>
-                                </div>
-                                <span class="text-xs font-medium text-ink-muted">${room.members.length} / ${room.capacity} 人</span>
-                            </div>
-
-                            <div class="flex flex-wrap gap-2">
-                                ${room.members.map(member => {
-                                    const isMe = selectedMember === member;
-                                    return `
-                                        <button type="button" data-action="select-member" data-member="${member}" class="px-3.5 py-2 rounded-2xl border text-sm font-medium transition-all ${
-                                            isMe
-                                                ? "bg-terracotta text-white border-terracotta font-bold shadow-xs"
-                                                : "bg-paper hover:bg-sand/60 text-ink border-sand"
-                                        }">
-                                            🛏️ ${member}
-                                        </button>
-                                    `;
-                                }).join("")}
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            }
-
-            function renderMeals() {
-                const container = document.getElementById("meals-container");
-                if (!container) return;
-
-                const filteredDays = activeMealDay === "all"
-                    ? mealsData
-                    : mealsData.filter(d => d.day === activeMealDay);
-
-                container.innerHTML = filteredDays.map(dayObj => `
-                    <div class="bg-card rounded-3xl p-5 sm:p-6 shadow-card border border-sand">
-                        <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-dashed border-sand">
-                            <div>
-                                <span class="text-[10px] font-bold tracking-widest text-sage-dark uppercase block">${dayObj.tag}</span>
-                                <h3 class="font-serif text-base sm:text-lg font-bold text-ink">${dayObj.dayTitle}</h3>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full bg-paper text-brown border border-sand text-xs font-medium">
-                                ${dayObj.items.length} 項安排
-                            </span>
-                        </div>
-
-                        <div class="space-y-3">
-                            ${dayObj.items.map(item => {
-                                const hasChefMatch = selectedMember && Array.isArray(item.chefs) && item.chefs.some(c => c.person === selectedMember);
-                                const mapQuery = item.mapQuery || (!Array.isArray(item.chefs) || item.chefs.length === 0 ? item.title : "");
-                                const showMapLink = Boolean(mapQuery) && item.title !== "自理" && item.title !== "主廚料理之夜";
-
-                                return `
-                                    <div class="rounded-2xl p-3.5 sm:p-4 border transition-all ${
-                                        hasChefMatch ? "highlight-card border-2" : "bg-paper/80 border-sand/80"
-                                    }">
-                                        <div class="flex items-start justify-between gap-2">
-                                            <div class="space-y-2 flex-1">
-                                                <!-- 餐別 + 時間 + 📌訂位徽章 -->
-                                                <div class="flex flex-wrap items-center gap-2">
-                                                    <span class="px-2.5 py-0.5 rounded-lg bg-card border border-sand text-xs font-bold text-ink">
-                                                        ${item.mealTimeLabel}
-                                                    </span>
-                                                    ${item.time ? `<span class="font-serif font-bold text-sm text-terracotta">${item.time}</span>` : ""}
-                                                    ${item.reserved ? `
-                                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[11px] font-bold shadow-xs">
-                                                            📌訂位
-                                                        </span>
-                                                    ` : ""}
-                                                </div>
-
-                                                <!-- 餐點內容或主廚分工 -->
-                                                ${Array.isArray(item.chefs) && item.chefs.length > 0 ? `
-                                                    <div class="space-y-2 pt-0.5">
-                                                        ${item.chefs.map(chef => {
-                                                            const isChefSelected = selectedMember === chef.person;
-                                                            return `
-                                                                <div class="flex flex-wrap items-center justify-between gap-2 bg-card px-3.5 py-2.5 rounded-xl border ${
-                                                                    isChefSelected ? "border-terracotta bg-terracotta-light/60" : "border-sand"
-                                                                }">
-                                                                    <span class="text-sm sm:text-base font-bold text-ink">・${chef.dish}</span>
-                                                                    <button type="button" data-action="select-member" data-member="${chef.person}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition-all ${
-                                                                        isChefSelected
-                                                                            ? "bg-terracotta text-white"
-                                                                            : "bg-sage-light text-sage-dark hover:bg-sage hover:text-white"
-                                                                    }">
-                                                                        <span>👨‍🍳 ${chef.person}負責</span>
-                                                                    </button>
-                                                                </div>
-                                                            `;
-                                                        }).join("")}
-                                                    </div>
-                                                ` : `
-                                                    <div class="text-sm sm:text-base font-bold text-ink leading-relaxed flex flex-wrap items-center gap-2">
-                                                        <span>${item.title}</span>
-                                                        ${showMapLink ? `
-                                                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-card hover:bg-sage-light text-sage-dark border border-sand text-xs font-medium transition-colors">
-                                                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                                                <span>地圖 ↗</span>
-                                                            </a>
-                                                        ` : ""}
-                                                    </div>
-                                                `}
-
-                                                <!-- 備註說明 -->
-                                                ${item.note ? `
-                                                    <p class="text-xs sm:text-sm text-brown bg-card/90 px-3 py-1.5 rounded-xl border border-sand/70 inline-block">
-                                                        （${item.note}）
-                                                    </p>
-                                                ` : ""}
-                                            </div>
-
-                                            <!-- 自訂新增項目可刪除 -->
-                                            ${item.custom ? `
-                                                <button type="button" data-action="delete-meal" data-day="${dayObj.day}" data-id="${item.id}" title="移除此項目" class="p-2 rounded-xl text-ink-light hover:text-terracotta hover:bg-card transition-colors shrink-0">
-                                                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                                                </button>
-                                            ` : ""}
-                                        </div>
-                                    </div>
-                                `;
-                            }).join("")}
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            function renderChecklist() {
-                const container = document.getElementById("checklist-container");
-                const progressText = document.getElementById("checklist-progress-text");
-                const progressBar = document.getElementById("checklist-progress-bar");
-                if (!container) return;
-
-                let totalCount = 0;
-                let checkedCount = 0;
-
-                checklistData.forEach(cat => {
-                    cat.items.forEach(item => {
-                        totalCount += 1;
-                        if (item.checked) checkedCount += 1;
-                    });
-                });
-
-                const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
-                if (progressText) progressText.textContent = `${checkedCount} / ${totalCount} 項 (${pct}%)`;
-                if (progressBar) progressBar.style.width = `${pct}%`;
-
-                container.innerHTML = checklistData.map((cat, cIdx) => {
-                    const catChecked = cat.items.filter(i => i.checked).length;
-                    const isCollapsed = Boolean(cat.collapsed);
-
-                    return `
-                        <div class="bg-card rounded-3xl p-5 shadow-card border border-sand">
-                            <button type="button" data-action="toggle-collapse-cat" data-cat-index="${cIdx}" class="w-full flex items-center justify-between gap-2 text-left ${isCollapsed ? "" : "pb-3 mb-3 border-b border-dashed border-sand"}">
-                                <div class="flex items-center gap-2">
-                                    <h3 class="font-serif text-base font-bold text-ink">${cat.category}</h3>
-                                    <span class="px-2 py-0.5 rounded-full bg-paper border border-sand text-[11px] font-medium text-brown">
-                                        ${catChecked}/${cat.items.length}
-                                    </span>
-                                </div>
-                                <span class="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
-                                    <span>${isCollapsed ? "展開" : "收合"}</span>
-                                    <svg class="w-4 h-4 transition-transform duration-200 pointer-events-none ${isCollapsed ? "-rotate-90" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                                </span>
-                            </button>
-
-                            <div class="${isCollapsed ? "hidden" : "space-y-2"}">
-                                ${cat.items.map(item => `
-                                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-paper border border-sand/70">
-                                        <button type="button" data-action="toggle-check" data-cat-index="${cIdx}" data-id="${item.id}" class="flex items-center gap-3 flex-1 text-left">
-                                            <span class="w-5 h-5 rounded-lg flex items-center justify-center border transition-colors shrink-0 ${
-                                                item.checked
-                                                    ? "bg-sage border-sage text-white"
-                                                    : "bg-card border-brown/40 text-transparent"
-                                            }">
-                                                <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                            </span>
-                                            <span class="text-sm ${item.checked ? "line-through text-ink-light" : "text-ink font-medium"}">
-                                                ${item.label}
-                                            </span>
-                                        </button>
-                                        ${item.custom ? `
-                                            <button type="button" data-action="delete-check" data-cat-index="${cIdx}" data-id="${item.id}" title="刪除項目" class="p-1.5 rounded-lg text-ink-light hover:text-terracotta transition-colors">
-                                                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                                            </button>
-                                        ` : ""}
-                                    </div>
-                                `).join("")}
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            }
-
-            // ================= 7. 分頁切換與事件委派 =================
-            function switchTab(tabName) {
-                if (!tabName) return;
-                activeTab = tabName;
-
-                document.querySelectorAll(".tab-content").forEach(section => {
-                    if (section.id === `tab-${tabName}`) {
-                        section.classList.remove("hidden");
-                    } else {
-                        section.classList.add("hidden");
-                    }
-                });
-
-                document.querySelectorAll(".top-tab-btn").forEach(btn => {
-                    const isMatch = btn.dataset.tab === tabName;
-                    btn.className = isMatch
-                        ? "top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sage text-white shadow-xs"
-                        : "top-tab-btn py-2.5 px-1 rounded-xl text-xs sm:text-sm font-medium transition-all text-ink-muted hover:text-ink";
-                });
-
-                document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
-                    const isMatch = btn.dataset.tab === tabName;
-                    btn.className = isMatch
-                        ? "bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all bg-sage text-white font-bold"
-                        : "bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-full transition-all text-ink-muted hover:text-ink font-medium";
-                });
-            }
-
-            function selectMember(name) {
-                selectedMember = selectedMember === name ? null : name;
-                renderMemberFilter();
-                renderCars();
-                renderRooms();
-                renderMeals();
-            }
-
-            document.addEventListener("click", function (event) {
-                const actionEl = event.target.closest("[data-action]");
-                if (!actionEl) return;
-
-                const action = actionEl.dataset.action;
-
-                if (action === "switch-tab") {
-                    switchTab(actionEl.dataset.tab);
-                } else if (action === "select-member") {
-                    selectMember(actionEl.dataset.member);
-                } else if (action === "clear-member") {
-                    selectedMember = null;
-                    renderMemberFilter();
-                    renderCars();
-                    renderRooms();
-                    renderMeals();
-                } else if (action === "copy-list") {
-                    copyToClipboard(buildCarAndRoomCopyText(), "已複製分車、分房與抽籤備註名單！");
-                } else if (action === "copy-meals") {
-                    copyToClipboard(buildMealsCopyText(), "已複製完整四天三夜餐食安排！");
-                } else if (action === "shuffle-rooms") {
-                    shuffleRooms();
-                } else if (action === "reset-rooms") {
-                    resetRooms();
-                } else if (action === "toggle-hotel-edit") {
-                    document.getElementById("input-hotel-name").value = hotelInfo.name || "";
-                    document.getElementById("input-hotel-address").value = hotelInfo.address || "";
-                    document.getElementById("input-hotel-checkin").value = hotelInfo.checkIn || "15:00 後";
-                    document.getElementById("input-hotel-checkout").value = hotelInfo.checkOut || "11:00 前";
-                    document.getElementById("hotel-view-mode").classList.add("hidden");
-                    document.getElementById("hotel-edit-mode").classList.remove("hidden");
-                } else if (action === "cancel-hotel-edit") {
-                    document.getElementById("hotel-edit-mode").classList.add("hidden");
-                    document.getElementById("hotel-view-mode").classList.remove("hidden");
-                } else if (action === "save-hotel-info") {
-                    hotelInfo = {
-                        name: document.getElementById("input-hotel-name").value.trim() || DEFAULT_HOTEL_INFO.name,
-                        address: document.getElementById("input-hotel-address").value.trim(),
-                        checkIn: document.getElementById("input-hotel-checkin").value.trim() || "15:00 後",
-                        checkOut: document.getElementById("input-hotel-checkout").value.trim() || "11:00 前"
-                    };
-                    safeSave("yilan_meal_hotel_v1", hotelInfo);
-                    renderHotel();
-                    document.getElementById("hotel-edit-mode").classList.add("hidden");
-                    document.getElementById("hotel-view-mode").classList.remove("hidden");
-                    showToast("已儲存宜蘭住宿資訊");
-                } else if (action === "reset-hotel-info") {
-                    hotelInfo = JSON.parse(JSON.stringify(DEFAULT_HOTEL_INFO));
-                    safeSave("yilan_meal_hotel_v1", hotelInfo);
-                    renderHotel();
-                    document.getElementById("hotel-edit-mode").classList.add("hidden");
-                    document.getElementById("hotel-view-mode").classList.remove("hidden");
-                    showToast("已恢復預設住宿資訊");
-                } else if (action === "switch-meal-day") {
-                    activeMealDay = actionEl.dataset.day;
-                    document.querySelectorAll(".meal-day-btn").forEach(btn => {
-                        const match = btn.dataset.day === activeMealDay;
-                        btn.className = match
-                            ? "meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-sage text-white shadow-xs"
-                            : "meal-day-btn py-2 px-1 rounded-xl text-[11px] sm:text-xs font-medium transition-all text-ink-muted hover:text-ink";
-                    });
-                    renderMeals();
-                } else if (action === "toggle-add-meal") {
-                    const form = document.getElementById("add-meal-form");
-                    if (!form) return;
-                    if (activeMealDay !== "all") {
-                        const daySelect = document.getElementById("input-meal-day");
-                        if (daySelect) daySelect.value = activeMealDay;
-                    }
-                    form.classList.toggle("hidden");
-                } else if (action === "close-add-meal") {
-                    document.getElementById("add-meal-form").classList.add("hidden");
-                } else if (action === "submit-add-meal") {
-                    const dayKey = document.getElementById("input-meal-day").value;
-                    const mealTimeLabel = document.getElementById("input-meal-type").value;
-                    const time = document.getElementById("input-meal-time").value.trim();
-                    const title = document.getElementById("input-meal-title").value.trim();
-                    const note = document.getElementById("input-meal-note").value.trim();
-                    const mapQuery = document.getElementById("input-meal-map").value.trim();
-                    const reserved = document.getElementById("input-meal-reserved").checked;
-
-                    if (!title) {
-                        showToast("請先輸入餐廳名稱、餐食或備註內容");
-                        return;
-                    }
-
-                    const targetDay = mealsData.find(d => d.day === dayKey);
-                    if (targetDay) {
-                        targetDay.items.push({
-                            id: "custom-meal-" + Date.now(),
-                            mealTimeLabel,
-                            time,
-                            title,
-                            note,
-                            reserved,
-                            chefs: [],
-                            mapQuery,
-                            custom: true
-                        });
-                        safeSave("yilan_meal_schedule_v3", mealsData);
-                        document.getElementById("input-meal-time").value = "";
-                        document.getElementById("input-meal-title").value = "";
-                        document.getElementById("input-meal-note").value = "";
-                        document.getElementById("input-meal-map").value = "";
-                        document.getElementById("input-meal-reserved").checked = false;
-                        document.getElementById("add-meal-form").classList.add("hidden");
-                        renderMeals();
-                        showToast(`已新增至 ${dayKey} 餐食安排`);
-                    }
-                } else if (action === "delete-meal") {
-                    const dayKey = actionEl.dataset.day;
-                    const id = actionEl.dataset.id;
-                    const targetDay = mealsData.find(d => d.day === dayKey);
-                    if (targetDay) {
-                        targetDay.items = targetDay.items.filter(item => item.id !== id);
-                        safeSave("yilan_meal_schedule_v3", mealsData);
-                        renderMeals();
-                        showToast("已移除該筆自訂項目");
-                    }
-                } else if (action === "toggle-collapse-cat") {
-                    const cIdx = Number(actionEl.dataset.catIndex);
-                    if (checklistData[cIdx]) {
-                        checklistData[cIdx].collapsed = !checklistData[cIdx].collapsed;
-                        safeSave("yilan_meal_checklist_v2", checklistData);
-                        renderChecklist();
-                    }
-                } else if (action === "toggle-check") {
-                    const cIdx = Number(actionEl.dataset.catIndex);
-                    const id = actionEl.dataset.id;
-                    const cat = checklistData[cIdx];
-                    if (cat) {
-                        const targetItem = cat.items.find(i => i.id === id);
-                        if (targetItem) {
-                            targetItem.checked = !targetItem.checked;
-                            safeSave("yilan_meal_checklist_v2", checklistData);
-                            renderChecklist();
-                        }
-                    }
-                } else if (action === "add-checklist-item") {
-                    const catIndex = Number(document.getElementById("input-check-cat").value);
-                    const labelInput = document.getElementById("input-check-label");
-                    const label = labelInput.value.trim();
-                    if (!label) {
-                        showToast("請輸入行前準備項目名稱");
-                        return;
-                    }
-                    if (checklistData[catIndex]) {
-                        checklistData[catIndex].collapsed = false;
-                        checklistData[catIndex].items.push({
-                            id: "chk-" + Date.now(),
-                            label,
-                            checked: false,
-                            custom: true
-                        });
-                        safeSave("yilan_meal_checklist_v2", checklistData);
-                        labelInput.value = "";
-                        renderChecklist();
-                        showToast("已新增至行前清單");
-                    }
-                } else if (action === "delete-check") {
-                    const cIdx = Number(actionEl.dataset.catIndex);
-                    const id = actionEl.dataset.id;
-                    if (checklistData[cIdx]) {
-                        checklistData[cIdx].items = checklistData[cIdx].items.filter(i => i.id !== id);
-                        safeSave("yilan_meal_checklist_v2", checklistData);
-                        renderChecklist();
-                        showToast("已刪除該項清單");
-                    }
-                } else if (action === "reset-checklist") {
-                    checklistData = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
-                    safeSave("yilan_meal_checklist_v2", checklistData);
-                    renderChecklist();
-                    showToast("已重設行前清單進度");
-                } else if (action === "open-header-modal") {
-                    document.getElementById("input-trip-title").value = headerInfo.title;
-                    document.getElementById("input-trip-date").value = headerInfo.dateText;
-                    const modal = document.getElementById("modal-header");
-                    modal.classList.remove("hidden");
-                    modal.classList.add("flex");
-                } else if (action === "close-header-modal") {
-                    const modal = document.getElementById("modal-header");
-                    modal.classList.add("hidden");
-                    modal.classList.remove("flex");
-                } else if (action === "save-header-info") {
-                    const newTitle = document.getElementById("input-trip-title").value.trim();
-                    const newDate = document.getElementById("input-trip-date").value.trim();
-                    if (newTitle) headerInfo.title = newTitle;
-                    if (newDate) headerInfo.dateText = newDate;
-                    safeSave("yilan_meal_header_v1", headerInfo);
-                    renderHeader();
-                    const modal = document.getElementById("modal-header");
-                    modal.classList.add("hidden");
-                    modal.classList.remove("flex");
-                    showToast("封面資訊已更新");
-                }
-            });
-
-            // ================= 8. 首次渲染 =================
-            renderHeader();
-            renderMemberFilter();
-            renderCars();
-            renderHotel();
-            renderRooms();
-            renderMeals();
-            renderChecklist();
-            switchTab("cars");
-        } catch (err) {
-            document.body.insertAdjacentHTML(
-                "afterbegin",
-                '<div class="max-w-3xl mx-auto mt-4 px-4 py-2 rounded-xl bg-terracotta-light text-terracotta-dark text-xs font-bold">初始化提醒：部分本機儲存功能受限，但主要檢視功能仍可正常使用。</div>'
-            );
+          ],
+          drives: [
+            { afterIndex: 0, duration: "約 10 分鐘（PDF 10分鐘26秒）", from: "玖佇民宿 宜蘭", to: "藝素蔬食早午餐" },
+            { afterIndex: 1, duration: "約 4 分鐘（PDF 4分鐘19秒）", from: "藝素蔬食早午餐", to: "奕順軒 羅東民權店" },
+            { afterIndex: 2, duration: "約 28 分鐘（PDF 28分鐘3秒）", from: "奕順軒 羅東民權店", to: "等日初 宜蘭" },
+            { afterIndex: 3, duration: "約 2 小時 28 分鐘（PDF 2小時28分鐘30秒）", from: "等日初 宜蘭", to: "空也素麵食 龍門店 台中" }
+          ]
         }
-    </script>
+      ];
+
+      const OUTFIT_ADVICE = [
+        {
+          day: "D1 · 12/25（五）沿海與民宿",
+          temp: "預估體感：約 15°C～20°C（海邊風大）",
+          desc: "北關海潮公園與烏石港海風較涼，建議「發熱衣／薄長袖 + 針織或帽T + 防風外套」，長褲搭配好走運動鞋，晚上煮火鍋可穿較寬鬆舒適的便服。"
+        },
+        {
+          day: "D2 · 12/26（六）落羽松與寺院",
+          temp: "預估體感：約 14°C～20°C（早晚微涼）",
+          desc: "早上三層坪戶外走動與外帶早餐，採洋蔥式穿法方便穿脫；地面偶有落葉或濕氣，建議穿防滑鞋款，晚上民宿聚餐可備輕便保暖衣物。"
+        },
+        {
+          day: "D3 · 12/27（日）太平山與鳩之澤",
+          temp: "預估體感：高山常＜10°C（早晚極冷）",
+          desc: "全趟最冷的一天！翠峰湖與見晴步道海拔高、水氣重，務必穿「保暖內搭 + 厚針織／刷毛 + 防風防水外套或羽絨衣」，可加帶毛帽、手套與圍巾；鳩之澤泡湯請另帶泳衣與毛巾。"
+        },
+        {
+          day: "D4 · 12/28（一）羅東與台中回程",
+          temp: "預估體感：宜蘭 15°C～19°C → 台中 18°C～24°C",
+          desc: "早上在宜蘭仍偏涼，建議穿方便穿脫的多層次穿搭；下午往台中氣溫較溫和，外套可隨天氣調整，方便久坐車程的舒適褲裝最合適。"
+        }
+      ];
+
+      const CHECKLIST_GROUPS = [
+        {
+          id: "grp-clothing",
+          title: "🧥 衣物與保暖配件（依太平山＋宜蘭冬雨配置）",
+          items: [
+            "防風防水外套 / 輕羽絨外套",
+            "保暖發熱衣 / 排汗內搭（2～3 件）",
+            "針織衫 / 帽T / 刷毛中層",
+            "好走長褲（2～3 件）",
+            "防滑好走運動鞋 / 登山鞋",
+            "毛帽、圍巾、手套（太平山必備）",
+            "鳩之澤泡湯泳衣、泳帽、替換衣物"
+          ]
+        },
+        {
+          id: "grp-essentials",
+          title: "🪪 證件、車資與日常小物",
+          items: [
+            "身分證 / 健保卡 / 駕照（開車夥伴）",
+            "現金 / 行動支付 / 信用卡",
+            "折疊雨傘或輕便雨衣（宜蘭冬季常飄雨）",
+            "行動電源、充電線、個人藥品／暈車藥",
+            "保溫瓶 / 水壺、個人盥洗用品"
+          ]
+        },
+        {
+          id: "grp-food",
+          title: "🍽️ 餐食與分工備忘",
+          items: [
+            "D1 中餐 12:00 禾安素食坊訂位確認",
+            "D2 早餐萬蓮卐蔬食早餐外帶＆中餐 12:00 蝸牛慢慢走訂位",
+            "D2 晚餐食材備料（仲彥：紅燒牛肉麵／宸熏：咖哩飯）",
+            "D3 太平山自備泡麵／點心與羅東夜市覓食彈性",
+            "D4 早午餐 09:00 藝素蔬食＆下午茶 15:30 台中空也龍門店訂位"
+          ]
+        }
+      ];
+
+      let state = {
+        activeTab: "itinerary",
+        selectedMember: null,
+        selectedDay: "all",
+        isShuffled: false,
+        currentPairs: DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] })),
+        minsu: {
+          name: "玖佇民宿",
+          addr: "玖佇民宿 宜蘭縣冬山鄉",
+          time: "入住 12/25（五）16:30 後 · 退房 12/28（一）上午"
+        },
+        checkedItems: {}
+      };
+
+      const STORAGE_KEY = "yilan_trip_journal_2026_v3";
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed.minsu) state.minsu = { ...state.minsu, ...parsed.minsu };
+          if (parsed.checkedItems) state.checkedItems = parsed.checkedItems;
+        } catch (e) {}
+      }
+
+      function savePersistentState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            minsu: state.minsu,
+            checkedItems: state.checkedItems
+          }));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function googlePlaceUrl(query) {
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+      }
+
+      function googleRouteUrl(origin, destination) {
+        return (
+          "https://www.google.com/maps/dir/?api=1&origin=" +
+          encodeURIComponent(origin) +
+          "&destination=" +
+          encodeURIComponent(destination) +
+          "&travelmode=driving"
+        );
+      }
+
+      function findMemberCar(name) {
+        return CARS.find(c => c.members.includes(name));
+      }
+
+      function getRoomAssignments() {
+        let cursor = 0;
+        return ROOM_SPECS.map(spec => {
+          const pairs = state.currentPairs.slice(cursor, cursor + spec.pairCount);
+          cursor += spec.pairCount;
+          const members = pairs.flatMap(p => p.members);
+          return {
+            ...spec,
+            pairs,
+            members
+          };
+        });
+      }
+
+      function findMemberRoom(name) {
+        const rooms = getRoomAssignments();
+        return rooms.find(r => r.members.includes(name));
+      }
+
+      function renderMemberChips() {
+        const container = document.getElementById("memberChips");
+        const banner = document.getElementById("highlightBanner");
+        if (!container || !banner) return;
+
+        container.innerHTML = MEMBERS.map(name => {
+          const active = state.selectedMember === name ? " active" : "";
+          return `<button type="button" class="member-chip${active}" data-action="select-member" data-member="${name}">${name}</button>`;
+        }).join("");
+
+        if (!state.selectedMember) {
+          banner.classList.remove("show");
+          banner.textContent = "";
+          return;
+        }
+
+        const car = findMemberCar(state.selectedMember);
+        const room = findMemberRoom(state.selectedMember);
+        const chef = CHEF_ASSIGNMENTS[state.selectedMember];
+        const parts = [
+          `<strong>${state.selectedMember}</strong>`,
+          car ? `車輛：${car.name}` : "",
+          room ? `住宿：${room.name}（${room.type}）` : "",
+          chef ? `分工：${chef}` : ""
+        ].filter(Boolean);
+
+        banner.innerHTML = "📍 目前鎖定：" + parts.join("　｜　");
+        banner.classList.add("show");
+      }
+
+      function renderCars() {
+        const grid = document.getElementById("carsGrid");
+        if (!grid) return;
+
+        grid.innerHTML = CARS.map(car => {
+          const hasMember = state.selectedMember && car.members.includes(state.selectedMember);
+          const tags = car.members.map(m => {
+            const hl = state.selectedMember === m ? " highlighted" : "";
+            return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
+          }).join("");
+
+          return `
+            <div class="info-card${hasMember ? " has-member" : ""}">
+              <div class="info-card-head">
+                <span class="info-card-title">${car.name}</span>
+                <span class="badge badge-green">${car.note}</span>
+              </div>
+              <div class="passenger-list">${tags}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderMinsu() {
+        const nameEl = document.getElementById("minsuNameDisplay");
+        const metaEl = document.getElementById("minsuMetaDisplay");
+        const mapEl = document.getElementById("minsuMapLink");
+        const inName = document.getElementById("inputMinsuName");
+        const inAddr = document.getElementById("inputMinsuAddr");
+        const inTime = document.getElementById("inputMinsuTime");
+
+        if (nameEl) nameEl.textContent = "🏠 " + state.minsu.name;
+        if (metaEl) metaEl.textContent = state.minsu.time + " · " + state.minsu.addr;
+        if (mapEl) mapEl.href = googlePlaceUrl(state.minsu.addr || state.minsu.name);
+        if (inName) inName.value = state.minsu.name;
+        if (inAddr) inAddr.value = state.minsu.addr;
+        if (inTime) inTime.value = state.minsu.time;
+      }
+
+      function renderRooms() {
+        renderMinsu();
+        const grid = document.getElementById("roomsGrid");
+        const statusBadge = document.getElementById("lotteryStatusBadge");
+        if (!grid) return;
+
+        if (statusBadge) {
+          statusBadge.textContent = state.isShuffled
+            ? "🎲 已執行「抽籤大亂鬥」：6 組兩人組合已隨機洗牌，四人房已分配兩對"
+            : "目前狀態：預設 6 組兩人組合配置（雙人房 4 間各 1 組 + 四人房 1 間容納兩對）";
+        }
+
+        const rooms = getRoomAssignments();
+        grid.innerHTML = rooms.map(room => {
+          const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
+          const pairBlocks = room.pairs.map((pair, idx) => {
+            const pairTitle = room.pairCount === 2 ? `第 ${idx + 1} 對（兩人一組）` : "兩人一組";
+            const memberBtns = pair.members.map(m => {
+              const hl = state.selectedMember === m ? " highlighted" : "";
+              return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
+            }).join(" ");
+            return `
+              <div class="pair-row">
+                <span class="pair-label">${pairTitle}</span>
+                <div class="passenger-list" style="margin-top:0;">${memberBtns}</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="info-card${hasMember ? " has-member" : ""}">
+              <div class="info-card-head">
+                <span class="info-card-title">${room.name}</span>
+                <span class="badge ${room.pairCount === 2 ? "badge-amber" : "badge-blue"}">${room.type}</span>
+              </div>
+              ${pairBlocks}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderItinerary() {
+        const container = document.getElementById("itineraryContent");
+        if (!container) return;
+
+        const daysToShow = state.selectedDay === "all"
+          ? ITINERARY_DAYS
+          : ITINERARY_DAYS.filter(d => String(d.day) === String(state.selectedDay));
+
+        container.innerHTML = daysToShow.map(dayObj => {
+          const driveMap = {};
+          dayObj.drives.forEach(dr => {
+            driveMap[dr.afterIndex] = dr;
+          });
+
+          const timelineHtml = dayObj.stops.map((stop, idx) => {
+            const isMeal = stop.type === "meal";
+            const badgeClass = isMeal ? "badge-amber" : (stop.type === "stay" ? "badge-green" : "badge-blue");
+            const mapBtn = stop.mapQuery
+              ? `<a class="map-link" href="${googlePlaceUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航 ↗</a>`
+              : "";
+
+            let noteHtml = stop.note;
+            if (state.selectedMember && stop.note.includes(state.selectedMember)) {
+              noteHtml = `<strong style="color:var(--accent-green);">★ ${state.selectedMember} 負責項目：</strong>${stop.note}`;
+            }
+
+            const chefChipsHtml = stop.chefs
+              ? `<div class="chef-chips">${stop.chefs.map(c => {
+                  const hl = state.selectedMember === c.person ? " highlighted" : "";
+                  return `<button type="button" class="chef-chip${hl}" data-action="select-member" data-member="${c.person}">👨‍🍳 ${c.dish}－${c.person}負責</button>`;
+                }).join("")}</div>`
+              : "";
+
+            const drive = driveMap[idx];
+            const driveHtml = drive
+              ? `
+                <div class="drive-connector">
+                  <div class="drive-info">
+                    <span>🚗 車程參考：${drive.duration}</span>
+                    <span style="color:var(--text-muted);">（${drive.from} → ${drive.to}）</span>
+                  </div>
+                  <a class="map-link" href="${googleRouteUrl(drive.from, drive.to)}" target="_blank" rel="noopener noreferrer">
+                    🧭 Google 地圖路線 ↗
+                  </a>
+                </div>
+              `
+              : "";
+
+            return `
+              <div class="stop-card${isMeal ? " is-meal" : ""}">
+                <div class="stop-top">
+                  <div class="stop-time-name">
+                    <span class="stop-time">${stop.time}</span>
+                    <span class="stop-name">${stop.name}</span>
+                    <span class="badge ${badgeClass}">${stop.badge}</span>
+                  </div>
+                  ${mapBtn}
+                </div>
+                <p class="stop-note">${noteHtml}</p>
+                ${chefChipsHtml}
+              </div>
+              ${driveHtml}
+            `;
+          }).join("");
+
+          return `
+            <div class="day-block">
+              <div class="day-header">
+                <h3 class="day-title">${dayObj.dateLabel}</h3>
+                <span class="day-route">🛣️ ${dayObj.routeBadge}</span>
+              </div>
+              ${timelineHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderChecklist() {
+        const outfitGrid = document.getElementById("outfitGrid");
+        const checklistContainer = document.getElementById("checklistContainer");
+
+        if (outfitGrid) {
+          outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
+            <div class="outfit-card">
+              <div class="outfit-day">${item.day}</div>
+              <div class="outfit-temp">${item.temp}</div>
+              <p class="outfit-desc">${item.desc}</p>
+            </div>
+          `).join("");
+        }
+
+        if (checklistContainer) {
+          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
+            const itemsHtml = grp.items.map((label, i) => {
+              const key = `${grp.id}__${i}`;
+              const checked = !!state.checkedItems[key];
+              return `
+                <label class="check-item${checked ? " checked" : ""}">
+                  <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
+                  <span>${label}</span>
+                </label>
+              `;
+            }).join("");
+
+            return `
+              <div class="checklist-group">
+                <button type="button" class="checklist-group-header" data-action="toggle-group" data-target="items-${grp.id}">
+                  <span>${grp.title}</span>
+                  <span>▾</span>
+                </button>
+                <div class="checklist-items" id="items-${grp.id}">
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".bottom-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+      }
+
+      function shufflePairsLottery() {
+        const arr = state.currentPairs.map(p => ({ ...p, members: [...p.members] }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        state.currentPairs = arr;
+        state.isShuffled = true;
+        renderMemberChips();
+        renderRooms();
+        showToast("🎲 抽籤大亂鬥完成！6 組兩人組合已重新洗牌");
+      }
+
+      function resetLottery() {
+        state.currentPairs = DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] }));
+        state.isShuffled = false;
+        renderMemberChips();
+        renderRooms();
+        showToast("↺ 已還原預設兩人一組分房名單");
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (e) {
+          showToast("請手動選取複製內容");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildCarsCopyText() {
+        return ["🚗 宜蘭四天三夜分車名單（每車 4 人）"]
+          .concat(CARS.map(c => `${c.name}：${c.members.join("、")}`))
+          .join("\n");
+      }
+
+      function buildRoomsCopyText() {
+        const rooms = getRoomAssignments();
+        const header = `🛏️ ${state.minsu.name} 分房名單（${state.isShuffled ? "抽籤大亂鬥結果" : "預設兩人一組"}）`;
+        const lines = rooms.map(r => {
+          const pairStr = r.pairs.map((p, idx) =>
+            r.pairCount === 2 ? `[第${idx + 1}對: ${p.members.join("、")}]` : p.members.join("、")
+          ).join(" + ");
+          return `${r.name}：${pairStr}`;
+        });
+        return [header].concat(lines).join("\n");
+      }
+
+      function buildItineraryCopyText() {
+        const lines = ["🗺️ 宜蘭四天三夜行程總覽（12/25–12/28）"];
+        ITINERARY_DAYS.forEach(d => {
+          lines.push(`\n${d.dateLabel}（${d.routeBadge}）`);
+          d.stops.forEach(s => {
+            lines.push(`・${s.time} ${s.name}`);
+          });
+        });
+        return lines.join("\n");
+      }
+
+      document.addEventListener("click", function (e) {
+        const target = e.target.closest("[data-action], [data-tab], [data-day]");
+        if (!target) return;
+
+        if (target.hasAttribute("data-tab")) {
+          switchTab(target.getAttribute("data-tab"));
+          return;
+        }
+
+        if (target.hasAttribute("data-day")) {
+          state.selectedDay = target.getAttribute("data-day");
+          document.querySelectorAll(".day-pill").forEach(pill => {
+            pill.classList.toggle("active", pill.getAttribute("data-day") === state.selectedDay);
+          });
+          renderItinerary();
+          return;
+        }
+
+        const action = target.getAttribute("data-action");
+        if (action === "select-member") {
+          const m = target.getAttribute("data-member");
+          state.selectedMember = state.selectedMember === m ? null : m;
+          renderMemberChips();
+          renderCars();
+          renderRooms();
+          renderItinerary();
+        } else if (action === "clear-member") {
+          state.selectedMember = null;
+          renderMemberChips();
+          renderCars();
+          renderRooms();
+          renderItinerary();
+          showToast("已清除成員高亮");
+        } else if (action === "shuffle-lottery") {
+          shufflePairsLottery();
+        } else if (action === "reset-lottery") {
+          resetLottery();
+        } else if (action === "toggle-minsu-edit") {
+          const form = document.getElementById("minsuEditForm");
+          if (form) form.classList.toggle("show");
+        } else if (action === "save-minsu") {
+          const n = document.getElementById("inputMinsuName");
+          const a = document.getElementById("inputMinsuAddr");
+          const t = document.getElementById("inputMinsuTime");
+          if (n && n.value.trim()) state.minsu.name = n.value.trim();
+          if (a && a.value.trim()) state.minsu.addr = a.value.trim();
+          if (t && t.value.trim()) state.minsu.time = t.value.trim();
+          savePersistentState();
+          renderRooms();
+          const form = document.getElementById("minsuEditForm");
+          if (form) form.classList.remove("show");
+          showToast("✅ 已儲存民宿資訊");
+        } else if (action === "copy-cars") {
+          copyText(buildCarsCopyText(), "📋 已複製分車名單");
+        } else if (action === "copy-rooms") {
+          copyText(buildRoomsCopyText(), "📋 已複製分房名單");
+        } else if (action === "copy-itinerary") {
+          copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
+        } else if (action === "toggle-group") {
+          const id = target.getAttribute("data-target");
+          const box = document.getElementById(id);
+          if (box) box.classList.toggle("collapsed");
+        } else if (action === "reset-checklist") {
+          state.checkedItems = {};
+          savePersistentState();
+          renderChecklist();
+          showToast("↺ 已重置行前清單勾選");
+        }
+      });
+
+      document.addEventListener("change", function (e) {
+        const input = e.target.closest('input[data-action="toggle-check"]');
+        if (!input) return;
+        const key = input.getAttribute("data-key");
+        state.checkedItems[key] = input.checked;
+        savePersistentState();
+        const label = input.closest(".check-item");
+        if (label) label.classList.toggle("checked", input.checked);
+      });
+
+      loadSavedState();
+      renderMemberChips();
+      renderCars();
+      renderRooms();
+      renderItinerary();
+      renderChecklist();
+      switchTab("itinerary");
+    })();
+  </script>
 </body>
 </html>
