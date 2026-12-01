@@ -1111,8 +1111,8 @@
           routeBadge: "大雅區 → 頭城鎮 → 冬山鄉",
           stops: [
             {
-              time: "早餐：自理"
-              name: "早餐：自理"
+              time: "早餐：自理",
+              name: "早餐：自理",
               type: "meal",
               badge: "請自己吃飽再上路XD",
               note: "出發前自行享用早餐，準備北上前往宜蘭。",
@@ -1128,7 +1128,9 @@
             },
             {
               time: "12:00",
-              name: "禾安素食坊（越南素食料理）📌訂位"
+              name: "禾安素食坊（越南素食料理）📌訂位",
+              type: "meal",
+              badge: "📌 訂位",
               note: "停留約 2 小時享用越南素食料理",
               mapQuery: "禾安素食坊 越南素食料理"
             },
@@ -1189,7 +1191,8 @@
               time: "早餐時段",
               name: "萬蓮卐蔬食早餐",
               type: "meal",
-              badge: "外帶至三層坪停車場享用",
+              badge: "原定餐食",
+              note: "外帶至三層坪停車場享用。",
               mapQuery: "萬蓮蔬食早餐"
             },
             {
@@ -1215,174 +1218,12 @@
               badge: "停留 1 小時 30 分鐘",
               note: "靜謐寺院與水景空間，放慢步調感受氛圍。",
               mapQuery: "北后寺 聽水"
-            },
-            {
-              time: "16:00",
-              name: "玖佇民宿",
-              type: "stay",
-              badge: "停留 0 分鐘",
-              note: "返回民宿休息、備料或準備晚餐。",
-              mapQuery: "玖佇民宿 宜蘭"
-            },
-            {
-              time: "晚餐",
-              name: "晚餐：紅燒牛肉麵－仲彥負責、咖哩飯－宸熏負責",
-              type: "meal",
-              badge: "主廚分工 · 大家一起幫忙",
-              note: "紅燒牛肉麵由「仲彥」負責、咖哩飯由「宸熏」負責（點擊下方主廚標籤可同步高亮）。",
-              chefs: [
-                { dish: "紅燒牛肉麵", person: "仲彥" },
-                { dish: "咖哩飯", person: "宸熏" }
-              ],
-              mapQuery: ""
             }
           ],
           drives: [
-            { afterIndex: 0, duration: "約 27 分鐘", from: "玖佇民宿 宜蘭", to: "三層坪落羽松" },
+            { afterIndex: 0, duration: "約 9 分鐘", from: "玖佇民宿 宜蘭", to: "三層坪落羽松" },
             { afterIndex: 2, duration: "約 22 分鐘", from: "三層坪落羽松", to: "蝸牛慢慢走 蔬食料理" },
-            { afterIndex: 3, duration: "約 11 分鐘", from: "蝸牛慢慢走 蔬食料理", to: "北后寺 聽水" },
-            { afterIndex: 4, duration: "約 10 分鐘", from: "北后寺 聽水", to: "玖佇民宿 宜蘭" }
-          ]
-        },
-        {
-          day: 3,
-          dateLabel: "第 3 天 · 2026/12/27（日）",
-          routeBadge: "冬山鄉 → 大同鄉 → 羅東鎮",
-          stops: [
-            {
-              time: "08:00",
-              name: "玖佇民宿",
-              type: "stay",
-              badge: "停留 0 分鐘",
-              note: "一早出發前往太平山方向，山區氣溫低請務必做好保暖。",
-              mapQuery: "玖佇民宿 宜蘭"
-            },
-            {
-              time: "早餐途中",
-              name: "布拉格林蔬食堡（前往太平山途中享用）",
-              type: "meal",
-              badge: "途中享用",
-              note: "前往太平山途中享用。",
-              mapQuery: "布拉格林蔬食堡"
-            },
-            {
-              time: "08:50",
-              name: "太平山國家森林遊樂區-售票口",
-              type: "spot",
-              badge: "停留 10 分鐘",
-              note: "入園購票／查驗，山路彎道多請留意行車安全。",
-              mapQuery: "太平山國家森林遊樂區 售票口"
-            },
-            {
-              time: "10:10",
-              name: "翠峰湖環山步道西口",
-              type: "spot",
-              badge: "停留 2 小時 30 分鐘",
-              note: "高山湖泊步道，海拔高且易起霧，建議洋蔥式穿搭與防風外套。",
-              mapQuery: "翠峰湖環山步道西口"
-            },
-            {
-              time: "13:10",
-              name: "太平山國家森林遊樂區（中餐：現場購買，或自備泡麵上山吃）",
-              type: "meal",
-              badge: "停留 2 小時 30 分鐘 ",
-              note: "太平山現場購買，或自備泡麵上山吃。",
-              mapQuery: "太平山國家森林遊樂區"
-            },
-            {
-              time: "17:01",
-              name: "見晴懷古步道",
-              type: "spot",
-              badge: "停留 1 小時",
-              note: "舊鐵道懷古步道，傍晚山區降溫快，注意腳步與保暖。",
-              mapQuery: "見晴懷古步道"
-            },
-            {
-              time: "18:37",
-              name: "鳩之澤溫泉",
-              type: "spot",
-              badge: "停留 2 小時",
-              note: "泡湯舒緩爬山疲勞，請自備泳衣、泳帽與毛巾。",
-              mapQuery: "鳩之澤溫泉"
-            },
-            {
-              time: "21:40",
-              name: "羅東夜市（中山公園）｜晚餐：羅東夜市自由覓食",
-              type: "meal",
-              badge: "停留 2 小時 ",
-              note: "羅東夜市自由覓食。",
-              mapQuery: "羅東夜市"
-            },
-            {
-              time: "23:51",
-              name: "玖佇民宿",
-              type: "stay",
-              badge: "返回住宿",
-              note: "結束充實的太平山與夜市行程，返回民宿休息。",
-              mapQuery: "玖佇民宿 宜蘭"
-            }
-          ],
-          drives: [
-            { afterIndex: 0, duration: "約 51 分鐘", from: "玖佇民宿 宜蘭", to: "太平山國家森林遊樂區 售票口" },
-            { afterIndex: 2, duration: "約 1 小時 9 分鐘", from: "太平山國家森林遊樂區 售票口", to: "翠峰湖環山步道西口" },
-            { afterIndex: 3, duration: "約 30 分鐘", from: "翠峰湖環山步道西口", to: "太平山國家森林遊樂區" },
-            { afterIndex: 4, duration: "約 1 小時 21 分鐘", from: "太平山國家森林遊樂區", to: "見晴懷古步道" },
-            { afterIndex: 5, duration: "約 36 分鐘", from: "見晴懷古步道", to: "鳩之澤溫泉" },
-            { afterIndex: 6, duration: "約 1 小時 3 分鐘", from: "鳩之澤溫泉", to: "羅東夜市" },
-            { afterIndex: 7, duration: "約 10 分鐘", from: "羅東夜市", to: "玖佇民宿 宜蘭" }
-          ]
-        },
-        {
-          day: 4,
-          dateLabel: "第 4 天 · 2026/12/28（一）",
-          routeBadge: "冬山鄉 → 羅東鎮 → 西屯區",
-          stops: [
-            {
-              time: "08:45",
-              name: "玖佇民宿（退房出發）",
-              type: "stay",
-              badge: "退房出發",
-              note: "整理行李退房，準備前往早午餐。",
-              mapQuery: "玖佇民宿 宜蘭"
-            },
-            {
-              time: "09:00",
-              name: "藝素蔬食早午餐 📌訂位",
-              type: "meal",
-              badge: "📌 訂位",
-              note: "停留 1 小時 30 分",
-              mapQuery: "藝素蔬食早午餐"
-            },
-            {
-              time: "10:44",
-              name: "奕順軒 羅東民權店",
-              type: "spot",
-              badge: "停留 30 分鐘",
-              note: "採買伴手禮、奶凍捲或餅乾點心。",
-              mapQuery: "奕順軒 羅東民權店"
-            },
-            {
-              time: "11:42",
-              name: "等日初",
-              type: "spot",
-              badge: "停留 1 小時",
-              note: "回程前最後一站停留休憩與拍照。",
-              mapQuery: "等日初 宜蘭"
-            },
-            {
-              time: "15:30",
-              name: "下午茶：台中空也龍門店📌訂位",
-              type: "meal",
-              badge: "📌 訂位 · 15:30 ",
-              note: "最後一餐~就要各至離別",
-              mapQuery: "空也素麵食 龍門店 台中"
-            }
-          ],
-          drives: [
-            { afterIndex: 0, duration: "約 10 分鐘", from: "玖佇民宿 宜蘭", to: "藝素蔬食早午餐" },
-            { afterIndex: 1, duration: "約 4 分鐘", from: "藝素蔬食早午餐", to: "奕順軒 羅東民權店" },
-            { afterIndex: 2, duration: "約 28 分鐘", from: "奕順軒 羅東民權店", to: "等日初 宜蘭" },
-            { afterIndex: 3, duration: "約 2 小時 28 分鐘", from: "等日初 宜蘭", to: "空也素麵食 龍門店 台中" }
+            { afterIndex: 3, duration: "約 11 分鐘", from: "蝸牛慢慢走 蔬食料理", to: "北后寺 聽水" }
           ]
         }
       ];
@@ -1462,7 +1303,7 @@
         checkedItems: {}
       };
 
-      const STORAGE_KEY = "yilan_trip_journal_2026_v3";
+      const STORAGE_KEY = "yilan_trip_journal_2026_v1";
 
       function loadSavedState() {
         try {
@@ -1609,14 +1450,14 @@
         if (statusBadge) {
           statusBadge.textContent = state.isShuffled
             ? "🎲 已執行「抽籤大亂鬥」：6 組兩人組合已隨機洗牌，四人房已分配兩對"
-            : "目前狀態：暫定分配";
+            : "目前狀態：預設 6 組兩人組合配置（雙人房 4 間各 1 組 + 四人房 1 間容納兩對）";
         }
 
         const rooms = getRoomAssignments();
         grid.innerHTML = rooms.map(room => {
           const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
           const pairBlocks = room.pairs.map((pair, idx) => {
-           const pairTitle = room.pairCount === 2 ? `兩人一組` : "兩人一組";
+            const pairTitle = room.pairCount === 2 ? `第 ${idx + 1} 對（兩人一組）` : "兩人一組";
             const memberBtns = pair.members.map(m => {
               const hl = state.selectedMember === m ? " highlighted" : "";
               return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
@@ -1662,18 +1503,6 @@
               ? `<a class="map-link" href="${googlePlaceUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航 ↗</a>`
               : "";
 
-            let noteHtml = stop.note;
-            if (state.selectedMember && stop.note.includes(state.selectedMember)) {
-              noteHtml = `<strong style="color:var(--accent-green);">★ ${state.selectedMember} 負責項目：</strong>${stop.note}`;
-            }
-
-            const chefChipsHtml = stop.chefs
-              ? `<div class="chef-chips">${stop.chefs.map(c => {
-                  const hl = state.selectedMember === c.person ? " highlighted" : "";
-                  return `<button type="button" class="chef-chip${hl}" data-action="select-member" data-member="${c.person}">👨‍🍳 ${c.dish}－${c.person}負責</button>`;
-                }).join("")}</div>`
-              : "";
-
             const drive = driveMap[idx];
             const driveHtml = drive
               ? `
@@ -1699,8 +1528,7 @@
                   </div>
                   ${mapBtn}
                 </div>
-                <p class="stop-note">${noteHtml}</p>
-                ${chefChipsHtml}
+                <p class="stop-note">${stop.note || ""}</p>
               </div>
               ${driveHtml}
             `;
