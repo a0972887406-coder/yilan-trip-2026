@@ -48,7 +48,6 @@
       padding: 18px 16px 32px;
     }
 
-    /* 頂部手帖主視覺 */
     .hero {
       background: linear-gradient(135deg, #244e3d 0%, #2f6f55 58%, #3c8266 100%);
       color: #fff;
@@ -123,7 +122,6 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
-    /* 12 人高亮篩選列 */
     .member-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -213,7 +211,6 @@
       display: block;
     }
 
-    /* 頂部主分頁列 */
     .top-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -250,7 +247,6 @@
       box-shadow: 0 5px 14px rgba(47, 111, 85, 0.25);
     }
 
-    /* 區塊容器 */
     .panel {
       display: none;
     }
@@ -353,7 +349,6 @@
       background: var(--bg-warm);
     }
 
-    /* 抽籤大亂鬥醒目提示 */
     .chaos-alert {
       background: linear-gradient(135deg, #fff5e6 0%, #ffebd1 100%);
       border: 1.5px solid #f0b66d;
@@ -390,7 +385,6 @@
       display: inline-block;
     }
 
-    /* 分車與分房卡片 */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -490,7 +484,6 @@
       color: var(--text-muted);
     }
 
-    /* 民宿卡片與編輯表單 */
     .minsu-box {
       background: var(--bg-warm);
       border: 1px solid var(--border-soft);
@@ -550,7 +543,6 @@
       color: var(--text-main);
     }
 
-    /* 行程總覽：日期切換與時間軸 */
     .day-filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -730,7 +722,6 @@
       font-weight: 600;
     }
 
-    /* 行前清單與穿搭建議 */
     .outfit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -822,7 +813,6 @@
       color: var(--text-muted);
     }
 
-    /* 底部固定導覽列 */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -893,12 +883,12 @@
 </head>
 <body>
   <div class="container">
-    <!-- 封面主視覺 -->
     <header class="hero">
       <div class="hero-badge">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
         </svg>
+        <span>2026 冬季宜蘭自駕團</span>
       </div>
       <h1>2026 宜蘭海中失憶團手帖</h1>
       <p class="hero-sub">2026/12/25（五）— 12/28（一）｜4 天 3 夜 · 12 位夥伴</p>
@@ -912,7 +902,7 @@
           <span class="stat-label">每車 4 位夥伴</span>
         </div>
         <div class="stat-box">
-          <span class="stat-num"> 5 間房</span>
+          <span class="stat-num">5 間房</span>
           <span class="stat-label">雙人房 4 間 + 四人房 1 間</span>
         </div>
         <div class="stat-box">
@@ -922,7 +912,6 @@
       </div>
     </header>
 
-    <!-- 12 位成員快速篩選高亮列 -->
     <section class="member-bar" aria-label="成員篩選">
       <div class="member-bar-top">
         <div class="member-bar-title">
@@ -937,7 +926,6 @@
       <div class="highlight-banner" id="highlightBanner"></div>
     </section>
 
-    <!-- 頂部主分頁切換 -->
     <nav class="top-tabs" aria-label="主功能分頁">
       <button type="button" class="tab-btn" data-tab="cars">🚗 分車名單</button>
       <button type="button" class="tab-btn" data-tab="rooms">🛏️ 住宿分房</button>
@@ -945,7 +933,6 @@
       <button type="button" class="tab-btn" data-tab="checklist">🎒 行前清單</button>
     </nav>
 
-    <!-- 分頁 1：分車名單 -->
     <section class="panel" id="panel-cars">
       <div class="section-card">
         <div class="section-header">
@@ -956,7 +943,6 @@
       </div>
     </section>
 
-    <!-- 分頁 2：住宿分房（兩人一組抽籤大亂鬥） -->
     <section class="panel" id="panel-rooms">
       <div class="section-card">
         <div class="chaos-alert">
@@ -977,7 +963,7 @@
               <div class="minsu-meta" id="minsuMetaDisplay">入住 12/25（五）16:30 後 · 退房 12/28（一）上午 · 宜蘭縣冬山鄉</div>
             </div>
             <div class="btn-row">
-              <a class="map-link" id="minsuMapLink" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%96%E4%BD%87%E6%B0%91%E5%AE%BF+%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89" target="_blank" rel="noopener noreferrer">
+              <a class="map-link" id="minsuMapLink" href="https://www.google.com/maps/search/?api=1&query=%E7%8E%96%E4%BD%8F%E6%B0%91%E5%AE%BF+%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89" target="_blank" rel="noopener noreferrer">
                 📍 Google 地圖導航 ↗
               </a>
               <button type="button" class="btn-outline" data-action="toggle-minsu-edit">✏️ 編輯民宿資訊</button>
@@ -1012,7 +998,6 @@
       </div>
     </section>
 
-    <!-- 分頁 3：行程總覽（整合 PDF 景點車程 + 優先餐食安排 + Google 地圖導航） -->
     <section class="panel active" id="panel-itinerary">
       <div class="section-card">
         <div class="section-header">
@@ -1037,7 +1022,6 @@
       </div>
     </section>
 
-    <!-- 分頁 4：行前清單（含每日天氣穿搭建議 + 可折疊打包清單） -->
     <section class="panel" id="panel-checklist">
       <div class="section-card">
         <div class="section-header">
@@ -1045,7 +1029,7 @@
           <span class="badge badge-blue">洋蔥式穿搭 + 防風防水</span>
         </div>
         <p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;">
-          12 月下旬宜蘭沿海與平地受東北季風影響偏濕涼（約 14°C～20°C），太平山區海拔高、氣溫較低且水氣重（常低於 10°C，清晨或山區體感可能更冷），回程往台中白天則較溫和乾燥（約 17°C～24°C）。建議採<strong>內層排汗／發熱衣 + 中層保暖針織或刷毛 + 外層防風防水外套</strong>。
+          12 月下旬宜蘭沿海與平地受東北季風影響偏濕涼（約 14°C～20°C），山區海拔較高、氣溫較低且水氣重，回程往台中白天則較溫和乾燥（約 17°C～24°C）。建議採<strong>內層排汗／發熱衣 + 中層保暖針織或刷毛 + 外層防風防水外套</strong>。
         </p>
         <div class="outfit-grid" id="outfitGrid"></div>
 
@@ -1058,7 +1042,6 @@
     </section>
   </div>
 
-  <!-- 底部固定導覽列 -->
   <nav class="bottom-nav" aria-label="底部快速導覽">
     <button type="button" class="bottom-btn" data-tab="cars">🚗<span>分車</span></button>
     <button type="button" class="bottom-btn" data-tab="rooms">🛏️<span>分房</span></button>
@@ -1207,7 +1190,7 @@
               time: "12:00",
               name: "蝸牛慢慢走蔬食料理 📌訂位",
               type: "meal",
-              badge: "📌 訂位 ",
+              badge: "📌 訂位",
               note: "停留約 2 小時享用蔬食料理。",
               mapQuery: "蝸牛慢慢走 蔬食料理"
             },
@@ -1215,556 +1198,614 @@
               time: "14:15",
               name: "北后寺・聽水",
               type: "spot",
-              badge: "停留 1 小時 30 分鐘",
-              note: "靜謐寺院與水景空間，放慢步調感受氛圍。",
-              mapQuery: "北后寺 聽水"
+              badge: "停留 1.5 小時",
+              note: "參訪北后寺建築與庭園氛圍，保持安靜與禮儀。",
+              mapQuery: "北后寺 宜蘭"
+            },
+            {
+              time: "晚餐時段",
+              name: "晚餐：民宿開伙料理",
+              type: "meal",
+              badge: "主廚分工",
+              note: "仲彥負責紅燒牛肉麵、宸熏負責咖哩飯，其餘夥伴協助備料與收尾。",
+              chefs: ["仲彥", "宸熏"],
+              mapQuery: "玖佇民宿 宜蘭"
             }
           ],
           drives: [
-            { afterIndex: 0, duration: "約 9 分鐘", from: "玖佇民宿 宜蘭", to: "三層坪落羽松" },
-            { afterIndex: 2, duration: "約 22 分鐘", from: "三層坪落羽松", to: "蝸牛慢慢走 蔬食料理" },
-            { afterIndex: 3, duration: "約 11 分鐘", from: "蝸牛慢慢走 蔬食料理", to: "北后寺 聽水" }
+            { afterIndex: 0, duration: "約 15 分鐘", from: "玖佇民宿 宜蘭", to: "三層坪落羽松" },
+            { afterIndex: 2, duration: "約 20 分鐘", from: "三層坪落羽松", to: "蝸牛慢慢走 蔬食料理" },
+            { afterIndex: 3, duration: "約 15 分鐘", from: "蝸牛慢慢走 蔬食料理", to: "北后寺 宜蘭" },
+            { afterIndex: 4, duration: "約 25 分鐘", from: "北后寺 宜蘭", to: "玖佇民宿 宜蘭" }
+          ]
+        },
+        {
+          day: 3,
+          dateLabel: "第 3 天 · 2026/12/27（日）",
+          routeBadge: "冬山鄉 → 蘇澳鎮／三星鄉 → 冬山鄉",
+          stops: [
+            {
+              time: "09:00",
+              name: "玖佇民宿",
+              type: "stay",
+              badge: "停留 0 分鐘",
+              note: "第三天準時出發，可於車上或沿途補給早餐。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "09:45",
+              name: "南方澳觀景臺／內埤海灣",
+              type: "spot",
+              badge: "停留 1.5 小時",
+              note: "俯瞰海灣與漁港景色，沿海風大請留意防風保暖。",
+              mapQuery: "南方澳觀景臺"
+            },
+            {
+              time: "12:00",
+              name: "午餐：宜蘭蔬食／合菜餐廳",
+              type: "meal",
+              badge: "餐食安排",
+              note: "依團隊人數安排蔬食或蛋奶素友善餐廳用餐休息。",
+              mapQuery: "宜蘭 素食 餐廳"
+            },
+            {
+              time: "14:20",
+              name: "安農溪分洪堰／梅花湖周邊",
+              type: "spot",
+              badge: "停留 2 小時",
+              note: "午後散步放空，可依天候彈性調整停留時間。",
+              mapQuery: "安農溪分洪堰風景區"
+            },
+            {
+              time: "17:00",
+              name: "返回玖佇民宿",
+              type: "stay",
+              badge: "回民宿休息",
+              note: "梳洗休息，準備第三晚聚會或宵夜桌遊。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "18:30",
+              name: "晚餐：羅東夜市／外帶美食",
+              type: "meal",
+              badge: "自由覓食",
+              note: "可分組逛羅東夜市或外帶回民宿共享。",
+              mapQuery: "羅東觀光夜市"
+            }
+          ],
+          drives: [
+            { afterIndex: 0, duration: "約 35 分鐘", from: "玖佇民宿 宜蘭", to: "南方澳觀景臺" },
+            { afterIndex: 1, duration: "約 25 分鐘", from: "南方澳觀景臺", to: "羅東 素食 餐廳" },
+            { afterIndex: 2, duration: "約 25 分鐘", from: "羅東 素食 餐廳", to: "安農溪分洪堰風景區" },
+            { afterIndex: 3, duration: "約 20 分鐘", from: "安農溪分洪堰風景區", to: "玖佇民宿 宜蘭" },
+            { afterIndex: 4, duration: "約 15 分鐘", from: "玖佇民宿 宜蘭", to: "羅東觀光夜市" }
+          ]
+        },
+        {
+          day: 4,
+          dateLabel: "第 4 天 · 2026/12/28（一）",
+          routeBadge: "冬山鄉 → 宜蘭市／頭城 → 台中大雅",
+          stops: [
+            {
+              time: "09:30",
+              name: "玖佇民宿退房",
+              type: "stay",
+              badge: "行李點檢",
+              note: "確認隨身物品、充電器與冰箱食材皆已帶齊後退房。",
+              mapQuery: "玖佇民宿 宜蘭"
+            },
+            {
+              time: "10:15",
+              name: "宜蘭傳藝園區／在地伴手禮採買",
+              type: "spot",
+              badge: "停留 2 小時",
+              note: "逛逛傳統工藝、伴手禮店與散步拍照。",
+              mapQuery: "宜蘭傳藝園區"
+            },
+            {
+              time: "12:30",
+              name: "午餐：國道／回程途中蔬食用餐",
+              type: "meal",
+              badge: "回程午餐",
+              note: "用餐後準備走國道五號接國道三號／國道一號返回台中。",
+              mapQuery: "宜蘭 素食 午餐"
+            },
+            {
+              time: "14:30",
+              name: "啟程返回台中大雅",
+              type: "spot",
+              badge: "平安返家",
+              note: "留意雪隧與國道車流，適時安排休息站輪替駕駛。",
+              mapQuery: "台中市大雅區"
+            }
+          ],
+          drives: [
+            { afterIndex: 0, duration: "約 25 分鐘", from: "玖佇民宿 宜蘭", to: "宜蘭傳藝園區" },
+            { afterIndex: 1, duration: "約 20 分鐘", from: "宜蘭傳藝園區", to: "宜蘭市 素食" },
+            { afterIndex: 2, duration: "約 2 小時 20 分鐘", from: "宜蘭市", to: "台中市大雅區" }
           ]
         }
       ];
 
-      const OUTFIT_ADVICE = [
+      const OUTFITS = [
         {
-          day: "D1 · 12/25（五）沿海與民宿",
-          temp: "預估體感：約 15°C～20°C（海邊風大）",
-          desc: "北關海潮公園與烏石港海風較涼，建議「發熱衣／薄長袖 + 針織或帽T + 防風外套」，長褲搭配好走運動鞋，晚上煮火鍋可穿較寬鬆舒適的便服。"
+          day: "D1 · 12/25（五）",
+          temp: "沿海／平地 14°C–19°C · 風大",
+          desc: "海潮公園與烏石港海風較強，必備防風外套、針織衫或刷毛衣，鞋子建議防滑好走。"
         },
         {
-          day: "D2 · 12/26（六）落羽松與寺院",
-          temp: "預估體感：約 14°C～20°C（早晚微涼）",
-          desc: "早上三層坪戶外走動與外帶早餐，採洋蔥式穿法方便穿脫；地面偶有落葉或濕氣，建議穿防滑鞋款，晚上民宿聚餐可備輕便保暖衣物。"
+          day: "D2 · 12/26（六）",
+          temp: "山邊／平地 13°C–19°C",
+          desc: "三層坪與北后寺適合洋蔥式穿搭，室內外溫差與陰涼處體感較冷，可帶薄圍巾。"
         },
         {
-          day: "D3 · 12/27（日）太平山與鳩之澤",
-          temp: "預估體感：高山常＜10°C（早晚極冷）",
-          desc: "全趟最冷的一天！翠峰湖與見晴步道海拔高、水氣重，務必穿「保暖內搭 + 厚針織／刷毛 + 防風防水外套或羽絨衣」，可加帶毛帽、手套與圍巾；鳩之澤泡湯請另帶泳衣與毛巾。"
+          day: "D3 · 12/27（日）",
+          temp: "海灣／溪畔 14°C–20°C",
+          desc: "海邊與溪畔濕氣較重，建議防風防水外套＋長褲，晚上逛夜市或回民宿注意保暖。"
         },
         {
-          day: "D4 · 12/28（一）羅東與台中回程",
-          temp: "預估體感：宜蘭 15°C～19°C → 台中 18°C～24°C",
-          desc: "早上在宜蘭仍偏涼，建議穿方便穿脫的多層次穿搭；下午往台中氣溫較溫和，外套可隨天氣調整，方便久坐車程的舒適褲裝最合適。"
+          day: "D4 · 12/28（一）",
+          temp: "宜蘭 14°C–19°C → 台中 18°C–24°C",
+          desc: "早晚偏涼、午後南下回台中會漸暖，建議穿好穿脫的外套層次，方便依氣溫調整。"
         }
       ];
 
       const CHECKLIST_GROUPS = [
         {
-          id: "grp-clothing",
-          title: "🧥 衣物與保暖配件（依太平山＋宜蘭冬雨配置）",
+          id: "doc",
+          title: "🪪 證件與隨身物品",
           items: [
-            "防風防水外套 / 輕羽絨外套",
-            "保暖發熱衣 / 排汗內搭（2～3 件）",
-            "針織衫 / 帽T / 刷毛中層",
-            "好走長褲（2～3 件）",
-            "防滑好走運動鞋 / 登山鞋",
-            "毛帽、圍巾、手套（太平山必備）",
-            "鳩之澤泡湯泳衣、泳帽、替換衣物"
+            "身分證／健保卡",
+            "駕照／行照（開車夥伴）",
+            "現金／信用卡／行動支付",
+            "個人常備藥品／暈車藥"
           ]
         },
         {
-          id: "grp-essentials",
-          title: "🪪 證件、車資與日常小物",
+          id: "cloth",
+          title: "🧥 衣物與保暖裝備",
           items: [
-            "身分證 / 健保卡 / 駕照（開車夥伴）",
-            "現金 / 行動支付 / 信用卡",
-            "折疊雨傘或輕便雨衣（宜蘭冬季常飄雨）",
-            "行動電源、充電線、個人藥品／暈車藥",
-            "保溫瓶 / 水壺、個人盥洗用品"
+            "防風防水外套",
+            "發熱衣／保暖中層（刷毛或針織）",
+            "換洗衣物（4 天份）＋保暖襪",
+            "防滑好走的休閒鞋／運動鞋"
           ]
         },
         {
-          id: "grp-food",
-          title: "🍽️ 餐食與分工備忘",
+          id: "gear",
+          title: "🔌 3C 與旅途小物",
           items: [
-            "D1 中餐 12:00 禾安素食坊訂位確認",
-            "D2 早餐萬蓮卐蔬食早餐外帶＆中餐 12:00 蝸牛慢慢走訂位",
-            "D2 晚餐食材備料（仲彥：紅燒牛肉麵／宸熏：咖哩飯）",
-            "D3 太平山自備泡麵／點心與羅東夜市覓食彈性",
-            "D4 早午餐 09:00 藝素蔬食＆下午茶 15:30 台中空也龍門店訂位"
+            "手機＋充電線＋行動電源",
+            "車用充電座／手機架",
+            "個人盥洗用品／毛巾（視民宿提供狀況）",
+            "折疊傘／雨衣、保溫瓶"
+          ]
+        },
+        {
+          id: "food",
+          title: "🍲 餐食與聚會準備",
+          items: [
+            "火鍋食材／湯底／醬料",
+            "D2 晚餐食材（紅燒牛肉麵／咖哩飯備料）",
+            "零食、飲料與桌遊／娛樂小物",
+            "垃圾袋／濕紙巾／保鮮盒"
           ]
         }
       ];
 
-      let state = {
-        activeTab: "itinerary",
-        selectedMember: null,
-        selectedDay: "all",
-        isShuffled: false,
-        currentPairs: DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] })),
-        minsu: {
-          name: "玖佇民宿",
-          addr: "玖佇民宿 宜蘭縣冬山鄉",
-          time: "入住 12/25（五）16:30 後 · 退房 12/28（一）上午"
-        },
-        checkedItems: {}
+      let selectedMember = null;
+      let activeTab = "itinerary";
+      let selectedDay = "all";
+      let currentPairs = DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] }));
+      let isShuffled = false;
+
+      const STORAGE_KEYS = {
+        checklist: "yilan_2026_checklist_v1",
+        minsu: "yilan_2026_minsu_v1"
       };
 
-      const STORAGE_KEY = "yilan_trip_journal_2026_v1";
-
-      function loadSavedState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed.minsu) state.minsu = { ...state.minsu, ...parsed.minsu };
-          if (parsed.checkedItems) state.checkedItems = parsed.checkedItems;
-        } catch (e) {}
-      }
-
-      function savePersistentState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            minsu: state.minsu,
-            checkedItems: state.checkedItems
-          }));
-        } catch (e) {}
-      }
-
       function showToast(msg) {
-        const el = document.getElementById("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => {
-          el.classList.remove("show");
-        }, 2200);
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
 
-      function googlePlaceUrl(query) {
-        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
-      }
-
-      function googleRouteUrl(origin, destination) {
-        return (
-          "https://www.google.com/maps/dir/?api=1&origin=" +
-          encodeURIComponent(origin) +
-          "&destination=" +
-          encodeURIComponent(destination) +
-          "&travelmode=driving"
-        );
-      }
-
-      function findMemberCar(name) {
+      function getMemberCar(name) {
         return CARS.find(c => c.members.includes(name));
       }
 
       function getRoomAssignments() {
-        let cursor = 0;
-        return ROOM_SPECS.map(spec => {
-          const pairs = state.currentPairs.slice(cursor, cursor + spec.pairCount);
-          cursor += spec.pairCount;
-          const members = pairs.flatMap(p => p.members);
-          return {
+        const result = [];
+        let pairIndex = 0;
+        for (const spec of ROOM_SPECS) {
+          const assignedPairs = [];
+          for (let i = 0; i < spec.pairCount; i++) {
+            if (currentPairs[pairIndex]) {
+              assignedPairs.push(currentPairs[pairIndex]);
+              pairIndex++;
+            }
+          }
+          const allMembers = assignedPairs.flatMap(p => p.members);
+          result.push({
             ...spec,
-            pairs,
-            members
-          };
-        });
+            pairs: assignedPairs,
+            members: allMembers
+          });
+        }
+        return result;
       }
 
-      function findMemberRoom(name) {
-        const rooms = getRoomAssignments();
-        return rooms.find(r => r.members.includes(name));
+      function getMemberRoom(name) {
+        return getRoomAssignments().find(r => r.members.includes(name));
       }
 
-      function renderMemberChips() {
-        const container = document.getElementById("memberChips");
-        const banner = document.getElementById("highlightBanner");
-        if (!container || !banner) return;
+      function renderMemberBar() {
+        const chipsEl = document.getElementById("memberChips");
+        const bannerEl = document.getElementById("highlightBanner");
 
-        container.innerHTML = MEMBERS.map(name => {
-          const active = state.selectedMember === name ? " active" : "";
-          return `<button type="button" class="member-chip${active}" data-action="select-member" data-member="${name}">${name}</button>`;
+        chipsEl.innerHTML = MEMBERS.map(name => {
+          const active = selectedMember === name ? "active" : "";
+          return `<button type="button" class="member-chip ${active}" data-member="${name}">${name}</button>`;
         }).join("");
 
-        if (!state.selectedMember) {
-          banner.classList.remove("show");
-          banner.textContent = "";
+        if (!selectedMember) {
+          bannerEl.className = "highlight-banner";
+          bannerEl.innerHTML = "";
           return;
         }
 
-        const car = findMemberCar(state.selectedMember);
-        const room = findMemberRoom(state.selectedMember);
-        const chef = CHEF_ASSIGNMENTS[state.selectedMember];
-        const parts = [
-          `<strong>${state.selectedMember}</strong>`,
-          car ? `車輛：${car.name}` : "",
-          room ? `住宿：${room.name}（${room.type}）` : "",
-          chef ? `分工：${chef}` : ""
-        ].filter(Boolean);
+        const car = getMemberCar(selectedMember);
+        const room = getMemberRoom(selectedMember);
+        const chefNote = CHEF_ASSIGNMENTS[selectedMember] ? ` · 🍲 ${CHEF_ASSIGNMENTS[selectedMember]}` : "";
 
-        banner.innerHTML = "📍 目前鎖定：" + parts.join("　｜　");
-        banner.classList.add("show");
+        bannerEl.className = "highlight-banner show";
+        bannerEl.innerHTML = `
+          <strong>${selectedMember}</strong>：
+          🚗 <strong>${car ? car.name : "未分配"}</strong>（同車：${car ? car.members.join("、") : ""}）｜
+          🛏️ <strong>${room ? room.name : "未分配"}</strong>（同房：${room ? room.members.join("、") : ""}）${chefNote}
+        `;
       }
 
       function renderCars() {
         const grid = document.getElementById("carsGrid");
-        if (!grid) return;
-
         grid.innerHTML = CARS.map(car => {
-          const hasMember = state.selectedMember && car.members.includes(state.selectedMember);
-          const tags = car.members.map(m => {
-            const hl = state.selectedMember === m ? " highlighted" : "";
-            return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
-          }).join("");
-
+          const hasSelected = selectedMember && car.members.includes(selectedMember);
           return `
-            <div class="info-card${hasMember ? " has-member" : ""}">
+            <div class="info-card ${hasSelected ? "has-member" : ""}">
               <div class="info-card-head">
                 <span class="info-card-title">${car.name}</span>
                 <span class="badge badge-green">${car.note}</span>
               </div>
-              <div class="passenger-list">${tags}</div>
+              <div class="passenger-list">
+                ${car.members.map(m => {
+                  const isHi = selectedMember === m ? "highlighted" : "";
+                  return `<button type="button" class="person-tag ${isHi}" data-member="${m}">${m}</button>`;
+                }).join("")}
+              </div>
             </div>
           `;
         }).join("");
-      }
-
-      function renderMinsu() {
-        const nameEl = document.getElementById("minsuNameDisplay");
-        const metaEl = document.getElementById("minsuMetaDisplay");
-        const mapEl = document.getElementById("minsuMapLink");
-        const inName = document.getElementById("inputMinsuName");
-        const inAddr = document.getElementById("inputMinsuAddr");
-        const inTime = document.getElementById("inputMinsuTime");
-
-        if (nameEl) nameEl.textContent = "🏠 " + state.minsu.name;
-        if (metaEl) metaEl.textContent = state.minsu.time + " · " + state.minsu.addr;
-        if (mapEl) mapEl.href = googlePlaceUrl(state.minsu.addr || state.minsu.name);
-        if (inName) inName.value = state.minsu.name;
-        if (inAddr) inAddr.value = state.minsu.addr;
-        if (inTime) inTime.value = state.minsu.time;
       }
 
       function renderRooms() {
-        renderMinsu();
         const grid = document.getElementById("roomsGrid");
-        const statusBadge = document.getElementById("lotteryStatusBadge");
-        if (!grid) return;
-
-        if (statusBadge) {
-          statusBadge.textContent = state.isShuffled
-            ? "🎲 已執行「抽籤大亂鬥」：6 組兩人組合已隨機洗牌，四人房已分配兩對"
-            : "目前狀態：暫定分配";
-        }
+        const badge = document.getElementById("lotteryStatusBadge");
+        badge.textContent = isShuffled
+          ? "目前狀態：🎲 已完成兩人一組抽籤洗牌（可再次抽籤或還原預設）"
+          : "目前狀態：預設 6 組兩人組合配置";
 
         const rooms = getRoomAssignments();
         grid.innerHTML = rooms.map(room => {
-          const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
-          const pairBlocks = room.pairs.map((pair, idx) => {
-            const pairTitle = room.pairCount === 2 ? `兩人一組` : "兩人一組";
-            const memberBtns = pair.members.map(m => {
-              const hl = state.selectedMember === m ? " highlighted" : "";
-              return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
-            }).join(" ");
-            return `
-              <div class="pair-row">
-                <span class="pair-label">${pairTitle}</span>
-                <div class="passenger-list" style="margin-top:0;">${memberBtns}</div>
-              </div>
-            `;
-          }).join("");
-
+          const hasSelected = selectedMember && room.members.includes(selectedMember);
           return `
-            <div class="info-card${hasMember ? " has-member" : ""}">
+            <div class="info-card ${hasSelected ? "has-member" : ""}">
               <div class="info-card-head">
                 <span class="info-card-title">${room.name}</span>
-                <span class="badge ${room.pairCount === 2 ? "badge-amber" : "badge-blue"}">${room.type}</span>
+                <span class="badge ${room.type === "四人房" ? "badge-amber" : "badge-blue"}">${room.type}</span>
               </div>
-              ${pairBlocks}
+              ${room.pairs.map(pair => `
+                <div class="pair-row">
+                  <span class="pair-label">${pair.label}</span>
+                  <div class="passenger-list" style="margin-top:0;">
+                    ${pair.members.map(m => {
+                      const isHi = selectedMember === m ? "highlighted" : "";
+                      return `<button type="button" class="person-tag ${isHi}" data-member="${m}">${m}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              `).join("")}
             </div>
           `;
         }).join("");
+      }
+
+      function buildMapUrl(query) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
       }
 
       function renderItinerary() {
         const container = document.getElementById("itineraryContent");
-        if (!container) return;
-
-        const daysToShow = state.selectedDay === "all"
+        const daysToRender = selectedDay === "all"
           ? ITINERARY_DAYS
-          : ITINERARY_DAYS.filter(d => String(d.day) === String(state.selectedDay));
+          : ITINERARY_DAYS.filter(d => String(d.day) === String(selectedDay));
 
-        container.innerHTML = daysToShow.map(dayObj => {
-          const driveMap = {};
-          dayObj.drives.forEach(dr => {
-            driveMap[dr.afterIndex] = dr;
-          });
+        container.innerHTML = daysToRender.map(dayObj => {
+          const drivesByAfter = {};
+          for (const dr of dayObj.drives) {
+            drivesByAfter[dr.afterIndex] = dr;
+          }
 
-          const timelineHtml = dayObj.stops.map((stop, idx) => {
+          const blocks = dayObj.stops.map((stop, idx) => {
             const isMeal = stop.type === "meal";
-            const badgeClass = isMeal ? "badge-amber" : (stop.type === "stay" ? "badge-green" : "badge-blue");
             const mapBtn = stop.mapQuery
-              ? `<a class="map-link" href="${googlePlaceUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航 ↗</a>`
+              ? `<a class="map-link" href="${buildMapUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 導航 ↗</a>`
               : "";
 
-            const drive = driveMap[idx];
-            const driveHtml = drive
-              ? `
-                <div class="drive-connector">
-                  <div class="drive-info">
-                    <span>🚗 車程參考：${drive.duration}</span>
-                    <span style="color:var(--text-muted);">（${drive.from} → ${drive.to}）</span>
-                  </div>
-                  <a class="map-link" href="${googleRouteUrl(drive.from, drive.to)}" target="_blank" rel="noopener noreferrer">
-                    🧭 Google 地圖路線 ↗
-                  </a>
-                </div>
-              `
+            const chefsHtml = Array.isArray(stop.chefs) && stop.chefs.length > 0
+              ? `<div class="chef-chips">
+                  ${stop.chefs.map(chef => {
+                    const isHi = selectedMember === chef ? "highlighted" : "";
+                    return `<button type="button" class="chef-chip ${isHi}" data-member="${chef}">👨‍🍳 主廚：${chef}</button>`;
+                  }).join("")}
+                </div>`
               : "";
 
-            return `
-              <div class="stop-card${isMeal ? " is-meal" : ""}">
+            const cardHtml = `
+              <div class="stop-card ${isMeal ? "is-meal" : ""}">
                 <div class="stop-top">
                   <div class="stop-time-name">
                     <span class="stop-time">${stop.time}</span>
                     <span class="stop-name">${stop.name}</span>
-                    <span class="badge ${badgeClass}">${stop.badge}</span>
+                    <span class="badge ${isMeal ? "badge-amber" : "badge-green"}">${stop.badge}</span>
                   </div>
                   ${mapBtn}
                 </div>
-                <p class="stop-note">${stop.note || ""}</p>
+                <p class="stop-note">${stop.note}</p>
+                ${chefsHtml}
               </div>
-              ${driveHtml}
             `;
+
+            const drive = drivesByAfter[idx];
+            const driveHtml = drive
+              ? `<div class="drive-connector">
+                  <div class="drive-info">
+                    <span>🚗 車程 ${drive.duration}</span>
+                    <span>（${drive.from} → ${drive.to}）</span>
+                  </div>
+                  <a class="map-link" href="${buildMapUrl(drive.to)}" target="_blank" rel="noopener noreferrer">🗺️ 路線導航 ↗</a>
+                </div>`
+              : "";
+
+            return cardHtml + driveHtml;
           }).join("");
 
           return `
-            <div class="day-block">
+            <article class="day-block">
               <div class="day-header">
                 <h3 class="day-title">${dayObj.dateLabel}</h3>
-                <span class="day-route">🛣️ ${dayObj.routeBadge}</span>
+                <span class="day-route">${dayObj.routeBadge}</span>
               </div>
-              ${timelineHtml}
+              ${blocks}
+            </article>
+          `;
+        }).join("");
+      }
+
+      function getSavedChecklist() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecklist(data) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function renderChecklist() {
+        document.getElementById("outfitGrid").innerHTML = OUTFITS.map(o => `
+          <div class="outfit-card">
+            <div class="outfit-day">${o.day}</div>
+            <div class="outfit-temp">${o.temp}</div>
+            <div class="outfit-desc">${o.desc}</div>
+          </div>
+        `).join("");
+
+        const saved = getSavedChecklist();
+        const container = document.getElementById("checklistContainer");
+        container.innerHTML = CHECKLIST_GROUPS.map(group => {
+          const doneCount = group.items.filter(item => saved[`${group.id}:${item}`]).length;
+          return `
+            <div class="checklist-group">
+              <button type="button" class="checklist-group-header" data-toggle-group="${group.id}">
+                <span>${group.title}</span>
+                <span class="badge badge-green">${doneCount} / ${group.items.length}</span>
+              </button>
+              <div class="checklist-items" id="group-${group.id}">
+                ${group.items.map(item => {
+                  const key = `${group.id}:${item}`;
+                  const checked = !!saved[key];
+                  return `
+                    <label class="check-item ${checked ? "checked" : ""}">
+                      <input type="checkbox" data-check-key="${key}" ${checked ? "checked" : ""} />
+                      <span>${item}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
             </div>
           `;
         }).join("");
       }
 
-      function renderChecklist() {
-        const outfitGrid = document.getElementById("outfitGrid");
-        const checklistContainer = document.getElementById("checklistContainer");
+      function loadMinsuInfo() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.minsu);
+          if (!raw) return;
+          const info = JSON.parse(raw);
+          if (info.name) {
+            document.getElementById("minsuNameDisplay").textContent = `🏠 ${info.name}`;
+            document.getElementById("inputMinsuName").value = info.name;
+          }
+          if (info.time) {
+            document.getElementById("minsuMetaDisplay").textContent = info.time;
+            document.getElementById("inputMinsuTime").value = info.time;
+          }
+          if (info.addr) {
+            document.getElementById("inputMinsuAddr").value = info.addr;
+            document.getElementById("minsuMapLink").href = buildMapUrl(info.addr);
+          }
+        } catch (e) {}
+      }
 
-        if (outfitGrid) {
-          outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
-            <div class="outfit-card">
-              <div class="outfit-day">${item.day}</div>
-              <div class="outfit-temp">${item.temp}</div>
-              <p class="outfit-desc">${item.desc}</p>
-            </div>
-          `).join("");
+      function shufflePairs() {
+        const arr = currentPairs.map(p => ({ ...p, members: [...p.members] }));
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
         }
+        currentPairs = arr;
+        isShuffled = true;
+        renderRooms();
+        renderMemberBar();
+        showToast("🎲 兩人一組抽籤大亂鬥完成！");
+      }
 
-        if (checklistContainer) {
-          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
-            const itemsHtml = grp.items.map((label, i) => {
-              const key = `${grp.id}__${i}`;
-              const checked = !!state.checkedItems[key];
-              return `
-                <label class="check-item${checked ? " checked" : ""}">
-                  <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
-                  <span>${label}</span>
-                </label>
-              `;
-            }).join("");
-
-            return `
-              <div class="checklist-group">
-                <button type="button" class="checklist-group-header" data-action="toggle-group" data-target="items-${grp.id}">
-                  <span>${grp.title}</span>
-                  <span>▾</span>
-                </button>
-                <div class="checklist-items" id="items-${grp.id}">
-                  ${itemsHtml}
-                </div>
-              </div>
-            `;
-          }).join("");
-        }
+      function resetPairs() {
+        currentPairs = DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] }));
+        isShuffled = false;
+        renderRooms();
+        renderMemberBar();
+        showToast("↺ 已還原預設分房");
       }
 
       function switchTab(tabName) {
-        state.activeTab = tabName;
+        activeTab = tabName;
         document.querySelectorAll(".tab-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
         });
         document.querySelectorAll(".bottom-btn").forEach(btn => {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
         });
         document.querySelectorAll(".panel").forEach(panel => {
-          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+          panel.classList.toggle("active", panel.id === `panel-${tabName}`);
         });
       }
 
-      function shufflePairsLottery() {
-        const arr = state.currentPairs.map(p => ({ ...p, members: [...p.members] }));
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const temp = arr[i];
-          arr[i] = arr[j];
-          arr[j] = temp;
-        }
-        state.currentPairs = arr;
-        state.isShuffled = true;
-        renderMemberChips();
+      function toggleMember(name) {
+        selectedMember = selectedMember === name ? null : name;
+        renderMemberBar();
+        renderCars();
         renderRooms();
-        showToast("🎲 抽籤大亂鬥完成！6 組兩人組合已重新洗牌");
+        renderItinerary();
       }
 
-      function resetLottery() {
-        state.currentPairs = DEFAULT_PAIRS.map(p => ({ ...p, members: [...p.members] }));
-        state.isShuffled = false;
-        renderMemberChips();
-        renderRooms();
-        showToast("↺ 已還原預設兩人一組分房名單");
-      }
-
-      function copyText(text, successMsg) {
+      function copyText(text, toastMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(
-            () => showToast(successMsg),
-            () => fallbackCopy(text, successMsg)
-          );
+          navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => showToast("複製失敗，請手動選取"));
         } else {
-          fallbackCopy(text, successMsg);
+          showToast("此瀏覽器不支援自動複製");
         }
-      }
-
-      function fallbackCopy(text, successMsg) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast(successMsg);
-        } catch (e) {
-          showToast("請手動選取複製內容");
-        }
-        document.body.removeChild(ta);
-      }
-
-      function buildCarsCopyText() {
-        return ["🚗 宜蘭四天三夜分車名單（每車 4 人）"]
-          .concat(CARS.map(c => `${c.name}：${c.members.join("、")}`))
-          .join("\n");
-      }
-
-      function buildRoomsCopyText() {
-        const rooms = getRoomAssignments();
-        const header = `🛏️ ${state.minsu.name} 分房名單（${state.isShuffled ? "抽籤大亂鬥結果" : "預設兩人一組"}）`;
-        const lines = rooms.map(r => {
-          const pairStr = r.pairs.map((p, idx) =>
-            r.pairCount === 2 ? `[第${idx + 1}對: ${p.members.join("、")}]` : p.members.join("、")
-          ).join(" + ");
-          return `${r.name}：${pairStr}`;
-        });
-        return [header].concat(lines).join("\n");
-      }
-
-      function buildItineraryCopyText() {
-        const lines = ["🗺️ 宜蘭四天三夜行程總覽（12/25–12/28）"];
-        ITINERARY_DAYS.forEach(d => {
-          lines.push(`\n${d.dateLabel}（${d.routeBadge}）`);
-          d.stops.forEach(s => {
-            lines.push(`・${s.time} ${s.name}`);
-          });
-        });
-        return lines.join("\n");
       }
 
       document.addEventListener("click", function (e) {
-        const target = e.target.closest("[data-action], [data-tab], [data-day]");
-        if (!target) return;
-
-        if (target.hasAttribute("data-tab")) {
-          switchTab(target.getAttribute("data-tab"));
+        const tabBtn = e.target.closest("[data-tab]");
+        if (tabBtn) {
+          switchTab(tabBtn.dataset.tab);
           return;
         }
 
-        if (target.hasAttribute("data-day")) {
-          state.selectedDay = target.getAttribute("data-day");
-          document.querySelectorAll(".day-pill").forEach(pill => {
-            pill.classList.toggle("active", pill.getAttribute("data-day") === state.selectedDay);
+        const memberBtn = e.target.closest("[data-member]");
+        if (memberBtn) {
+          toggleMember(memberBtn.dataset.member);
+          return;
+        }
+
+        const dayBtn = e.target.closest("[data-day]");
+        if (dayBtn) {
+          selectedDay = dayBtn.dataset.day;
+          document.querySelectorAll(".day-pill").forEach(p => {
+            p.classList.toggle("active", p.dataset.day === selectedDay);
           });
           renderItinerary();
           return;
         }
 
-        const action = target.getAttribute("data-action");
-        if (action === "select-member") {
-          const m = target.getAttribute("data-member");
-          state.selectedMember = state.selectedMember === m ? null : m;
-          renderMemberChips();
+        const toggleGroupBtn = e.target.closest("[data-toggle-group]");
+        if (toggleGroupBtn) {
+          const gid = toggleGroupBtn.dataset.toggleGroup;
+          const itemsEl = document.getElementById(`group-${gid}`);
+          if (itemsEl) itemsEl.classList.toggle("collapsed");
+          return;
+        }
+
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+
+        const action = actionBtn.dataset.action;
+        if (action === "clear-member") {
+          selectedMember = null;
+          renderMemberBar();
           renderCars();
           renderRooms();
           renderItinerary();
-        } else if (action === "clear-member") {
-          state.selectedMember = null;
-          renderMemberChips();
-          renderCars();
-          renderRooms();
-          renderItinerary();
-          showToast("已清除成員高亮");
         } else if (action === "shuffle-lottery") {
-          shufflePairsLottery();
+          shufflePairs();
         } else if (action === "reset-lottery") {
-          resetLottery();
+          resetPairs();
         } else if (action === "toggle-minsu-edit") {
-          const form = document.getElementById("minsuEditForm");
-          if (form) form.classList.toggle("show");
+          document.getElementById("minsuEditForm").classList.toggle("show");
         } else if (action === "save-minsu") {
-          const n = document.getElementById("inputMinsuName");
-          const a = document.getElementById("inputMinsuAddr");
-          const t = document.getElementById("inputMinsuTime");
-          if (n && n.value.trim()) state.minsu.name = n.value.trim();
-          if (a && a.value.trim()) state.minsu.addr = a.value.trim();
-          if (t && t.value.trim()) state.minsu.time = t.value.trim();
-          savePersistentState();
-          renderRooms();
-          const form = document.getElementById("minsuEditForm");
-          if (form) form.classList.remove("show");
-          showToast("✅ 已儲存民宿資訊");
+          const name = document.getElementById("inputMinsuName").value.trim() || "玖佇民宿";
+          const addr = document.getElementById("inputMinsuAddr").value.trim() || "玖佇民宿 宜蘭縣冬山鄉";
+          const time = document.getElementById("inputMinsuTime").value.trim() || "入住 12/25（五）16:30 後 · 退房 12/28（一）上午";
+          document.getElementById("minsuNameDisplay").textContent = `🏠 ${name}`;
+          document.getElementById("minsuMetaDisplay").textContent = time;
+          document.getElementById("minsuMapLink").href = buildMapUrl(addr);
+          document.getElementById("minsuEditForm").classList.remove("show");
+          try {
+            localStorage.setItem(STORAGE_KEYS.minsu, JSON.stringify({ name, addr, time }));
+          } catch (err) {}
+          showToast("💾 已儲存民宿資訊");
         } else if (action === "copy-cars") {
-          copyText(buildCarsCopyText(), "📋 已複製分車名單");
+          const txt = CARS.map(c => `${c.name}：${c.members.join("、")}`).join("\n");
+          copyText(txt, "📋 已複製分車名單");
         } else if (action === "copy-rooms") {
-          copyText(buildRoomsCopyText(), "📋 已複製分房名單");
+          const txt = getRoomAssignments().map(r => `${r.name}（${r.type}）：${r.members.join("、")}`).join("\n");
+          copyText(txt, "📋 已複製分房名單");
         } else if (action === "copy-itinerary") {
-          copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
-        } else if (action === "toggle-group") {
-          const id = target.getAttribute("data-target");
-          const box = document.getElementById(id);
-          if (box) box.classList.toggle("collapsed");
+          const txt = ITINERARY_DAYS.map(d => {
+            const lines = d.stops.map(s => `  - ${s.time} ${s.name}`);
+            return `${d.dateLabel}\n${lines.join("\n")}`;
+          }).join("\n\n");
+          copyText(txt, "📋 已複製四天行程總覽");
         } else if (action === "reset-checklist") {
-          state.checkedItems = {};
-          savePersistentState();
+          saveChecklist({});
           renderChecklist();
-          showToast("↺ 已重置行前清單勾選");
+          showToast("↺ 已重置打包清單");
         }
       });
 
       document.addEventListener("change", function (e) {
-        const input = e.target.closest('input[data-action="toggle-check"]');
-        if (!input) return;
-        const key = input.getAttribute("data-key");
-        state.checkedItems[key] = input.checked;
-        savePersistentState();
-        const label = input.closest(".check-item");
-        if (label) label.classList.toggle("checked", input.checked);
+        const cb = e.target.closest("input[type='checkbox'][data-check-key]");
+        if (!cb) return;
+        const saved = getSavedChecklist();
+        saved[cb.dataset.checkKey] = cb.checked;
+        saveChecklist(saved);
+        renderChecklist();
       });
 
-      loadSavedState();
-      renderMemberChips();
+      renderMemberBar();
       renderCars();
       renderRooms();
       renderItinerary();
       renderChecklist();
-      switchTab("itinerary");
+      loadMinsuInfo();
     })();
   </script>
 </body>
