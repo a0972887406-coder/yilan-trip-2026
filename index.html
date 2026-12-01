@@ -1094,7 +1094,7 @@
           routeBadge: "大雅區 → 頭城鎮 → 冬山鄉",
           stops: [
             {
-              time: "早餐：自理",
+              time: "",
               name: "早餐：自理",
               type: "meal",
               badge: "請自己吃飽再上路XD",
@@ -1556,9 +1556,9 @@
               <div class="stop-card ${isMeal ? "is-meal" : ""}">
                 <div class="stop-top">
                   <div class="stop-time-name">
-                    <span class="stop-time">${stop.time}</span>
+                    ${stop.time ? `<span class="stop-time">${stop.time}</span>` : ""}
                     <span class="stop-name">${stop.name}</span>
-                    <span class="badge ${isMeal ? "badge-amber" : "badge-green"}">${stop.badge}</span>
+                  ${stop.badge ? `<span class="badge ${isMeal ? "badge-amber" : "badge-green"}">${stop.badge}</span>` : ""}
                   </div>
                   ${mapBtn}
                 </div>
