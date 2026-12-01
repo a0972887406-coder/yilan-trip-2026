@@ -1450,14 +1450,14 @@
         if (statusBadge) {
           statusBadge.textContent = state.isShuffled
             ? "🎲 已執行「抽籤大亂鬥」：6 組兩人組合已隨機洗牌，四人房已分配兩對"
-            : "目前狀態：預設 6 組兩人組合配置（雙人房 4 間各 1 組 + 四人房 1 間容納兩對）";
+            : "目前狀態：暫定分配";
         }
 
         const rooms = getRoomAssignments();
         grid.innerHTML = rooms.map(room => {
           const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
           const pairBlocks = room.pairs.map((pair, idx) => {
-            const pairTitle = room.pairCount === 2 ? `第 ${idx + 1} 對（兩人一組）` : "兩人一組";
+            const pairTitle = room.pairCount === 2 ? `兩人一組` : "兩人一組";
             const memberBtns = pair.members.map(m => {
               const hl = state.selectedMember === m ? " highlighted" : "";
               return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
