@@ -912,7 +912,7 @@
           <span class="stat-label">每車 4 位夥伴</span>
         </div>
         <div class="stat-box">
-          <span class="stat-num">6 組 / 5 間房</span>
+          <span class="stat-num"> 5 間房</span>
           <span class="stat-label">雙人房 4 間 + 四人房 1 間</span>
         </div>
         <div class="stat-box">
@@ -956,7 +956,7 @@
       </div>
     </section>
 
-    <!-- 分頁 2：住宿分房（含兩人一組抽籤大亂鬥） -->
+    <!-- 分頁 2：住宿分房（兩人一組抽籤大亂鬥） -->
     <section class="panel" id="panel-rooms">
       <div class="section-card">
         <div class="chaos-alert">
@@ -1092,11 +1092,11 @@
       ];
 
       const ROOM_SPECS = [
-        { id: "r1", name: "雙人房 A", type: "雙人房", pairCount: 1 },
-        { id: "r2", name: "雙人房 B", type: "雙人房", pairCount: 1 },
-        { id: "r3", name: "雙人房 C", type: "雙人房", pairCount: 1 },
-        { id: "r4", name: "雙人房 D", type: "雙人房", pairCount: 1 },
-        { id: "r5", name: "四人房（兩對組合）", type: "四人房 · 2對", pairCount: 2 }
+        { id: "r1", name: "雙人房 1", type: "雙人房", pairCount: 1 },
+        { id: "r2", name: "雙人房 2", type: "雙人房", pairCount: 1 },
+        { id: "r3", name: "雙人房 3", type: "雙人房", pairCount: 1 },
+        { id: "r4", name: "雙人房 4", type: "雙人房", pairCount: 1 },
+        { id: "r5", name: "四人房(5.6)", type: "四人房", pairCount: 2 }
       ];
 
       const CHEF_ASSIGNMENTS = {
@@ -1612,7 +1612,7 @@
         if (statusBadge) {
           statusBadge.textContent = state.isShuffled
             ? "🎲 已執行「抽籤大亂鬥」：6 組兩人組合已隨機洗牌，四人房已分配兩對"
-            : "目前狀態：預設 6 組兩人組合配置（雙人房 4 間各 1 組 + 四人房 1 間容納兩對）";
+            : "目前狀態：暫定分配";
         }
 
         const rooms = getRoomAssignments();
