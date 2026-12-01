@@ -899,10 +899,10 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
         </svg>
-        2026 宜蘭四天三夜旅行手帖
+        2026 冬季旅伴手帖 · 12 人同行
       </div>
-      <h1>2026 宜蘭海中失憶團手帖</h1>
-      <p class="hero-sub">2026/12/25（五）— 12/28（一）｜4 天 3 夜 · 3 台車 · 12 位夥伴</p>
+      <h1>2026 宜蘭四天三夜旅行手帖</h1>
+      <p class="hero-sub">2026/12/25（五）— 12/28（一）｜4 天 3 夜 · 3 台車 · 6 組兩人 / 5 間房 · 12 位夥伴</p>
       <div class="stats-grid">
         <div class="stat-box">
           <span class="stat-num">4 天 3 夜</span>
@@ -930,7 +930,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
-          12 位旅伴快速定位（點選名字同步高亮車輛、房型）
+          12 位旅伴快速定位（點選名字同步高亮車輛、房型與晚餐分工）
         </div>
         <button type="button" class="clear-btn" data-action="clear-member">清除高亮</button>
       </div>
@@ -957,12 +957,12 @@
       </div>
     </section>
 
-    <!-- 分頁 2：住宿分房（抽籤大亂鬥） -->
+    <!-- 分頁 2：住宿分房（含兩人一組抽籤大亂鬥） -->
     <section class="panel" id="panel-rooms">
       <div class="section-card">
         <div class="chaos-alert">
           <div class="chaos-alert-text">
-            <strong>🎲 溫馨提醒：有機會抽籤大亂鬥！</strong>
+            <strong>🎲 溫馨提醒：有機會抽籤大亂鬥！（兩人一組洗牌，四人房變成兩對）</strong>
             <span>預設以 6 組兩人名單配置（雙人房 4 間 + 四人房 1 間容納兩對）；按下抽籤會將 6 組兩人組合隨機打亂重新分配房型！</span>
           </div>
           <div class="btn-row">
@@ -1124,15 +1124,15 @@
               name: "勝興 A+",
               type: "spot",
               badge: "停留 0 分鐘",
-              note: "出發集合／途經點",
+              note: "出發集合／途經點（依 PDF 行程時間軸標註）。",
               mapQuery: "勝興 A+"
             },
             {
               time: "12:00",
               name: "禾安素食坊（越南素食料理）📌訂位",
               type: "meal",
-              badge: "📌 訂位",
-              note: "停留約 2 小時享用越南素食料理",
+              badge: "📌 訂位 · 優先餐食",
+              note: "以原定中餐 12:00 為主；停留約 2 小時享用越南素食料理。",
               mapQuery: "禾安素食坊 越南素食料理"
             },
             {
@@ -1192,8 +1192,8 @@
               time: "早餐時段",
               name: "萬蓮卐蔬食早餐（外帶至三層坪停車場享用）",
               type: "meal",
-              badge: "原定餐食",
-              note: "外帶至三層坪停車場享用。",
+              badge: "外帶野餐 · 優先餐食",
+              note: "以原定早餐安排為準：萬蓮卐蔬食早餐外帶至三層坪停車場享用。",
               mapQuery: "萬蓮蔬食早餐"
             },
             {
@@ -1208,8 +1208,8 @@
               time: "12:00",
               name: "蝸牛慢慢走蔬食料理 📌訂位",
               type: "meal",
-              badge: "📌 訂位",
-              note: "停留約 2 小時享用蔬食料理。",
+              badge: "📌 訂位 · 優先餐食",
+              note: "以原定中餐 12:00 為主；停留約 2 小時享用蔬食料理。",
               mapQuery: "蝸牛慢慢走 蔬食料理"
             },
             {
@@ -1230,10 +1230,14 @@
             },
             {
               time: "晚餐",
-              name: "晚餐：紅燒牛肉麵（仲彥負責）／咖哩飯（宸熏負責）",
+              name: "晚餐：紅燒牛肉麵－仲彥負責、咖哩飯－宸熏負責",
               type: "meal",
-              badge: "主廚分工",
-              note: "紅燒牛肉麵由「仲彥」負責、咖哩飯由「宸熏」負責。",
+              badge: "主廚分工 · 優先餐食",
+              note: "紅燒牛肉麵由「仲彥」負責、咖哩飯由「宸熏」負責（點擊下方主廚標籤可同步高亮）。",
+              chefs: [
+                { dish: "紅燒牛肉麵", person: "仲彥" },
+                { dish: "咖哩飯", person: "宸熏" }
+              ],
               mapQuery: ""
             }
           ],
@@ -1261,8 +1265,8 @@
               time: "早餐途中",
               name: "布拉格林蔬食堡（前往太平山途中享用）",
               type: "meal",
-              badge: "原定餐食",
-              note: "前往太平山途中享用。",
+              badge: "途中享用 · 優先餐食",
+              note: "以原定早餐安排為準：前往太平山途中享用。",
               mapQuery: "布拉格林蔬食堡"
             },
             {
@@ -1283,10 +1287,10 @@
             },
             {
               time: "13:10",
-              name: "太平山國家森林遊樂區（中餐：現場購買或自備泡麵）",
+              name: "太平山國家森林遊樂區（中餐：現場購買，或自備泡麵上山吃）",
               type: "meal",
-              badge: "停留 2 小時 30 分鐘",
-              note: "中餐：太平山現場購買或自備泡麵。",
+              badge: "停留 2 小時 30 分鐘 · 優先餐食",
+              note: "中餐以原定安排為主：太平山現場購買，或自備泡麵上山吃。",
               mapQuery: "太平山國家森林遊樂區"
             },
             {
@@ -1309,8 +1313,8 @@
               time: "21:40",
               name: "羅東夜市（中山公園）｜晚餐：羅東夜市自由覓食",
               type: "meal",
-              badge: "停留 2 小時",
-              note: "晚餐：羅東夜市自由覓食。",
+              badge: "停留 2 小時 · 優先餐食",
+              note: "晚餐以原定安排為主：羅東夜市自由覓食。",
               mapQuery: "羅東夜市"
             },
             {
@@ -1318,7 +1322,7 @@
               name: "玖佇民宿",
               type: "stay",
               badge: "返回住宿",
-              note: "返回民宿休息。",
+              note: "結束充實的太平山與夜市行程，返回民宿休息。",
               mapQuery: "玖佇民宿 宜蘭"
             }
           ],
@@ -1335,7 +1339,7 @@
         {
           day: 4,
           dateLabel: "第 4 天 · 2026/12/28（一）",
-          routeBadge: "冬山鄉 → 羅東鎮 → 西屯區（台中）",
+          routeBadge: "冬山鄉 → 羅東鎮 → 西屯區",
           stops: [
             {
               time: "08:45",
@@ -1349,8 +1353,8 @@
               time: "09:00",
               name: "藝素蔬食早午餐 📌訂位",
               type: "meal",
-              badge: "📌 訂位 · 09:00",
-              note: "早午餐 09:00。",
+              badge: "📌 訂位 · 09:00 優先餐食",
+              note: "以原定早午餐 09:00 為主（請依訂位時間準時抵達）。",
               mapQuery: "藝素蔬食早午餐"
             },
             {
@@ -1358,7 +1362,7 @@
               name: "奕順軒 羅東民權店",
               type: "spot",
               badge: "停留 30 分鐘",
-              note: "採買伴手禮。",
+              note: "採買伴手禮、奶凍捲或餅乾點心。",
               mapQuery: "奕順軒 羅東民權店"
             },
             {
@@ -1366,15 +1370,15 @@
               name: "等日初",
               type: "spot",
               badge: "停留 1 小時",
-              note: "回程前停留休憩。",
+              note: "回程前最後一站停留休憩與拍照。",
               mapQuery: "等日初 宜蘭"
             },
             {
               time: "15:30",
               name: "下午茶：台中空也龍門店（空也素麵食-龍門店）📌訂位",
               type: "meal",
-              badge: "📌 訂位 · 15:30",
-              note: "下午茶 15:30。",
+              badge: "📌 訂位 · 15:30 優先餐食",
+              note: "以原定下午茶 15:30 為主（注意跨區車程時間）。",
               mapQuery: "空也素麵食 龍門店 台中"
             }
           ],
@@ -1462,7 +1466,7 @@
         checkedItems: {}
       };
 
-      const STORAGE_KEY = "yilan_trip_journal_2026_fixed_v1";
+      const STORAGE_KEY = "yilan_trip_journal_2026_v3";
 
       function loadSavedState() {
         try {
@@ -1557,7 +1561,7 @@
           chef ? `分工：${chef}` : ""
         ].filter(Boolean);
 
-        banner.innerHTML = "📍 目前鎖定：" + parts.join(" ｜ ");
+        banner.innerHTML = "📍 目前鎖定：" + parts.join("　｜　");
         banner.classList.add("show");
       }
 
@@ -1662,6 +1666,18 @@
               ? `<a class="map-link" href="${googlePlaceUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航 ↗</a>`
               : "";
 
+            let noteHtml = stop.note;
+            if (state.selectedMember && stop.note.includes(state.selectedMember)) {
+              noteHtml = `<strong style="color:var(--accent-green);">★ ${state.selectedMember} 負責項目：</strong>${stop.note}`;
+            }
+
+            const chefChipsHtml = stop.chefs
+              ? `<div class="chef-chips">${stop.chefs.map(c => {
+                  const hl = state.selectedMember === c.person ? " highlighted" : "";
+                  return `<button type="button" class="chef-chip${hl}" data-action="select-member" data-member="${c.person}">👨‍🍳 ${c.dish}－${c.person}負責</button>`;
+                }).join("")}</div>`
+              : "";
+
             const drive = driveMap[idx];
             const driveHtml = drive
               ? `
@@ -1687,7 +1703,8 @@
                   </div>
                   ${mapBtn}
                 </div>
-                <p class="stop-note">${stop.note}</p>
+                <p class="stop-note">${noteHtml}</p>
+                ${chefChipsHtml}
               </div>
               ${driveHtml}
             `;
