@@ -1092,11 +1092,11 @@
       ];
 
       const ROOM_SPECS = [
-        { id: "r1", name: "雙人房 1", type: "雙人房", pairCount: 1 },
-        { id: "r2", name: "雙人房 2", type: "雙人房", pairCount: 1 },
-        { id: "r3", name: "雙人房 3", type: "雙人房", pairCount: 1 },
-        { id: "r4", name: "雙人房 4", type: "雙人房", pairCount: 1 },
-        { id: "r5", name: "四人房(5.6)", type: "四人房", pairCount: 2 }
+        { id: "r1", name: "雙人房 A", type: "雙人房", pairCount: 1 },
+        { id: "r2", name: "雙人房 B", type: "雙人房", pairCount: 1 },
+        { id: "r3", name: "雙人房 C", type: "雙人房", pairCount: 1 },
+        { id: "r4", name: "雙人房 D", type: "雙人房", pairCount: 1 },
+        { id: "r5", name: "四人房 E", type: "四人房", pairCount: 2 }
       ];
 
       const CHEF_ASSIGNMENTS = {
@@ -1619,7 +1619,7 @@
         grid.innerHTML = rooms.map(room => {
           const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
           const pairBlocks = room.pairs.map((pair, idx) => {
-            const pairTitle = room.pairCount === 2 ? `第 ${idx + 1} 對（兩人一組）` : "兩人一組";
+            const pairTitle = room.pairCount === 2 ? 兩人一組` : "兩人一組";
             const memberBtns = pair.members.map(m => {
               const hl = state.selectedMember === m ? " highlighted" : "";
               return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
