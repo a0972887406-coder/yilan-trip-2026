@@ -1619,7 +1619,7 @@
         grid.innerHTML = rooms.map(room => {
           const hasMember = state.selectedMember && room.members.includes(state.selectedMember);
           const pairBlocks = room.pairs.map((pair, idx) => {
-            const pairTitle = room.pairCount === 2 ? 兩人一組` : "兩人一組";
+          const pairTitle = room.pairCount === 2 ? `兩人一組` : "兩人一組";
             const memberBtns = pair.members.map(m => {
               const hl = state.selectedMember === m ? " highlighted" : "";
               return `<button type="button" class="person-tag${hl}" data-action="select-member" data-member="${m}">${m}</button>`;
