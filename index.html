@@ -2224,6 +2224,7 @@ const SPLIT_MEMBERS = [
         document.querySelectorAll(".panel").forEach(panel => {
           panel.classList.toggle("active", panel.id === "panel-" + tabName);
         });
+        if (tabName === "split") renderSplitHelper();
       }
 
       function shufflePairsLottery() {
