@@ -2383,103 +2383,104 @@ const SPLIT_MEMBERS = [
           CHECKLIST_GROUPS.forEach(grp => {
             if (!state.collapsedGroups) state.collapsedGroups = {};
             state.collapsedGroups[grp.id] = true;
+            } else if (action === "save-split-pool") {
+  ensureSplitState();
+  const val = Number(document.getElementById("splitPoolInput")?.value || 0);
+  state.split.poolTotal = Math.max(0, Math.round(val));
+  if (typeof savePersistentState === "function") savePersistentState();
+  renderSplitHelper();
+  showToast("✅ 已更新公費總額");
+} else if (action === "add-split-expense") {
+  ensureSplitState();
+  const type = document.getElementById("splitTypeInput")?.value || "pool";
+  const title = (document.getElementById("splitTitleInput")?.value || "").trim();
+  const amount = Number(document.getElementById("splitAmountInput")?.value || 0);
+  const payer = document.getElementById("splitPayerInput")?.value || SPLIT_MEMBERS[0];
+  const checkedParts = Array.from(document.querySelectorAll(".split-part-cb:checked")).map(cb => cb.value);
+
+  if (!title) {
+    showToast("⚠️ 請輸入項目名稱");
+    return;
+  }
+  if (!(amount > 0)) {
+    showToast("⚠️ 請輸入大於 0 的金額");
+    return;
+  }
+  if (type === "advance" && checkedParts.length === 0) {
+    showToast("⚠️ 請至少勾選一位分攤對象");
+    return;
+  }
+
+  state.split.expenses.unshift({
+    id: Date.now(),
+    type,
+    title,
+    amount: Math.round(amount),
+    payer,
+    participants: checkedParts
+  });
+
+  const titleEl = document.getElementById("splitTitleInput");
+  const amtEl = document.getElementById("splitAmountInput");
+  if (titleEl) titleEl.value = "";
+  if (amtEl) amtEl.value = "";
+
+  if (typeof savePersistentState === "function") savePersistentState();
+  renderSplitHelper();
+  showToast("✅ 已新增支出");
+} else if (action === "delete-split-expense") {
+  ensureSplitState();
+  const idx = Number(target.getAttribute("data-index"));
+  if (!Number.isNaN(idx) && state.split.expenses[idx]) {
+    state.split.expenses.splice(idx, 1);
+    if (typeof savePersistentState === "function") savePersistentState();
+    renderSplitHelper();
+    showToast("🗑 已刪除該筆支出");
+  }
+} else if (action === "copy-split-summary") {
+  copyText(buildSplitSummaryText(), "📋 已複製帳務明細");
+} else if (action === "export-split-backup") {
+  ensureSplitState();
+  const box = document.getElementById("splitBackupBox");
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(state.split))));
+  if (box) {
+    box.value = code;
+    box.select();
+  }
+  copyText(code, "📤 已產生並複製備份碼");
+} else if (action === "import-split-backup") {
+  const box = document.getElementById("splitBackupBox");
+  const raw = (box?.value || "").trim();
+  if (!raw) {
+    showToast("⚠️ 請先貼上備份碼");
+    return;
+  }
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.expenses)) {
+      throw new Error("invalid");
+    }
+    state.split = {
+      poolTotal: Number(parsed.poolTotal) || 0,
+      expenses: parsed.expenses
+    };
+    if (typeof savePersistentState === "function") savePersistentState();
+    renderSplitHelper();
+    showToast("📥 已還原分帳備份");
+  } catch (err) {
+    showToast("❌ 備份碼格式不正確");
+  }
+} else if (action === "reset-split-data") {
+  state.split = { poolTotal: 0, expenses: [] };
+  if (typeof savePersistentState === "function") savePersistentState();
+  renderSplitHelper();
+  showToast("↺ 已清空分帳紀錄");
+}
           });
           savePersistentState();
           renderChecklist();
           showToast("▸ 已收合全部分類");
-        } else if (action === "save-split-pool") {
-          ensureSplitState();
-          const val = Number(document.getElementById("splitPoolInput")?.value || 0);
-          state.split.poolTotal = Math.max(0, Math.round(val));
-          if (typeof savePersistentState === "function") savePersistentState();
-          renderSplitHelper();
-          showToast("✅ 已更新公費總額");
-        } else if (action === "add-split-expense") {
-          ensureSplitState();
-          const type = document.getElementById("splitTypeInput")?.value || "pool";
-          const title = (document.getElementById("splitTitleInput")?.value || "").trim();
-          const amount = Number(document.getElementById("splitAmountInput")?.value || 0);
-          const payer = document.getElementById("splitPayerInput")?.value || SPLIT_MEMBERS[0];
-          const checkedParts = Array.from(document.querySelectorAll(".split-part-cb:checked")).map(cb => cb.value);
-
-          if (!title) {
-            showToast("⚠️ 請輸入項目名稱");
-            return;
-          }
-          if (!(amount > 0)) {
-            showToast("⚠️ 請輸入大於 0 的金額");
-            return;
-          }
-          if (type === "advance" && checkedParts.length === 0) {
-            showToast("⚠️ 請至少勾選一位分攤對象");
-            return;
-          }
-
-          state.split.expenses.unshift({
-            id: Date.now(),
-            type,
-            title,
-            amount: Math.round(amount),
-            payer,
-            participants: checkedParts
-          });
-
-          const titleEl = document.getElementById("splitTitleInput");
-          const amtEl = document.getElementById("splitAmountInput");
-          if (titleEl) titleEl.value = "";
-          if (amtEl) amtEl.value = "";
-
-          if (typeof savePersistentState === "function") savePersistentState();
-          renderSplitHelper();
-          showToast("✅ 已新增支出");
-        } else if (action === "delete-split-expense") {
-          ensureSplitState();
-          const idx = Number(target.getAttribute("data-index"));
-          if (!Number.isNaN(idx) && state.split.expenses[idx]) {
-            state.split.expenses.splice(idx, 1);
-            if (typeof savePersistentState === "function") savePersistentState();
-            renderSplitHelper();
-            showToast("🗑 已刪除該筆支出");
-          }
-        } else if (action === "copy-split-summary") {
-          copyText(buildSplitSummaryText(), "📋 已複製帳務明細");
-        } else if (action === "export-split-backup") {
-          ensureSplitState();
-          const box = document.getElementById("splitBackupBox");
-          const code = btoa(unescape(encodeURIComponent(JSON.stringify(state.split))));
-          if (box) {
-            box.value = code;
-            box.select();
-          }
-          copyText(code, "📤 已產生並複製備份碼");
-        } else if (action === "import-split-backup") {
-          const box = document.getElementById("splitBackupBox");
-          const raw = (box?.value || "").trim();
-          if (!raw) {
-            showToast("⚠️ 請先貼上備份碼");
-            return;
-          }
-          try {
-            const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
-            if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.expenses)) {
-              throw new Error("invalid");
-            }
-            state.split = {
-              poolTotal: Number(parsed.poolTotal) || 0,
-              expenses: parsed.expenses
-            };
-            if (typeof savePersistentState === "function") savePersistentState();
-            renderSplitHelper();
-            showToast("📥 已還原分帳備份");
-          } catch (err) {
-            showToast("❌ 備份碼格式不正確");
-          }
-        } else if (action === "reset-split-data") {
-          state.split = { poolTotal: 0, expenses: [] };
-          if (typeof savePersistentState === "function") savePersistentState();
-          renderSplitHelper();
-          showToast("↺ 已清空分帳紀錄");
-        }
+      
       });
 document.addEventListener("change", function (e) {
         const input = e.target.closest('input[type="checkbox"][data-action="toggle-check"]');
