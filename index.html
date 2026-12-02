@@ -2383,7 +2383,8 @@ const SPLIT_MEMBERS = [
           CHECKLIST_GROUPS.forEach(grp => {
             if (!state.collapsedGroups) state.collapsedGroups = {};
             state.collapsedGroups[grp.id] = true;
-            } else if (action === "save-split-pool") {
+ } 
+                            } else if (action === "save-split-pool") {
   ensureSplitState();
   const val = Number(document.getElementById("splitPoolInput")?.value || 0);
   state.split.poolTotal = Math.max(0, Math.round(val));
@@ -2475,7 +2476,7 @@ const SPLIT_MEMBERS = [
   if (typeof savePersistentState === "function") savePersistentState();
   renderSplitHelper();
   showToast("↺ 已清空分帳紀錄");
-}
+}                  
           });
           savePersistentState();
           renderChecklist();
