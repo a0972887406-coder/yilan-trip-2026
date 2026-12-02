@@ -2034,14 +2034,15 @@ function renderChecklist() {
         }
       });
 
-      document.addEventListener("change", function (e) {
-        const input = e.target.closest('input[data-action="toggle-check"]');
+document.addEventListener("change", function (e) {
+        const input = e.target.closest('input[type="checkbox"][data-action="toggle-check"]');
         if (!input) return;
         const key = input.getAttribute("data-key");
         state.checkedItems[key] = input.checked;
         savePersistentState();
         const label = input.closest(".check-item");
         if (label) label.classList.toggle("checked", input.checked);
+        renderChecklist();
       });
 
       loadSavedState();
