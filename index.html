@@ -2026,12 +2026,11 @@ function renderChecklist() {
           const id = target.getAttribute("data-target");
           const box = document.getElementById(id);
           if (box) box.classList.toggle("collapsed");
-        } else if (action === "reset-checklist") {
+ } else if (action === "reset-checklist") {
           state.checkedItems = {};
           savePersistentState();
           renderChecklist();
           showToast("↺ 已重置行前清單勾選");
-        }
         } else if (action === "expand-all-groups") {
           CHECKLIST_GROUPS.forEach(grp => {
             if (!state.collapsedGroups) state.collapsedGroups = {};
@@ -2050,7 +2049,6 @@ function renderChecklist() {
           showToast("▸ 已收合全部分類");
         }
       });
-
 document.addEventListener("change", function (e) {
         const input = e.target.closest('input[type="checkbox"][data-action="toggle-check"]');
         if (!input) return;
