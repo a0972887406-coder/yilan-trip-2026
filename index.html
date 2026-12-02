@@ -1107,7 +1107,69 @@
   </nav>
 
   <div class="toast" id="toast"></div>
+<section id="panel-split" class="tab-panel" style="display:none;">
+        <div class="card">
+          <h3>💰 公費錢包設定</h3>
+          <div class="split-pool-row">
+            <label>
+              先收公費總額（元）：
+              <input type="number" id="splitPoolInput" min="0" step="1" placeholder="例如 12000" />
+            </label>
+            <button type="button" class="btn-outline" data-action="save-split-pool">更新公費總額</button>
+          </div>
+          <div class="split-summary-grid" id="splitPoolSummary"></div>
+        </div>
 
+        <div class="card">
+          <h3>➕ 新增支出紀錄</h3>
+          <div class="split-form-grid">
+            <label>
+              支出類型：
+              <select id="splitTypeInput">
+                <option value="pool">從公費支出</option>
+                <option value="advance">個人代墊分帳</option>
+              </select>
+            </label>
+            <label>
+              項目名稱：
+              <input type="text" id="splitTitleInput" placeholder="例如：Day2 晚餐食材、停車費" />
+            </label>
+            <label>
+              金額（元）：
+              <input type="number" id="splitAmountInput" min="1" step="1" placeholder="輸入金額" />
+            </label>
+            <label id="splitPayerWrap">
+              由誰先代墊：
+              <select id="splitPayerInput"></select>
+            </label>
+          </div>
+
+          <div id="splitParticipantsWrap" style="margin-top:12px;">
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;">
+              分攤對象（預設 12 人均分，可自行勾選）：
+            </div>
+            <div id="splitParticipantsList" class="split-members-grid"></div>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="btn-primary" data-action="add-split-expense">＋ 新增這筆帳</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 帳務明細與結算</h3>
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button type="button" class="btn-outline" data-action="copy-split-summary">📋 複製帳務明細貼群組</button>
+            <button type="button" class="btn-outline" data-action="export-split-backup">📤 產生備份碼</button>
+            <button type="button" class="btn-outline" data-action="import-split-backup">📥 貼上備份碼還原</button>
+            <button type="button" class="btn-outline" data-action="reset-split-data">↺ 清空分帳紀錄</button>
+          </div>
+          <textarea id="splitBackupBox" rows="3" placeholder="點「產生備份碼」會出現在這裡；要還原時，把別人的備份碼貼進來再點「貼上備份碼還原」。" style="width:100%;margin-bottom:12px;"></textarea>
+          <div id="splitSettlementBox"></div>
+          <div id="splitExpenseList" style="margin-top:14px;"></div>
+        </div>
+      </section>
+  
   <script>
     (function () {
       const MEMBERS = [
