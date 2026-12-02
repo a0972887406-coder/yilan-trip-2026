@@ -2032,6 +2032,23 @@ function renderChecklist() {
           renderChecklist();
           showToast("↺ 已重置行前清單勾選");
         }
+        } else if (action === "expand-all-groups") {
+          CHECKLIST_GROUPS.forEach(grp => {
+            if (!state.collapsedGroups) state.collapsedGroups = {};
+            state.collapsedGroups[grp.id] = false;
+          });
+          savePersistentState();
+          renderChecklist();
+          showToast("▾ 已展開全部分類");
+        } else if (action === "collapse-all-groups") {
+          CHECKLIST_GROUPS.forEach(grp => {
+            if (!state.collapsedGroups) state.collapsedGroups = {};
+            state.collapsedGroups[grp.id] = true;
+          });
+          savePersistentState();
+          renderChecklist();
+          showToast("▸ 已收合全部分類");
+        }
       });
 
 document.addEventListener("change", function (e) {
