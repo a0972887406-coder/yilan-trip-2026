@@ -1950,11 +1950,6 @@ function renderChecklist() {
           renderChecklist();
           showToast("↺ 已重置行前清單勾選");
         }
-        } else if (action === "toggle-group") {
-  const id = target.getAttribute("data-target");
-  const box = document.getElementById(id);
-  if (box) box.classList.toggle("collapsed");
-}
       });
 
       document.addEventListener("change", function (e) {
