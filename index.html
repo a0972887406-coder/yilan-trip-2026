@@ -1873,33 +1873,6 @@ function renderChecklist() {
         }
       }
 
-  if (checklistContainer) {
-    checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
-      const itemsHtml = grp.items.map((label, i) => {
-        const key = `${grp.id}__${i}`;
-        const checked = !!(state.checkedItems && state.checkedItems[key]);
-        return `
-          <label class="check-item${checked ? " checked" : ""}">
-            <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
-            <span>${label}</span>
-          </label>
-        `;
-      }).join("");
-
-      return `
-        <div class="checklist-group">
-          <button type="button" class="checklist-group-header" data-action="toggle-group" data-target="items-${grp.id}">
-            <span>${grp.title}</span>
-            <span>▾</span>
-          </button>
-          <div class="checklist-items" id="items-${grp.id}">
-            ${itemsHtml}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-}
 
       function switchTab(tabName) {
         state.activeTab = tabName;
