@@ -1956,7 +1956,213 @@ function renderChecklist() {
             </div>
           `).join("");
         }
+const SPLIT_MEMBERS = [
+        "宗瑾", "萍恩", "文瑾", "仲彥", "宏爵", "瓊云",
+        "宸熏", "怡瑾", "良峻", "冠瑩", "品筑", "廷樺"
+      ];
 
+      function ensureSplitState() {
+        if (!state.split || typeof state.split !== "object") {
+          state.split = {
+            poolTotal: 0,
+            expenses: []
+          };
+        }
+        if (typeof state.split.poolTotal !== "number") state.split.poolTotal = 0;
+        if (!Array.isArray(state.split.expenses)) state.split.expenses = [];
+      }
+
+      function initSplitControls() {
+        ensureSplitState();
+        const payerSelect = document.getElementById("splitPayerInput");
+        const listEl = document.getElementById("splitParticipantsList");
+        const typeSelect = document.getElementById("splitTypeInput");
+        const payerWrap = document.getElementById("splitPayerWrap");
+        const partWrap = document.getElementById("splitParticipantsWrap");
+        const poolInput = document.getElementById("splitPoolInput");
+
+        if (poolInput) poolInput.value = state.split.poolTotal || "";
+
+        if (payerSelect && payerSelect.options.length === 0) {
+          payerSelect.innerHTML = SPLIT_MEMBERS.map(m => `<option value="${m}">${m}</option>`).join("");
+        }
+
+        if (listEl && listEl.children.length === 0) {
+          listEl.innerHTML = SPLIT_MEMBERS.map(m => `
+            <label class="split-member-chip">
+              <input type="checkbox" class="split-part-cb" value="${m}" checked />
+              <span>${m}</span>
+            </label>
+          `).join("");
+        }
+
+        const syncTypeUI = () => {
+          const isAdvance = !typeSelect || typeSelect.value === "advance";
+          if (payerWrap) payerWrap.style.display = isAdvance ? "" : "none";
+          if (partWrap) partWrap.style.display = isAdvance ? "" : "none";
+        };
+
+        if (typeSelect && !typeSelect.dataset.bound) {
+          typeSelect.dataset.bound = "1";
+          typeSelect.addEventListener("change", syncTypeUI);
+        }
+        syncTypeUI();
+      }
+
+      function calculateSplitSummary() {
+        ensureSplitState();
+        let poolSpent = 0;
+        let advanceTotal = 0;
+        const paidBy = {};
+        const owedBy = {};
+
+        SPLIT_MEMBERS.forEach(m => {
+          paidBy[m] = 0;
+          owedBy[m] = 0;
+        });
+
+        state.split.expenses.forEach(exp => {
+          const amt = Number(exp.amount) || 0;
+          if (exp.type === "pool") {
+            poolSpent += amt;
+          } else {
+            advanceTotal += amt;
+            if (exp.payer && paidBy[exp.payer] !== undefined) {
+              paidBy[exp.payer] += amt;
+            }
+            const targets = Array.isArray(exp.participants) && exp.participants.length > 0
+              ? exp.participants
+              : SPLIT_MEMBERS;
+            const share = amt / targets.length;
+            targets.forEach(m => {
+              if (owedBy[m] !== undefined) owedBy[m] += share;
+            });
+          }
+        });
+
+        const netBy = {};
+        SPLIT_MEMBERS.forEach(m => {
+          netBy[m] = Math.round((paidBy[m] - owedBy[m]) * 100) / 100;
+        });
+
+        const debtors = [];
+        const creditors = [];
+        SPLIT_MEMBERS.forEach(m => {
+          const net = netBy[m];
+          if (net < -0.5) debtors.push({ name: m, amount: Math.abs(net) });
+          else if (net > 0.5) creditors.push({ name: m, amount: net });
+        });
+
+        const transfers = [];
+        let dIdx = 0;
+        let cIdx = 0;
+        while (dIdx < debtors.length && cIdx < creditors.length) {
+          const pay = Math.min(debtors[dIdx].amount, creditors[cIdx].amount);
+          transfers.push(`${debtors[dIdx].name} 給 ${creditors[cIdx].name} $${Math.round(pay)}`);
+          debtors[dIdx].amount -= pay;
+          creditors[cIdx].amount -= pay;
+          if (debtors[dIdx].amount <= 0.5) dIdx++;
+          if (creditors[cIdx].amount <= 0.5) cIdx++;
+        }
+
+        return {
+          poolTotal: state.split.poolTotal,
+          poolSpent,
+          poolRemain: state.split.poolTotal - poolSpent,
+          advanceTotal,
+          paidBy,
+          owedBy,
+          netBy,
+          transfers
+        };
+      }
+
+      function buildSplitSummaryText() {
+        const s = calculateSplitSummary();
+        const lines = [
+          "💰 2026 宜蘭行公費／代墊結算",
+          `公費總額：$${s.poolTotal}｜已花公費：$${s.poolSpent}｜公費剩餘：$${s.poolRemain}`,
+          `個人代墊總額：$${s.advanceTotal}`,
+          "",
+          "【每人代墊 / 應攤 / 淨額】"
+        ];
+        SPLIT_MEMBERS.forEach(m => {
+          const net = Math.round(s.netBy[m]);
+          const netText = net > 0 ? `應收 +$${net}` : net < 0 ? `應付 -$${Math.abs(net)}` : "已打平 $0";
+          lines.push(`• ${m}：墊 $${Math.round(s.paidBy[m])} / 攤 $${Math.round(s.owedBy[m])} → ${netText}`);
+        });
+        lines.push("", "【建議轉帳】");
+        if (s.transfers.length === 0) {
+          lines.push("• 目前無需額外轉帳");
+        } else {
+          s.transfers.forEach(t => lines.push(`• ${t}`));
+        }
+        return lines.join("\n");
+      }
+
+      function renderSplitHelper() {
+        initSplitControls();
+        const s = calculateSplitSummary();
+        const summaryEl = document.getElementById("splitPoolSummary");
+        const settleEl = document.getElementById("splitSettlementBox");
+        const listEl = document.getElementById("splitExpenseList");
+
+        if (summaryEl) {
+          summaryEl.innerHTML = `
+            <div class="split-stat-card">
+              <div class="split-stat-title">先收公費總額</div>
+              <div class="split-stat-val">$${s.poolTotal}</div>
+            </div>
+            <div class="split-stat-card">
+              <div class="split-stat-title">已花公費</div>
+              <div class="split-stat-val">$${s.poolSpent}</div>
+            </div>
+            <div class="split-stat-card">
+              <div class="split-stat-title">公費剩餘</div>
+              <div class="split-stat-val" style="color:${s.poolRemain < 0 ? "#c0392b" : "var(--accent-green)"};">$${s.poolRemain}</div>
+            </div>
+            <div class="split-stat-card">
+              <div class="split-stat-title">個人代墊總額</div>
+              <div class="split-stat-val">$${s.advanceTotal}</div>
+            </div>
+          `;
+        }
+
+        if (settleEl) {
+          const rows = SPLIT_MEMBERS.map(m => {
+            const net = Math.round(s.netBy[m]);
+            const badge = net > 0 ? `應收 +$${net}` : net < 0 ? `應付 -$${Math.abs(net)}` : "打平 $0";
+            return `<div style="font-size:13px;padding:3px 0;"><strong>${m}</strong>：墊 $${Math.round(s.paidBy[m])} / 攤 $${Math.round(s.owedBy[m])}（${badge}）</div>`;
+          }).join("");
+
+          const transferHtml = s.transfers.length
+            ? `<div style="margin-top:8px;font-size:13px;font-weight:700;">建議轉帳：${s.transfers.join("；")}</div>`
+            : `<div style="margin-top:8px;font-size:13px;color:var(--text-sub);">目前無需額外轉帳</div>`;
+
+          settleEl.innerHTML = `<div style="padding:10px 12px;background:var(--bg-warm);border-radius:var(--radius-md);">${rows}${transferHtml}</div>`;
+        }
+
+        if (listEl) {
+          if (state.split.expenses.length === 0) {
+            listEl.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">尚無支出紀錄</div>`;
+          } else {
+            listEl.innerHTML = state.split.expenses.map((exp, idx) => {
+              const desc = exp.type === "pool"
+                ? `公費支出`
+                : `${exp.payer} 代墊 → ${(exp.participants || SPLIT_MEMBERS).join("、")}`;
+              return `
+                <div class="split-expense-item">
+                  <div>
+                    <strong>${exp.title}</strong>（$${exp.amount}）
+                    <div style="font-size:12px;color:var(--text-sub);">${desc}</div>
+                  </div>
+                  <button type="button" class="btn-outline" data-action="delete-split-expense" data-index="${idx}">刪除</button>
+                </div>
+              `;
+            }).join("");
+          }
+        }
+        }
         let totalCount = 0;
         let checkedCount = 0;
 
