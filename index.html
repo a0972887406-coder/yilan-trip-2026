@@ -1982,9 +1982,9 @@ const SPLIT_MEMBERS = [
 
         if (poolInput) poolInput.value = state.split.poolTotal || "";
 
-        if (payerSelect && payerSelect.options.length === 0) {
-          payerSelect.innerHTML = SPLIT_MEMBERS.map(m => `<option value="${m}">${m}</option>`).join("");
-        }
+      if (payerSelect && payerSelect.options.length !== SPLIT_MEMBERS.length) {
+  payerSelect.innerHTML = SPLIT_MEMBERS.map(m => `<option value="${m}">${m}</option>`).join("");
+}
 
         if (listEl && listEl.children.length === 0) {
           listEl.innerHTML = SPLIT_MEMBERS.map(m => `
