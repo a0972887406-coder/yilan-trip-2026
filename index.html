@@ -1385,32 +1385,113 @@
         }
       ];
 
-      const CHECKLIST_GROUPS = [
-        {
-          id: "grp-clothing",
-          title: "🧥 衣物與保暖配件（依太平山＋宜蘭冬雨配置）",
-          items: [
-            "防風防水外套 / 輕羽絨外套",
-            "保暖發熱衣 / 排汗內搭（2～3 件）",
-            "針織衫 / 帽T / 刷毛中層",
-            "好走長褲（2～3 件）",
-            "防滑好走運動鞋 / 登山鞋",
-            "毛帽、圍巾、手套（太平山必備）",
-            "鳩之澤泡湯泳衣、泳帽、替換衣物"
-          ]
-        },
-        {
-          id: "grp-essentials",
-          title: "🪪 證件、車資與日常小物",
-          items: [
-            "身分證 / 健保卡 / 駕照（開車夥伴）",
-            "現金 / 行動支付 / 信用卡",
-            "折疊雨傘或輕便雨衣（宜蘭冬季常飄雨）",
-            "行動電源、充電線、個人藥品／暈車藥",
-            "保溫瓶 / 水壺、個人盥洗用品"
-          ]
-        },
-      ];
+     const CHECKLIST_GROUPS = [
+  {
+    id: "grp-personal",
+    title: "1. 個人物品",
+    items: [
+      "身分證/健保卡",
+      "現金",
+      "信用卡／金融卡",
+      "錢包",
+      "鑰匙",
+      "個人常備藥",
+      "暈車藥",
+      "止痛藥/環保杯套",
+      "摺疊購物袋",
+      "衛生紙＆濕紙巾",
+      "口罩",
+      "水壺／水瓶",
+      "太陽眼鏡",
+      "雨傘／雨衣",
+      "護唇膏",
+      "衛生棉"
+    ]
+  },
+  {
+    id: "grp-3c",
+    title: "2. 3C與電子用品",
+    items: [
+      "手機",
+      "行動電源",
+      "充電線＆充電頭",
+      "耳機"
+    ]
+  },
+  {
+    id: "grp-clothing",
+    title: "3. 衣服與穿搭",
+    items: [
+      "上衣",
+      "褲子／裙子",
+      "內衣",
+      "內褲",
+      "襪子",
+      "睡衣",
+      "外套",
+      "拖鞋",
+      "【建議準備】保暖發熱衣／排汗內搭（2～3 件，應對 12 月濕涼與太平山低溫）",
+      "【建議準備】針織衫／帽T／刷毛中層（方便洋蔥式穿脫）",
+      "【建議準備】防風防水外套／輕羽絨外套（海邊風大、山區水氣重與冬雨必備）",
+      "【建議準備】防滑好走運動鞋／登山鞋（三層坪落羽松、翠峰湖與見晴步道）",
+      "【建議準備】毛帽／圍巾／手套（太平山高海拔保暖用）",
+      "【建議準備】泳衣／泳帽／替換衣物（鳩之澤溫泉泡湯用）"
+    ]
+  },
+  {
+    id: "grp-bath-care",
+    title: "4. 盥洗與保養用品",
+    items: [
+      "卸妝乳／卸妝水／卸妝油",
+      "化妝棉",
+      "洗面乳",
+      "化妝水",
+      "精華液",
+      "臉乳液＆身體乳液",
+      "臉防曬＆身體防曬",
+      "洗髮精",
+      "潤髮乳",
+      "毛巾",
+      "髮圈／髮夾",
+      "眼鏡盒",
+      "隱形眼鏡",
+      "隱形眼鏡藥水",
+      "電動牙刷",
+      "牙膏",
+      "舌苔刷",
+      "洗手乳"
+    ]
+  },
+  {
+    id: "grp-makeup-hair",
+    title: "5. 化妝與美髮用品",
+    items: [
+      "粉底／氣墊",
+      "遮瑕",
+      "蜜粉",
+      "眉筆",
+      "眼影",
+      "眼線",
+      "睫毛膏",
+      "腮紅",
+      "唇彩",
+      "化妝刷具",
+      "定妝噴霧",
+      "鏡子",
+      "梳子",
+      "旅行用吹風機",
+      "香水",
+      "鯊魚夾"
+    ]
+  },
+  {
+    id: "grp-other",
+    title: "6. 其他旅行用品",
+    items: [
+      "收納袋／衣物壓縮袋／髒衣袋"
+    ]
+  }
+];
 
       let state = {
         activeTab: "itinerary",
@@ -1669,47 +1750,47 @@
         }).join("");
       }
 
-      function renderChecklist() {
-        const outfitGrid = document.getElementById("outfitGrid");
-        const checklistContainer = document.getElementById("checklistContainer");
+function renderChecklist() {
+  const outfitGrid = document.getElementById("outfitGrid");
+  const checklistContainer = document.getElementById("checklistContainer");
 
-        if (outfitGrid) {
-          outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
-            <div class="outfit-card">
-              <div class="outfit-day">${item.day}</div>
-              <div class="outfit-temp">${item.temp}</div>
-              <p class="outfit-desc">${item.desc}</p>
-            </div>
-          `).join("");
-        }
+  if (outfitGrid) {
+    outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
+      <div class="outfit-card">
+        <div class="outfit-day">${item.day}</div>
+        <div class="outfit-temp">${item.temp}</div>
+        <p class="outfit-desc">${item.desc}</p>
+      </div>
+    `).join("");
+  }
 
-        if (checklistContainer) {
-          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
-            const itemsHtml = grp.items.map((label, i) => {
-              const key = `${grp.id}__${i}`;
-              const checked = !!state.checkedItems[key];
-              return `
-                <label class="check-item${checked ? " checked" : ""}">
-                  <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
-                  <span>${label}</span>
-                </label>
-              `;
-            }).join("");
+  if (checklistContainer) {
+    checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
+      const itemsHtml = grp.items.map((label, i) => {
+        const key = `${grp.id}__${i}`;
+        const checked = !!(state.checkedItems && state.checkedItems[key]);
+        return `
+          <label class="check-item${checked ? " checked" : ""}">
+            <input type="checkbox" data-action="toggle-check" data-key="${key}" ${checked ? "checked" : ""} />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join("");
 
-            return `
-              <div class="checklist-group">
-                <button type="button" class="checklist-group-header" data-action="toggle-group" data-target="items-${grp.id}">
-                  <span>${grp.title}</span>
-                  <span>▾</span>
-                </button>
-                <div class="checklist-items" id="items-${grp.id}">
-                  ${itemsHtml}
-                </div>
-              </div>
-            `;
-          }).join("");
-        }
-      }
+      return `
+        <div class="checklist-group">
+          <button type="button" class="checklist-group-header" data-action="toggle-group" data-target="items-${grp.id}">
+            <span>${grp.title}</span>
+            <span>▾</span>
+          </button>
+          <div class="checklist-items" id="items-${grp.id}">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+}
 
       function switchTab(tabName) {
         state.activeTab = tabName;
@@ -1869,6 +1950,11 @@
           renderChecklist();
           showToast("↺ 已重置行前清單勾選");
         }
+        } else if (action === "toggle-group") {
+  const id = target.getAttribute("data-target");
+  const box = document.getElementById(id);
+  if (box) box.classList.toggle("collapsed");
+}
       });
 
       document.addEventListener("change", function (e) {
