@@ -920,6 +920,78 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
+    .split-pool-row,
+    .split-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .split-pool-row label,
+    .split-form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .split-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .split-stat-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+    }
+
+    .split-stat-title {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .split-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .split-members-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .split-member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .split-expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
