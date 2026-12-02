@@ -2303,7 +2303,7 @@ const SPLIT_MEMBERS = [
         return lines.join("\n");
       }
 
-      document.addEventListener("click", function (e) {
+    document.addEventListener("click", function (e) {
         const target = e.target.closest("[data-action], [data-tab], [data-day]");
         if (!target) return;
 
@@ -2365,7 +2365,7 @@ const SPLIT_MEMBERS = [
           const id = target.getAttribute("data-target");
           const box = document.getElementById(id);
           if (box) box.classList.toggle("collapsed");
- } else if (action === "reset-checklist") {
+        } else if (action === "reset-checklist") {
           state.checkedItems = {};
           savePersistentState();
           renderChecklist();
@@ -2386,7 +2386,6 @@ const SPLIT_MEMBERS = [
           savePersistentState();
           renderChecklist();
           showToast("▸ 已收合全部分類");
-        }
         } else if (action === "save-split-pool") {
           ensureSplitState();
           const val = Number(document.getElementById("splitPoolInput")?.value || 0);
