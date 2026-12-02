@@ -2480,21 +2480,7 @@ const SPLIT_MEMBERS = [
           renderSplitHelper();
           showToast("↺ 已清空分帳紀錄");
         }
-      });
-          savePersistentState();
-          renderChecklist();
-          showToast("▾ 已展開全部分類");
-} else if (action === "collapse-all-groups") {
-          CHECKLIST_GROUPS.forEach(grp => {
-            if (!state.collapsedGroups) state.collapsedGroups = {};
-            state.collapsedGroups[grp.id] = true;
-         });
-          savePersistentState();
-          renderChecklist();
-          showToast("▸ 已收合全部分類");
-        }
-
-      
+     
       });
 document.addEventListener("change", function (e) {
         const input = e.target.closest('input[type="checkbox"][data-action="toggle-check"]');
