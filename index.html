@@ -1078,6 +1078,21 @@
           <h2 class="section-title">🎒 行前打包與準備清單（自動儲存於本機瀏覽器）</h2>
           <button type="button" class="btn-outline" data-action="reset-checklist">↺ 重置勾選</button>
         </div>
+       <div class="checklist-toolbar">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>打包進度</span>
+              <span id="checklistProgressText">0 / 0 項（0%）</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="checklistProgressFill"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-outline" data-action="expand-all-groups">▾ 全部展開</button>
+            <button type="button" class="btn-outline" data-action="collapse-all-groups">▸ 全部收合</button>
+        </div>
+        <div id="checklistContainer"></div>
         <div id="checklistContainer"></div>
       </div>
     </section>
