@@ -2104,7 +2104,8 @@ const SPLIT_MEMBERS = [
         const summaryEl = document.getElementById("splitPoolSummary");
         const settleEl = document.getElementById("splitSettlementBox");
         const listEl = document.getElementById("splitExpenseList");
-
+       }
+        
         if (summaryEl) {
           summaryEl.innerHTML = `
             <div class="split-stat-card">
@@ -2211,8 +2212,6 @@ const SPLIT_MEMBERS = [
           }).join("");
         }
       }
-
-
       function switchTab(tabName) {
         state.activeTab = tabName;
         document.querySelectorAll(".tab-btn").forEach(btn => {
