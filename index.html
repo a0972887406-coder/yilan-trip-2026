@@ -1807,18 +1807,71 @@
       }
 
 function renderChecklist() {
-  const outfitGrid = document.getElementById("outfitGrid");
-  const checklistContainer = document.getElementById("checklistContainer");
+        const outfitGrid = document.getElementById("outfitGrid");
+        const checklistContainer = document.getElementById("checklistContainer");
+        const progressText = document.getElementById("checklistProgressText");
+        const progressFill = document.getElementById("checklistProgressFill");
 
-  if (outfitGrid) {
-    outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
-      <div class="outfit-card">
-        <div class="outfit-day">${item.day}</div>
-        <div class="outfit-temp">${item.temp}</div>
-        <p class="outfit-desc">${item.desc}</p>
-      </div>
-    `).join("");
-  }
+        if (outfitGrid) {
+          outfitGrid.innerHTML = OUTFIT_ADVICE.map(item => `
+            <div class="outfit-card">
+              <div class="outfit-day">${item.day}</div>
+              <div class="outfit-temp">${item.temp}</div>
+              <p class="outfit-desc">${item.desc}</p>
+            </div>
+          `).join("");
+        }
+
+        let totalCount = 0;
+        let checkedCount = 0;
+
+        CHECKLIST_GROUPS.forEach(grp => {
+          totalCount += grp.items.length;
+          grp.items.forEach((_, i) => {
+            if (state.checkedItems && state.checkedItems[`${grp.id}__${i}`]) {
+              checkedCount += 1;
+            }
+          });
+        });
+
+        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+        if (progressText) {
+          progressText.textContent = `${checkedCount} / ${totalCount} 項（${pct}%）`;
+        }
+        if (progressFill) {
+          progressFill.style.width = `${pct}%`;
+        }
+
+        if (checklistContainer) {
+          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
+            const isCollapsed = !!(state.collapsedGroups && state.collapsedGroups[grp.id]);
+            const groupChecked = grp.items.filter((_, i) => !!(state.checkedItems && state.checkedItems[`${grp.id}__${i}`])).length;
+
+            const itemsHtml = grp.items.map((label, i) => {
+              const key = `${grp.id}__${i}`;
+              const checked = !!(state.checkedItems && state.checkedItems[key]);
+              return `
+                <label class="check-item${checked ? " checked" : ""}">
+                  <input type="checkbox" data-action="toggle-check" data-group="${grp.id}" data-key="${key}" ${checked ? "checked" : ""} />
+                  <span>${label}</span>
+                </label>
+              `;
+            }).join("");
+
+            return `
+              <div class="checklist-group">
+                <button type="button" class="checklist-group-header" data-action="toggle-group" data-group="${grp.id}" data-target="items-${grp.id}" aria-expanded="${!isCollapsed}">
+                  <span>${grp.title} <span style="font-size:12px;font-weight:600;color:var(--text-sub);">(${groupChecked}/${grp.items.length})</span></span>
+                  <span>${isCollapsed ? "▸" : "▾"}</span>
+                </button>
+                <div class="checklist-items${isCollapsed ? " collapsed" : ""}" id="items-${grp.id}">
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
 
   if (checklistContainer) {
     checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
