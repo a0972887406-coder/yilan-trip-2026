@@ -1969,7 +1969,63 @@ function renderChecklist() {
             </div>
           `).join("");
         }
-const SPLIT_MEMBERS = [
+
+        let totalCount = 0;
+        let checkedCount = 0;
+
+        CHECKLIST_GROUPS.forEach(grp => {
+          totalCount += grp.items.length;
+          grp.items.forEach((_, i) => {
+            if (state.checkedItems && state.checkedItems[`${grp.id}__${i}`]) {
+              checkedCount += 1;
+            }
+          });
+        });
+
+        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+        if (progressText) {
+          progressText.textContent = `${checkedCount} / ${totalCount} 項（${pct}%）`;
+        }
+        if (progressFill) {
+          progressFill.style.width = `${pct}%`;
+        }
+
+        if (checklistContainer) {
+          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
+            const targetId = `items-${grp.id}`;
+            const isCollapsed = Boolean(
+              state.collapsedGroups &&
+              (state.collapsedGroups[targetId] ?? state.collapsedGroups[grp.id])
+            );
+            const groupChecked = grp.items.filter((_, i) => !!(state.checkedItems && state.checkedItems[`${grp.id}__${i}`])).length;
+
+            const itemsHtml = grp.items.map((label, i) => {
+              const key = `${grp.id}__${i}`;
+              const checked = !!(state.checkedItems && state.checkedItems[key]);
+              return `
+                <label class="check-item${checked ? " checked" : ""}">
+                  <input type="checkbox" data-action="toggle-check" data-group="${grp.id}" data-key="${key}" ${checked ? "checked" : ""} />
+                  <span>${label}</span>
+                </label>
+              `;
+            }).join("");
+
+            return `
+              <div class="checklist-group">
+                <button type="button" class="checklist-group-header" data-action="toggle-group" data-group="${grp.id}" data-target="${targetId}" aria-expanded="${!isCollapsed}">
+                  <span>${grp.title} <span style="font-size:12px;font-weight:600;color:var(--text-sub);">(${groupChecked}/${grp.items.length})</span></span>
+                  <span>${isCollapsed ? "▸" : "▾"}</span>
+                </button>
+                <div class="checklist-items${isCollapsed ? " collapsed" : ""}" id="${targetId}">
+                  ${itemsHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      const SPLIT_MEMBERS = [
         "宗瑾", "萍恩", "文瑾", "仲彥", "宏爵", "瓊云",
         "宸熏", "怡瑾", "良峻", "冠瑩", "品筑", "廷樺"
       ];
@@ -1996,9 +2052,9 @@ const SPLIT_MEMBERS = [
 
         if (poolInput) poolInput.value = state.split.poolTotal || "";
 
-      if (payerSelect && payerSelect.options.length !== SPLIT_MEMBERS.length) {
-  payerSelect.innerHTML = SPLIT_MEMBERS.map(m => `<option value="${m}">${m}</option>`).join("");
-}
+        if (payerSelect && payerSelect.options.length !== SPLIT_MEMBERS.length) {
+          payerSelect.innerHTML = SPLIT_MEMBERS.map(m => `<option value="${m}">${m}</option>`).join("");
+        }
 
         if (listEl && listEl.children.length === 0) {
           listEl.innerHTML = SPLIT_MEMBERS.map(m => `
@@ -2119,8 +2175,7 @@ const SPLIT_MEMBERS = [
         const summaryEl = document.getElementById("splitPoolSummary");
         const settleEl = document.getElementById("splitSettlementBox");
         const listEl = document.getElementById("splitExpenseList");
-      
-        
+
         if (summaryEl) {
           summaryEl.innerHTML = `
             <div class="split-stat-card">
@@ -2176,76 +2231,27 @@ const SPLIT_MEMBERS = [
             }).join("");
           }
         }
-        }
-        let totalCount = 0;
-        let checkedCount = 0;
+      }
 
-        CHECKLIST_GROUPS.forEach(grp => {
-          totalCount += grp.items.length;
-          grp.items.forEach((_, i) => {
-            if (state.checkedItems && state.checkedItems[`${grp.id}__${i}`]) {
-              checkedCount += 1;
-            }
-          });
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
         });
-
-        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
-        if (progressText) {
-          progressText.textContent = `${checkedCount} / ${totalCount} 項（${pct}%）`;
-        }
-        if (progressFill) {
-          progressFill.style.width = `${pct}%`;
-        }
-
-        if (checklistContainer) {
-          checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
-            const isCollapsed = Boolean(state.collapsedGroups && state.collapsedGroups[grp.id]);
-            const groupChecked = grp.items.filter((_, i) => !!(state.checkedItems && state.checkedItems[`${grp.id}__${i}`])).length;
-
-            const itemsHtml = grp.items.map((label, i) => {
-              const key = `${grp.id}__${i}`;
-              const checked = !!(state.checkedItems && state.checkedItems[key]);
-              return `
-                <label class="check-item${checked ? " checked" : ""}">
-                  <input type="checkbox" data-action="toggle-check" data-group="${grp.id}" data-key="${key}" ${checked ? "checked" : ""} />
-                  <span>${label}</span>
-                </label>
-              `;
-            }).join("");
-
-            return `
-              <div class="checklist-group">
-                <button type="button" class="checklist-group-header" data-action="toggle-group" data-group="${grp.id}" data-target="items-${grp.id}" aria-expanded="${!isCollapsed}">
-                  <span>${grp.title} <span style="font-size:12px;font-weight:600;color:var(--text-sub);">(${groupChecked}/${grp.items.length})</span></span>
-                  <span>${isCollapsed ? "▸" : "▾"}</span>
-                </button>
-                <div class="checklist-items${isCollapsed ? " collapsed" : ""}" id="items-${grp.id}">
-                  ${itemsHtml}
-                </div>
-              </div>
-            `;
-          }).join("");
+        document.querySelectorAll(".bottom-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".panel, .tab-panel").forEach(panel => {
+          const isMatch = panel.id === "panel-" + tabName;
+          panel.classList.toggle("active", isMatch);
+          if (panel.id === "panel-split") {
+            panel.style.display = isMatch ? "" : "none";
+          }
+        });
+        if (tabName === "split" && typeof renderSplitHelper === "function") {
+          renderSplitHelper();
         }
       }
-     function switchTab(tabName) {
-  state.activeTab = tabName;
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-  });
-  document.querySelectorAll(".bottom-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-  });
-  document.querySelectorAll(".panel, .tab-panel").forEach(panel => {
-    const isMatch = panel.id === "panel-" + tabName;
-    panel.classList.toggle("active", isMatch);
-    if (panel.id === "panel-split") {
-      panel.style.display = isMatch ? "" : "none";
-    }
-  });
-  if (tabName === "split" && typeof renderSplitHelper === "function") {
-    renderSplitHelper();
-  }
-}
 
       function shufflePairsLottery() {
         const arr = state.currentPairs.map(p => ({ ...p, members: [...p.members] }));
@@ -2323,11 +2329,11 @@ const SPLIT_MEMBERS = [
         });
         return lines.join("\n");
       }
- document.addEventListener("click", function (e) {
+
+      document.addEventListener("click", function (e) {
         if (e.target.closest('input[type="checkbox"]')) return;
         const target = e.target.closest("[data-action], [data-tab], [data-day]");
         if (!target) return;
-
 
         if (target.hasAttribute("data-tab")) {
           switchTab(target.getAttribute("data-tab"));
@@ -2383,17 +2389,16 @@ const SPLIT_MEMBERS = [
           copyText(buildRoomsCopyText(), "📋 已複製分房名單");
         } else if (action === "copy-itinerary") {
           copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
-} else if (action === "toggle-group") {
-  const toggleGroupId = target.getAttribute("data-target");
-  const box = document.getElementById(toggleGroupId);
-  if (box) {
-    const willCollapse = !box.classList.contains("collapsed");
-    box.classList.toggle("collapsed", willCollapse);
-    if (!state.collapsedGroups) state.collapsedGroups = {};
-    state.collapsedGroups[toggleGroupId] = willCollapse;
-    if (typeof savePersistentState === "function") savePersistentState();
-  }
-        
+        } else if (action === "toggle-group") {
+          const toggleGroupId = target.getAttribute("data-target");
+          const box = document.getElementById(toggleGroupId);
+          if (box) {
+            const willCollapse = !box.classList.contains("collapsed");
+            box.classList.toggle("collapsed", willCollapse);
+            if (!state.collapsedGroups) state.collapsedGroups = {};
+            state.collapsedGroups[toggleGroupId] = willCollapse;
+            if (typeof savePersistentState === "function") savePersistentState();
+          }
         } else if (action === "reset-checklist") {
           state.checkedItems = {};
           savePersistentState();
@@ -2402,6 +2407,7 @@ const SPLIT_MEMBERS = [
         } else if (action === "expand-all-groups") {
           CHECKLIST_GROUPS.forEach(grp => {
             if (!state.collapsedGroups) state.collapsedGroups = {};
+            state.collapsedGroups[`items-${grp.id}`] = false;
             state.collapsedGroups[grp.id] = false;
           });
           savePersistentState();
@@ -2410,6 +2416,7 @@ const SPLIT_MEMBERS = [
         } else if (action === "collapse-all-groups") {
           CHECKLIST_GROUPS.forEach(grp => {
             if (!state.collapsedGroups) state.collapsedGroups = {};
+            state.collapsedGroups[`items-${grp.id}`] = true;
             state.collapsedGroups[grp.id] = true;
           });
           savePersistentState();
@@ -2508,9 +2515,9 @@ const SPLIT_MEMBERS = [
           renderSplitHelper();
           showToast("↺ 已清空分帳紀錄");
         }
-     
       });
-document.addEventListener("change", function (e) {
+
+      document.addEventListener("change", function (e) {
         const input = e.target.closest('input[type="checkbox"][data-action="toggle-check"]');
         if (!input) return;
         const key = input.getAttribute("data-key");
