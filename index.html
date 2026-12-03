@@ -2383,18 +2383,16 @@ if (e.target.closest('input[type="checkbox"]')) return;
         } else if (action === "copy-itinerary") {
           copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
 } else if (action === "toggle-group") {
-  const groupId = target.getAttribute("data-target");
-  const box = document.getElementById(groupId);
+  const toggleGroupId = target.getAttribute("data-target");
+  const box = document.getElementById(toggleGroupId);
   if (box) {
     const willCollapse = !box.classList.contains("collapsed");
     box.classList.toggle("collapsed", willCollapse);
     if (!state.collapsedGroups) state.collapsedGroups = {};
-    state.collapsedGroups[groupId] = willCollapse;
+    state.collapsedGroups[toggleGroupId] = willCollapse;
     if (typeof savePersistentState === "function") savePersistentState();
   }
-          const groupId = target.getAttribute("data-target");
-          const box = document.getElementById(id);
-          if (box) box.classList.toggle("collapsed");
+        
         } else if (action === "reset-checklist") {
           state.checkedItems = {};
           savePersistentState();
