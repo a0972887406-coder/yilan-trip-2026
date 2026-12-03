@@ -2199,7 +2199,7 @@ const SPLIT_MEMBERS = [
 
         if (checklistContainer) {
           checklistContainer.innerHTML = CHECKLIST_GROUPS.map(grp => {
-            const isCollapsed = !!(state.collapsedGroups && state.collapsedGroups[grp.id]);
+            const isCollapsed = Boolean(state.collapsedGroups && state.collapsedGroups[grp.id]);
             const groupChecked = grp.items.filter((_, i) => !!(state.checkedItems && state.checkedItems[`${grp.id}__${i}`])).length;
 
             const itemsHtml = grp.items.map((label, i) => {
@@ -2323,7 +2323,7 @@ const SPLIT_MEMBERS = [
         });
         return lines.join("\n");
       }
-
+if (e.target.closest('input[type="checkbox"]')) return;
    document.addEventListener("click", function (e) {
         const target = e.target.closest("[data-action], [data-tab], [data-day]");
         if (!target) return;
@@ -2383,6 +2383,15 @@ const SPLIT_MEMBERS = [
         } else if (action === "copy-itinerary") {
           copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
         } else if (action === "toggle-group") {
+  const id = target.getAttribute("data-target");
+  const box = document.getElementById(id);
+  if (box) {
+    const willCollapse = !box.classList.contains("collapsed");
+    box.classList.toggle("collapsed", willCollapse);
+    if (!state.collapsedGroups) state.collapsedGroups = {};
+    state.collapsedGroups[id] = willCollapse;
+    if (typeof savePersistentState === "function") savePersistentState();
+  }
           const id = target.getAttribute("data-target");
           const box = document.getElementById(id);
           if (box) box.classList.toggle("collapsed");
