@@ -2382,14 +2382,14 @@ if (e.target.closest('input[type="checkbox"]')) return;
           copyText(buildRoomsCopyText(), "📋 已複製分房名單");
         } else if (action === "copy-itinerary") {
           copyText(buildItineraryCopyText(), "📋 已複製行程總覽");
-        } else if (action === "toggle-group") {
-  const id = target.getAttribute("data-target");
-  const box = document.getElementById(id);
+} else if (action === "toggle-group") {
+  const groupId = target.getAttribute("data-target");
+  const box = document.getElementById(groupId);
   if (box) {
     const willCollapse = !box.classList.contains("collapsed");
     box.classList.toggle("collapsed", willCollapse);
     if (!state.collapsedGroups) state.collapsedGroups = {};
-    state.collapsedGroups[id] = willCollapse;
+    state.collapsedGroups[groupId] = willCollapse;
     if (typeof savePersistentState === "function") savePersistentState();
   }
           const groupId = target.getAttribute("data-target");
