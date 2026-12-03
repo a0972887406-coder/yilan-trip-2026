@@ -2323,10 +2323,11 @@ const SPLIT_MEMBERS = [
         });
         return lines.join("\n");
       }
-if (e.target.closest('input[type="checkbox"]')) return;
-   document.addEventListener("click", function (e) {
+ document.addEventListener("click", function (e) {
+        if (e.target.closest('input[type="checkbox"]')) return;
         const target = e.target.closest("[data-action], [data-tab], [data-day]");
         if (!target) return;
+
 
         if (target.hasAttribute("data-tab")) {
           switchTab(target.getAttribute("data-tab"));
