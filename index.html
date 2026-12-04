@@ -1246,9 +1246,8 @@
           <div id="splitExpenseList" style="margin-top:14px;"></div>
         </div>
       </section>
-    <div id="menuTabContent" class="tab-panel" style="display:none;">
-        <h2 style="margin-bottom:12px;">📋 餐廳與早餐菜單總覽</h2>
-        <div id="menuTabList"></div>
+<div id="panel-menu" class="tab-panel" style="display:none;">
+        <div id="menuTabContent"></div>
       </div>
 
   <nav class="bottom-nav" aria-label="底部快速導覽">
@@ -2277,7 +2276,7 @@ function renderChecklist() {
         }
       }
 
-      function switchTab(tabName) {
+ function switchTab(tabName) {
         state.activeTab = tabName;
         document.querySelectorAll(".tab-btn").forEach(btn => {
           btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
@@ -2288,12 +2287,12 @@ function renderChecklist() {
         document.querySelectorAll(".panel, .tab-panel").forEach(panel => {
           const isMatch = panel.id === "panel-" + tabName;
           panel.classList.toggle("active", isMatch);
-          if (panel.id === "panel-split") {
+          if (panel.hasAttribute("style")) {
             panel.style.display = isMatch ? "" : "none";
           }
         });
-        if (tabName === "split" && typeof renderSplitHelper === "function") {
-          renderSplitHelper();
+        if (tabName === "menu" && typeof renderMenuTab === "function") {
+          renderMenuTab();
         }
       }
 
