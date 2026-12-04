@@ -2368,7 +2368,7 @@ function renderChecklist() {
         return lines.join("\n");
       }
 
-      document.addEventListener("click", function (e) {
+document.addEventListener("click", function (e) {
         if (e.target.closest('input[type="checkbox"]')) return;
         const target = e.target.closest("[data-action], [data-tab], [data-day]");
         if (!target) return;
@@ -2378,6 +2378,20 @@ function renderChecklist() {
           return;
         }
 
+        if (target.dataset.action === "toggle-menu") {
+          const wrap = target.closest(".menu-wrap");
+          const gallery = wrap ? wrap.querySelector(".menu-gallery") : null;
+          if (gallery) {
+            const isHidden = gallery.style.display === "none";
+            gallery.style.display = isHidden ? "block" : "none";
+            const imgCount = gallery.querySelectorAll("img").length;
+            target.textContent = isHidden ? "🔼 收合菜單" : `📋 查看菜單（${imgCount} 張）`;
+          }
+          return;
+        }
+
+        // 其他原本的 data-action / data-day 判斷放下面...
+      });
         if (target.hasAttribute("data-day")) {
           state.selectedDay = target.getAttribute("data-day");
           document.querySelectorAll(".day-pill").forEach(pill => {
