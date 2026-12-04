@@ -1933,89 +1933,69 @@
         }).join("");
       }
 
-     function renderItinerary() {
-        const container = document.getElementById("itineraryContent");
+    function renderMenuTab() {
+        const container = document.getElementById("menuTabContent");
         if (!container) return;
 
-        const daysToShow = state.selectedDay === "all"
-          ? ITINERARY_DAYS
-          : ITINERARY_DAYS.filter(d => String(d.day) === String(state.selectedDay));
-
-        container.innerHTML = daysToShow.map(dayObj => {
-          const driveMap = {};
-          dayObj.drives.forEach(dr => {
-            driveMap[dr.afterIndex] = dr;
+        // 自動從四天行程裡，把所有有設定 menuImgs 的餐廳／早餐店集中抓出來
+        const menuStops = [];
+        ITINERARY_DAYS.forEach(dayObj => {
+          dayObj.stops.forEach(stop => {
+            const imgs = Array.isArray(stop.menuImgs) ? stop.menuImgs.filter(Boolean) : [];
+            if (imgs.length > 0) {
+              menuStops.push({
+                dayLabel: dayObj.dateLabel,
+                time: stop.time,
+                name: stop.name,
+                note: stop.note,
+                mapQuery: stop.mapQuery,
+                menuImgs: imgs
+              });
+            }
           });
+        });
 
-          const timelineHtml = dayObj.stops.map((stop, idx) => {
-            const isMeal = stop.type === "meal";
-            const badgeClass = isMeal ? "badge-amber" : (stop.type === "stay" ? "badge-green" : "badge-blue");
-            const mapBtn = stop.mapQuery
-              ? `<a class="map-link" href="${googlePlaceUrl(stop.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航 ↗</a>`
-              : "";
-
-            const menuImgs = Array.isArray(stop.menuImgs) ? stop.menuImgs.filter(Boolean) : [];
-            const menuHtml = menuImgs.length > 0
-              ? `
-                <div class="menu-wrap" style="margin-top:8px;">
-                  <button type="button" class="btn-outline" data-action="toggle-menu" style="font-size:12px;padding:4px 10px;">
-                    📋 查看菜單（${menuImgs.length} 張）
-                  </button>
-                  <div class="menu-gallery" style="display:none;margin-top:8px;">
-                    ${menuImgs.map(src => `
-                      <a href="${src}" target="_blank" rel="noopener noreferrer">
-                        <img src="${src}" alt="${stop.name} 菜單" loading="lazy"
-                             style="width:100%;max-width:480px;border-radius:8px;margin-top:6px;border:1px solid rgba(0,0,0,0.08);display:block;" />
-                      </a>
-                    `).join("")}
-                    <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">💡 點擊圖片可開新分頁放大檢視</div>
-                  </div>
-                </div>
-              `
-              : "";
-
-            const drive = driveMap[idx];
-            const driveHtml = drive
-              ? `
-                <div class="drive-connector">
-                  <div class="drive-info">
-                    <span>🚗 車程參考：${drive.duration}</span>
-                    <span style="color:var(--text-muted);">（${drive.from} → ${drive.to}）</span>
-                  </div>
-                  <a class="map-link" href="${googleRouteUrl(drive.from, drive.to)}" target="_blank" rel="noopener noreferrer">
-                    🧭 Google 地圖路線 ↗
-                  </a>
-                </div>
-              `
-              : "";
-
-            return `
-              <div class="stop-card${isMeal ? " is-meal" : ""}">
-                <div class="stop-top">
-                  <div class="stop-time-name">
-                    ${stop.time ? `<span class="stop-time">${stop.time}</span>` : ""}
-                    <span class="stop-name">${stop.name}</span>
-                    ${stop.badge ? `<span class="badge ${badgeClass}">${stop.badge}</span>` : ""}
-                  </div>
-                  ${mapBtn}
-                </div>
-                <p class="stop-note">${stop.note}</p>
-                ${menuHtml}
-              </div>
-              ${driveHtml}
-            `;
-          }).join("");
-
-          return `
-            <div class="day-block">
-              <div class="day-header">
-                <h3 class="day-title">${dayObj.dateLabel}</h3>
-                <span class="day-route">🛣️ ${dayObj.routeBadge}</span>
-              </div>
-              ${timelineHtml}
+        // 如果目前沒有任何餐廳有放菜單圖片時的提示
+        if (menuStops.length === 0) {
+          container.innerHTML = `
+            <div class="stop-card" style="text-align:center;color:var(--text-muted);">
+              目前尚未設定餐廳菜單圖片。
             </div>
           `;
-        }).join("");
+          return;
+        }
+
+        // 把抓到的每間餐廳與所有菜單圖片直接展開渲染出來
+        container.innerHTML = `
+          <div style="margin-bottom:12px;color:var(--text-muted);font-size:13px;">
+            💡 共收錄 ${menuStops.length} 間已附菜單之餐食／早餐點，點擊圖片可開新分頁放大檢視。
+          </div>
+          <div style="display:grid;gap:14px;">
+            ${menuStops.map(item => `
+              <div class="stop-card is-meal">
+                <div class="stop-top">
+                  <div class="stop-time-name">
+                    <span class="badge badge-amber">${item.dayLabel}</span>
+                    ${item.time ? `<span class="stop-time">${item.time}</span>` : ""}
+                    <span class="stop-name">${item.name}</span>
+                  </div>
+                  ${item.mapQuery
+                    ? `<a class="map-link" href="${googlePlaceUrl(item.mapQuery)}" target="_blank" rel="noopener noreferrer">📍 Google 地圖 ↗</a>`
+                    : ""}
+                </div>
+                ${item.note ? `<p class="stop-note">${item.note}</p>` : ""}
+                <div class="menu-gallery" style="display:block;margin-top:8px;">
+                  ${item.menuImgs.map(src => `
+                    <a href="${src}" target="_blank" rel="noopener noreferrer">
+                      <img src="${src}" alt="${item.name} 菜單" loading="lazy"
+                           style="width:100%;max-width:520px;border-radius:8px;margin-top:6px;border:1px solid rgba(0,0,0,0.08);display:block;" />
+                    </a>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
       }
 
 function renderChecklist() {
