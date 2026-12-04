@@ -1719,17 +1719,23 @@
           time: "入住 12/25（五）15:00 後 · 退房 12/28（一）上午"
         },
         checkedItems: {}
-      };
+     };
 
       const STORAGE_KEY = "yilan_trip_journal_2026_fixed_v1";
+      const MINSU_VERSION = "2026_v2";
 
       function loadSavedState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (parsed.minsu) state.minsu = { ...state.minsu, ...parsed.minsu };
+          // 只有當瀏覽器存的民宿版本也是最新版時，才套用使用者手動編輯過的民宿資訊
+          if (parsed.minsu && parsed.minsuVersion === MINSU_VERSION) {
+            state.minsu = { ...state.minsu, ...parsed.minsu };
+          }
           if (parsed.checkedItems) state.checkedItems = parsed.checkedItems;
+          if (parsed.collapsedGroups) state.collapsedGroups = parsed.collapsedGroups;
+          if (parsed.split) state.split = parsed.split;
         } catch (e) {}
       }
 
