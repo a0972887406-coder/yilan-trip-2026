@@ -2583,12 +2583,13 @@ document.addEventListener("click", function (e) {
         renderChecklist();
       });
 
-      loadSavedState();
+    loadSavedState();
       renderMemberChips();
       renderCars();
       renderRooms();
-      renderItinerary();
+      if (typeof renderItinerary === "function") renderItinerary();
       renderChecklist();
+      if (typeof renderMenuTab === "function") renderMenuTab();
       switchTab("itinerary");
     })();
   </script>
