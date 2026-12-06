@@ -1978,17 +1978,24 @@ function renderItinerary() {
               `
               : "";
 
-            const drive = driveMap[idx];
+
+const drive = driveMap[idx];
+            const driveUrl = drive && drive.from && drive.to
+              ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(drive.from)}&destination=${encodeURIComponent(drive.to)}&travelmode=driving`
+              : (drive?.to ? googlePlaceUrl(drive.to) : "");
+
             const driveHtml = drive
               ? `
                 <div class="drive-connector">
                   <div class="drive-info">🚗 車程 ${drive.duration || ""}</div>
-                  ${drive.to
-                    ? `<a class="map-link" href="${googlePlaceUrl(drive.to)}" target="_blank" rel="noopener noreferrer">🧭 導航至 ${drive.to} ↗</a>`
+                  ${driveUrl
+                    ? `<a class="map-link" href="${driveUrl}" target="_blank" rel="noopener noreferrer">🧭 導航至 ${drive.to} ↗</a>`
                     : ""}
                 </div>
               `
               : "";
+
+            
 
             return `
               <div class="stop-card${isMeal ? " is-meal" : ""}" style="margin-bottom:8px;">
